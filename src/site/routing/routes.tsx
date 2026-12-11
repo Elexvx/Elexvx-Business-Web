@@ -496,7 +496,7 @@ const TEAM_DESCRIPTIONS_EN: Record<string, string> = {
   mengxiaohua:
     'Meng Xiaohua, Chief Financial Officer and Director of Hongxiang Shangdao-Elexvx, leading corporate financial planning, cost control, and risk management since joining the workforce in 1995.',
   gongkairui:
-    'Gong Kairui, Investment & Financing Adviser, Partner at Jiasu Capital, and Chairman of Baihuankj, focusing on youth education, venture incubation, and early-stage technology investments.',
+    'Gong Kairui, Partner and Vice President at Accel Capital, overseeing domestic equity investments, post-investment incubation, and early-stage deals across hard tech, biotech, and consumer sectors.',
   shihaoyu:
     'Shi Haoyu, Executive Director of Tonggu Jiyu (Nanjing) Technology Development, specializing in LLM security governance, prompt-injection defense (PTDCoreBase), and open-source AstrBot tooling.',
   songhaosheng:
