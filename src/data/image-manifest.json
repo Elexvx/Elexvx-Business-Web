@@ -1245,207 +1245,207 @@
     "width": 1688,
     "height": 932,
     "variants": [
-      { "src": "/optimized/f331fcc41303555d-480.webp", "width": 480 },
-      { "src": "/optimized/f331fcc41303555d-960.webp", "width": 960 },
-      { "src": "/optimized/f331fcc41303555d-1600.webp", "width": 1600 }
+      { "src": "/optimized/7346158cbd68cfa1-480.webp", "width": 480 },
+      { "src": "/optimized/7346158cbd68cfa1-960.webp", "width": 960 },
+      { "src": "/optimized/7346158cbd68cfa1-1688.webp", "width": 1688 }
     ]
   },
   "/team/gongkairui-unified.png": {
     "width": 1688,
     "height": 932,
     "variants": [
-      { "src": "/optimized/9a3ab0e6b35d4c77-480.webp", "width": 480 },
-      { "src": "/optimized/9a3ab0e6b35d4c77-960.webp", "width": 960 },
-      { "src": "/optimized/9a3ab0e6b35d4c77-1600.webp", "width": 1600 }
+      { "src": "/optimized/23ad7162c8518bf3-480.webp", "width": 480 },
+      { "src": "/optimized/23ad7162c8518bf3-960.webp", "width": 960 },
+      { "src": "/optimized/23ad7162c8518bf3-1688.webp", "width": 1688 }
     ]
   },
   "/team/gongkairui.png": {
     "width": 2784,
     "height": 1536,
     "variants": [
-      { "src": "/optimized/2f2265dfe803f3ea-480.webp", "width": 480 },
-      { "src": "/optimized/2f2265dfe803f3ea-960.webp", "width": 960 },
-      { "src": "/optimized/2f2265dfe803f3ea-1600.webp", "width": 1600 }
+      { "src": "/optimized/3549fb45b89ae01f-480.webp", "width": 480 },
+      { "src": "/optimized/3549fb45b89ae01f-960.webp", "width": 960 },
+      { "src": "/optimized/3549fb45b89ae01f-2000.webp", "width": 2000 }
     ]
   },
   "/team/mengxiaohua-cutout.png": {
     "width": 1678,
     "height": 937,
     "variants": [
-      { "src": "/optimized/b0a75564ebdf8cc8-480.webp", "width": 480 },
-      { "src": "/optimized/b0a75564ebdf8cc8-960.webp", "width": 960 },
-      { "src": "/optimized/b0a75564ebdf8cc8-1600.webp", "width": 1600 }
+      { "src": "/optimized/e76155751d1bbb30-480.webp", "width": 480 },
+      { "src": "/optimized/e76155751d1bbb30-960.webp", "width": 960 },
+      { "src": "/optimized/e76155751d1bbb30-1678.webp", "width": 1678 }
     ]
   },
   "/team/mengxiaohua-unified.png": {
     "width": 1678,
     "height": 937,
     "variants": [
-      { "src": "/optimized/9f03c47e53bd5321-480.webp", "width": 480 },
-      { "src": "/optimized/9f03c47e53bd5321-960.webp", "width": 960 },
-      { "src": "/optimized/9f03c47e53bd5321-1600.webp", "width": 1600 }
+      { "src": "/optimized/a588e491f25c4817-480.webp", "width": 480 },
+      { "src": "/optimized/a588e491f25c4817-960.webp", "width": 960 },
+      { "src": "/optimized/a588e491f25c4817-1678.webp", "width": 1678 }
     ]
   },
   "/team/mengxiaohua.png": {
     "width": 1376,
     "height": 768,
     "variants": [
-      { "src": "/optimized/ac28713eab4407e8-480.webp", "width": 480 },
-      { "src": "/optimized/ac28713eab4407e8-960.webp", "width": 960 },
-      { "src": "/optimized/ac28713eab4407e8-1376.webp", "width": 1376 }
+      { "src": "/optimized/0341bda6accdf4c3-480.webp", "width": 480 },
+      { "src": "/optimized/0341bda6accdf4c3-960.webp", "width": 960 },
+      { "src": "/optimized/0341bda6accdf4c3-1376.webp", "width": 1376 }
     ]
   },
   "/team/qiuziye-cutout.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/06c9f0a78a0cc8ee-480.webp", "width": 480 },
-      { "src": "/optimized/06c9f0a78a0cc8ee-960.webp", "width": 960 },
-      { "src": "/optimized/06c9f0a78a0cc8ee-1600.webp", "width": 1600 }
+      { "src": "/optimized/ce0ee7b09dbc9de9-480.webp", "width": 480 },
+      { "src": "/optimized/ce0ee7b09dbc9de9-960.webp", "width": 960 },
+      { "src": "/optimized/ce0ee7b09dbc9de9-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-likeness-cutout.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/f70c2c1e146bbb89-480.webp", "width": 480 },
-      { "src": "/optimized/f70c2c1e146bbb89-960.webp", "width": 960 },
-      { "src": "/optimized/f70c2c1e146bbb89-1600.webp", "width": 1600 }
+      { "src": "/optimized/4a0d06d745afaa6b-480.webp", "width": 480 },
+      { "src": "/optimized/4a0d06d745afaa6b-960.webp", "width": 960 },
+      { "src": "/optimized/4a0d06d745afaa6b-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-likeness-unified.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/f80c841f18052f34-480.webp", "width": 480 },
-      { "src": "/optimized/f80c841f18052f34-960.webp", "width": 960 },
-      { "src": "/optimized/f80c841f18052f34-1600.webp", "width": 1600 }
+      { "src": "/optimized/c4ce33c24bcb114a-480.webp", "width": 480 },
+      { "src": "/optimized/c4ce33c24bcb114a-960.webp", "width": 960 },
+      { "src": "/optimized/c4ce33c24bcb114a-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-natural-cutout.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/098eb221a591d399-480.webp", "width": 480 },
-      { "src": "/optimized/098eb221a591d399-960.webp", "width": 960 },
-      { "src": "/optimized/098eb221a591d399-1600.webp", "width": 1600 }
+      { "src": "/optimized/fd8ad2e94e1311bc-480.webp", "width": 480 },
+      { "src": "/optimized/fd8ad2e94e1311bc-960.webp", "width": 960 },
+      { "src": "/optimized/fd8ad2e94e1311bc-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-natural-unified.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/6343b65b9128cce7-480.webp", "width": 480 },
-      { "src": "/optimized/6343b65b9128cce7-960.webp", "width": 960 },
-      { "src": "/optimized/6343b65b9128cce7-1600.webp", "width": 1600 }
+      { "src": "/optimized/2f30f62ec2312adb-480.webp", "width": 480 },
+      { "src": "/optimized/2f30f62ec2312adb-960.webp", "width": 960 },
+      { "src": "/optimized/2f30f62ec2312adb-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-pose-cutout.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/78164b6ea406a478-480.webp", "width": 480 },
-      { "src": "/optimized/78164b6ea406a478-960.webp", "width": 960 },
-      { "src": "/optimized/78164b6ea406a478-1600.webp", "width": 1600 }
+      { "src": "/optimized/08439899974ae32f-480.webp", "width": 480 },
+      { "src": "/optimized/08439899974ae32f-960.webp", "width": 960 },
+      { "src": "/optimized/08439899974ae32f-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-pose-unified.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/1f2a4f22c8ae236f-480.webp", "width": 480 },
-      { "src": "/optimized/1f2a4f22c8ae236f-960.webp", "width": 960 },
-      { "src": "/optimized/1f2a4f22c8ae236f-1600.webp", "width": 1600 }
+      { "src": "/optimized/9fff23bd9250a5b1-480.webp", "width": 480 },
+      { "src": "/optimized/9fff23bd9250a5b1-960.webp", "width": 960 },
+      { "src": "/optimized/9fff23bd9250a5b1-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-selected.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/f277b635e9c81e76-480.webp", "width": 480 },
-      { "src": "/optimized/f277b635e9c81e76-960.webp", "width": 960 },
-      { "src": "/optimized/f277b635e9c81e76-1600.webp", "width": 1600 }
+      { "src": "/optimized/1508419ba3a763fd-480.webp", "width": 480 },
+      { "src": "/optimized/1508419ba3a763fd-960.webp", "width": 960 },
+      { "src": "/optimized/1508419ba3a763fd-1672.webp", "width": 1672 }
     ]
   },
   "/team/qiuziye-unified.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/b63d854b2b7f54e0-480.webp", "width": 480 },
-      { "src": "/optimized/b63d854b2b7f54e0-960.webp", "width": 960 },
-      { "src": "/optimized/b63d854b2b7f54e0-1600.webp", "width": 1600 }
+      { "src": "/optimized/14192bdcd1318382-480.webp", "width": 480 },
+      { "src": "/optimized/14192bdcd1318382-960.webp", "width": 960 },
+      { "src": "/optimized/14192bdcd1318382-1672.webp", "width": 1672 }
     ]
   },
   "/team/shihaoyu-cutout.png": {
     "width": 1678,
     "height": 937,
     "variants": [
-      { "src": "/optimized/8929f1b3bc936425-480.webp", "width": 480 },
-      { "src": "/optimized/8929f1b3bc936425-960.webp", "width": 960 },
-      { "src": "/optimized/8929f1b3bc936425-1600.webp", "width": 1600 }
+      { "src": "/optimized/5c6d5d9b7a2a5c4a-480.webp", "width": 480 },
+      { "src": "/optimized/5c6d5d9b7a2a5c4a-960.webp", "width": 960 },
+      { "src": "/optimized/5c6d5d9b7a2a5c4a-1678.webp", "width": 1678 }
     ]
   },
   "/team/shihaoyu-unified.png": {
     "width": 1678,
     "height": 937,
     "variants": [
-      { "src": "/optimized/eca6f85c2c679749-480.webp", "width": 480 },
-      { "src": "/optimized/eca6f85c2c679749-960.webp", "width": 960 },
-      { "src": "/optimized/eca6f85c2c679749-1600.webp", "width": 1600 }
+      { "src": "/optimized/a94778a314a6b47b-480.webp", "width": 480 },
+      { "src": "/optimized/a94778a314a6b47b-960.webp", "width": 960 },
+      { "src": "/optimized/a94778a314a6b47b-1678.webp", "width": 1678 }
     ]
   },
   "/team/shihaoyu.png": {
     "width": 2752,
     "height": 1536,
     "variants": [
-      { "src": "/optimized/62e25e7fb87e2cde-480.webp", "width": 480 },
-      { "src": "/optimized/62e25e7fb87e2cde-960.webp", "width": 960 },
-      { "src": "/optimized/62e25e7fb87e2cde-1600.webp", "width": 1600 }
+      { "src": "/optimized/7096714562f80c69-480.webp", "width": 480 },
+      { "src": "/optimized/7096714562f80c69-960.webp", "width": 960 },
+      { "src": "/optimized/7096714562f80c69-2000.webp", "width": 2000 }
     ]
   },
   "/team/songhaosheng-cutout.png": {
     "width": 1672,
     "height": 941,
     "variants": [
-      { "src": "/optimized/99b96bb34443508e-480.webp", "width": 480 },
-      { "src": "/optimized/99b96bb34443508e-960.webp", "width": 960 },
-      { "src": "/optimized/99b96bb34443508e-1600.webp", "width": 1600 }
+      { "src": "/optimized/0b3611c312a26a7a-480.webp", "width": 480 },
+      { "src": "/optimized/0b3611c312a26a7a-960.webp", "width": 960 },
+      { "src": "/optimized/0b3611c312a26a7a-1672.webp", "width": 1672 }
     ]
   },
   "/team/songhaosheng.jpg": {
     "width": 2294,
     "height": 1280,
     "variants": [
-      { "src": "/optimized/85a1772f2d89185c-480.webp", "width": 480 },
-      { "src": "/optimized/85a1772f2d89185c-960.webp", "width": 960 },
-      { "src": "/optimized/85a1772f2d89185c-1600.webp", "width": 1600 }
+      { "src": "/optimized/edec871a5a686a26-480.webp", "width": 480 },
+      { "src": "/optimized/edec871a5a686a26-960.webp", "width": 960 },
+      { "src": "/optimized/edec871a5a686a26-2000.webp", "width": 2000 }
     ]
   },
   "/team/taojincheng-cutout.png": {
     "width": 1677,
     "height": 938,
     "variants": [
-      { "src": "/optimized/132ff64f23be556e-480.webp", "width": 480 },
-      { "src": "/optimized/132ff64f23be556e-960.webp", "width": 960 },
-      { "src": "/optimized/132ff64f23be556e-1600.webp", "width": 1600 }
+      { "src": "/optimized/828f212f4f0946d0-480.webp", "width": 480 },
+      { "src": "/optimized/828f212f4f0946d0-960.webp", "width": 960 },
+      { "src": "/optimized/828f212f4f0946d0-1677.webp", "width": 1677 }
     ]
   },
   "/team/taojincheng-unified.png": {
     "width": 1677,
     "height": 938,
     "variants": [
-      { "src": "/optimized/89cc8f17e4439bda-480.webp", "width": 480 },
-      { "src": "/optimized/89cc8f17e4439bda-960.webp", "width": 960 },
-      { "src": "/optimized/89cc8f17e4439bda-1600.webp", "width": 1600 }
+      { "src": "/optimized/9e09aff4ac133f8f-480.webp", "width": 480 },
+      { "src": "/optimized/9e09aff4ac133f8f-960.webp", "width": 960 },
+      { "src": "/optimized/9e09aff4ac133f8f-1677.webp", "width": 1677 }
     ]
   },
   "/team/taojincheng.png": {
     "width": 1376,
     "height": 768,
     "variants": [
-      { "src": "/optimized/688a339b5e910d2a-480.webp", "width": 480 },
-      { "src": "/optimized/688a339b5e910d2a-960.webp", "width": 960 },
-      { "src": "/optimized/688a339b5e910d2a-1376.webp", "width": 1376 }
+      { "src": "/optimized/216111c14ee74b4d-480.webp", "width": 480 },
+      { "src": "/optimized/216111c14ee74b4d-960.webp", "width": 960 },
+      { "src": "/optimized/216111c14ee74b4d-1376.webp", "width": 1376 }
     ]
   },
   "/visuals/ai-data-gradient.jpg": {

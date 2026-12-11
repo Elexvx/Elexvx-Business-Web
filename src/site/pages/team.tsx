@@ -38,7 +38,7 @@ export const TeamPage = () => {
                       <SiteImage
                         src={member.image}
                         alt={member.name}
-                        sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) 45vw, 440px"
+                        sizes="(max-width: 600px) 180vw, (max-width: 1024px) 82vw, 800px"
                         loading={groupIndex === 0 && index < 3 ? 'eager' : 'lazy'}
                         fetchPriority={groupIndex === 0 && index === 0 ? 'high' : undefined}
                         width="600"
@@ -112,7 +112,7 @@ export const TeamMemberPage = ({ id }: { id: string }) => {
                   alt={member.name}
                   width="600"
                   height="600"
-                  sizes="(max-width: 720px) 160px, 240px"
+                  sizes="(max-width: 720px) 660px, 880px"
                   loading="eager"
                   fetchPriority="high"
                 />
