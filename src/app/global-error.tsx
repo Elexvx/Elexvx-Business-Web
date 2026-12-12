@@ -14,7 +14,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
           <ContentProvider insights={[]} news={[]} routePaths={routePaths}>
             <ErrorPage code={500} retry={retry} />
           </ContentProvider>
-          <FestivalEffects />
+          <FestivalEffects allowMemorial={false} />
         </ThemeProvider>
       </body>
     </html>

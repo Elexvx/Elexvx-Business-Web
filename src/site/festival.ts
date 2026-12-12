@@ -1,7 +1,7 @@
 export type FestivalEffect = 'none' | 'memorial' | 'snow' | 'ribbon';
 
 /**
- * National memorial days (MM-DD) where the whole site renders in solemn grayscale.
+ * National memorial days (MM-DD) where the homepage renders in solemn grayscale.
  * - 05-12: May 12 National Disaster Prevention and Reduction / Wenchuan Earthquake Memorial Day
  * - 09-18: September 18 Incident Memorial Day
  * - 09-30: Martyrs' Day
@@ -59,6 +59,8 @@ const LUNAR_NEW_YEAR_DATES: Readonly<Record<number, string>> = {
   2050: '2050-01-23',
 };
 
+const FESTIVAL_SERVICE_HOSTS = ['nav.elexvx.com', 'status.elexvx.com'] as const;
+
 const FESTIVAL_CONFIG = {
   queryParam: 'festival',
   msPerDay: 86_400_000,
@@ -67,6 +69,7 @@ const FESTIVAL_CONFIG = {
   snowDates: FESTIVAL_SNOW_DATES,
   newYearDates: FESTIVAL_NEW_YEAR_DATES,
   lunarNewYearDates: LUNAR_NEW_YEAR_DATES,
+  serviceHosts: FESTIVAL_SERVICE_HOSTS,
 } as const;
 
 type FestivalConfig = typeof FESTIVAL_CONFIG;
@@ -78,9 +81,17 @@ function createFestivalResolver(config: FestivalConfig) {
   const memorialSet = new Set<string>(config.memorialDates);
   const snowSet = new Set<string>(config.snowDates);
   const newYearSet = new Set<string>(config.newYearDates);
+  const serviceHostSet = new Set<string>(config.serviceHosts);
   const queryPattern = new RegExp(`(?:^|[?&])${config.queryParam}=([^&#]*)`, 'i');
 
   const pad2 = (value: number) => (value < 10 ? `0${value}` : String(value));
+
+  const isHomePage = (pathname?: string | null, hostname?: string | null): boolean => {
+    if (hostname && serviceHostSet.has(hostname.trim().toLowerCase())) return false;
+    if (pathname === undefined || pathname === null) return true;
+    const normalized = pathname.split(/[?#]/, 1)[0].trim();
+    return /^\/(?:index\.html)?$|^\/en(?:\/(?:index\.html)?)?$/.test(normalized);
+  };
 
   const parseOverride = (search?: string | null): FestivalEffect | null => {
     if (!search) return null;
@@ -158,35 +169,43 @@ function createFestivalResolver(config: FestivalConfig) {
   const resolveEffect = (
     date: Date = new Date(),
     search?: string | null,
-    timeZoneOffsetMinutes?: number
+    timeZoneOffsetMinutes?: number,
+    pathname?: string | null,
+    hostname?: string | null
   ): FestivalEffect => {
+    const home = isHomePage(pathname, hostname);
     const override = parseOverride(search);
-    if (override !== null) return override;
+    if (override !== null) return override === 'memorial' && !home ? 'none' : override;
 
     const { year, month, day } = getCalendarDateParts(date, timeZoneOffsetMinutes);
     const monthDay = `${pad2(month)}-${pad2(day)}`;
 
-    // Memorial grayscale always takes highest priority over celebratory effects.
-    if (memorialSet.has(monthDay)) return 'memorial';
+    // Memorial grayscale always takes highest priority over celebratory effects,
+    // and only renders on the homepage (sub-pages remain in normal color without celebratory overlays).
+    if (memorialSet.has(monthDay)) return home ? 'memorial' : 'none';
     if (newYearSet.has(monthDay) || isLunarNewYearWindow(year, month, day)) return 'ribbon';
     if (snowSet.has(monthDay)) return 'snow';
     return 'none';
   };
 
-  return { parseOverride, isLunarNewYearWindow, resolveEffect };
+  return { parseOverride, isHomePage, isLunarNewYearWindow, resolveEffect };
 }
 
 const festivalResolver = createFestivalResolver(FESTIVAL_CONFIG);
 
 export const parseFestivalOverride = festivalResolver.parseOverride;
+export const isFestivalHomePage = festivalResolver.isHomePage;
 export const isLunarNewYearWindow = festivalResolver.isLunarNewYearWindow;
 export const resolveFestivalEffect = festivalResolver.resolveEffect;
 
 export const createFestivalInitializerScript = (): string => `(() => {
   const __name = (target) => target;
   const resolver = (${createFestivalResolver.toString()})(${JSON.stringify(FESTIVAL_CONFIG)});
-  const search = typeof window !== 'undefined' && window.location ? window.location.search : '';
-  const effect = resolver.resolveEffect(new Date(), search);
+  const loc = typeof window !== 'undefined' && window.location ? window.location : null;
+  const search = loc && typeof loc.search === 'string' ? loc.search : '';
+  const pathname = loc && typeof loc.pathname === 'string' ? loc.pathname : undefined;
+  const hostname = loc && typeof loc.hostname === 'string' ? loc.hostname : undefined;
+  const effect = resolver.resolveEffect(new Date(), search, undefined, pathname, hostname);
   if (effect === 'none') delete document.documentElement.dataset.festival;
   else document.documentElement.dataset.festival = effect;
 })();`;

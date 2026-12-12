@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { resolveFestivalEffect, type FestivalEffect } from '../festival';
@@ -17,11 +18,19 @@ const applyFestivalDataset = (effect: FestivalEffect) => {
   else document.documentElement.dataset.festival = effect;
 };
 
-export const FestivalEffects = () => {
+export const FestivalEffects = ({ allowMemorial = true }: { allowMemorial?: boolean } = {}) => {
   const [effect, setEffect] = useState<FestivalEffect>('none');
+  const pathname = usePathname();
   useEffect(() => {
     const syncFestival = () => {
-      const nextEffect = resolveFestivalEffect(new Date(), window.location.search);
+      const resolved = resolveFestivalEffect(
+        new Date(),
+        window.location.search,
+        undefined,
+        window.location.pathname,
+        window.location.hostname
+      );
+      const nextEffect = !allowMemorial && resolved === 'memorial' ? 'none' : resolved;
       applyFestivalDataset(nextEffect);
       setEffect((current) => (current === nextEffect ? current : nextEffect));
     };
@@ -45,7 +54,7 @@ export const FestivalEffects = () => {
       window.removeEventListener(FESTIVAL_REFRESH_EVENT, syncFestival);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, []);
+  }, [pathname, allowMemorial]);
 
   return effect === 'snow' || effect === 'ribbon' ? <FestivalAnimation effect={effect} /> : null;
 };

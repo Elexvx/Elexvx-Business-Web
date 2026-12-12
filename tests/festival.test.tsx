@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { FestivalEffects } from '../src/site/components/festival-effects';
 import {
   createFestivalInitializerScript,
+  isFestivalHomePage,
   isLunarNewYearWindow,
   parseFestivalOverride,
   resolveFestivalEffect,
@@ -173,10 +174,73 @@ describe('festival schedule resolution', () => {
     expect(resolveFestivalEffect(ordinaryDay, '?festival=%E0%A4%A', CST_OFFSET)).toBe('none');
     expect(resolveFestivalEffect(utcNoon(2026, 12, 13), '?festival=none', CST_OFFSET)).toBe('none');
   });
+
+  it('scopes memorial grayscale strictly to the homepage while preserving celebratory effects site-wide', () => {
+    for (const homePath of [
+      '/',
+      '/index.html',
+      '/en',
+      '/en/',
+      '/en/index.html',
+      '/?festival=memorial',
+      '/en/?foo=1#top',
+    ]) {
+      expect(isFestivalHomePage(homePath)).toBe(true);
+    }
+    expect(isFestivalHomePage('/', 'www.elexvx.com')).toBe(true);
+
+    for (const nonHomePath of [
+      '',
+      '/news',
+      '/news/',
+      '/en/news/',
+      '/products/',
+      '/activities/',
+      '/company/',
+      '/status/',
+      '/navigation/',
+      '/services/',
+      '/404/',
+      '/en-us/',
+    ]) {
+      expect(isFestivalHomePage(nonHomePath)).toBe(false);
+    }
+    expect(isFestivalHomePage('/', 'nav.elexvx.com')).toBe(false);
+    expect(isFestivalHomePage('/en/', 'status.elexvx.com')).toBe(false);
+
+    const memorialDates = [utcNoon(2026, 5, 12), utcNoon(2026, 9, 18), utcNoon(2026, 9, 30), utcNoon(2026, 12, 13)];
+    for (const date of memorialDates) {
+      expect(resolveFestivalEffect(date, null, CST_OFFSET, '/')).toBe('memorial');
+      expect(resolveFestivalEffect(date, null, CST_OFFSET, '/en/')).toBe('memorial');
+      for (const subPath of ['/news/', '/en/products/', '/activities/', '/status/', '/navigation/']) {
+        expect(resolveFestivalEffect(date, null, CST_OFFSET, subPath)).toBe('none');
+      }
+      expect(resolveFestivalEffect(date, null, CST_OFFSET, '/', 'nav.elexvx.com')).toBe('none');
+      expect(resolveFestivalEffect(date, null, CST_OFFSET, '/', 'status.elexvx.com')).toBe('none');
+    }
+
+    const ordinaryDay = utcNoon(2026, 11, 19);
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=memorial', CST_OFFSET, '/')).toBe('memorial');
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=memorial', CST_OFFSET, '/en/')).toBe('memorial');
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=memorial', CST_OFFSET, '/news/')).toBe('none');
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=memorial', CST_OFFSET, '/en/company/')).toBe('none');
+
+    // Celebratory effects still apply on sub-pages.
+    expect(resolveFestivalEffect(utcNoon(2026, 12, 25), null, CST_OFFSET, '/news/')).toBe('snow');
+    expect(resolveFestivalEffect(utcNoon(2027, 1, 1), null, CST_OFFSET, '/en/research/')).toBe('ribbon');
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=snow', CST_OFFSET, '/status/')).toBe('snow');
+    expect(resolveFestivalEffect(ordinaryDay, '?festival=ribbon', CST_OFFSET, '/news/')).toBe('ribbon');
+  });
 });
 
 describe('festival initializer script and SSR rendering', () => {
-  const runInitializerInZone = (instantMs: number, timeZone: string, search = '') => {
+  const runInitializerInZone = (
+    instantMs: number,
+    timeZone: string,
+    search = '',
+    pathname = '/',
+    hostname = 'www.elexvx.com'
+  ) => {
     const script = createFestivalInitializerScript();
     const documentElement = { dataset: {} as Record<string, string> };
     const { ZonedDate, offsetMinutes } = createZonedCalendar(instantMs, timeZone);
@@ -185,12 +249,12 @@ describe('festival initializer script and SSR rendering', () => {
       Date: ZonedDate,
       Intl,
       document: { documentElement },
-      window: { location: { search } },
+      window: { location: { search, pathname, hostname } },
     });
 
     return {
       effect: documentElement.dataset.festival ?? 'none',
-      expected: resolveFestivalEffect(new Date(instantMs), search, offsetMinutes),
+      expected: resolveFestivalEffect(new Date(instantMs), search, offsetMinutes, pathname, hostname),
     };
   };
 
@@ -224,6 +288,23 @@ describe('festival initializer script and SSR rendering', () => {
     expect(runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '?festival=none').effect).toBe(
       'none'
     );
+    expect(runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '', '/').effect).toBe('memorial');
+    expect(runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '', '/en/').effect).toBe('memorial');
+    expect(runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '', '/news/').effect).toBe('none');
+    expect(runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '', '/en/products/').effect).toBe(
+      'none'
+    );
+    expect(
+      runInitializerInZone(Date.UTC(2026, 11, 13, 12, 0, 0), 'Asia/Shanghai', '', '/', 'status.elexvx.com').effect
+    ).toBe('none');
+    expect(
+      runInitializerInZone(Date.UTC(2026, 10, 19, 12, 0, 0), 'Asia/Shanghai', '?festival=memorial', '/').effect
+    ).toBe('memorial');
+    expect(
+      runInitializerInZone(Date.UTC(2026, 10, 19, 12, 0, 0), 'Asia/Shanghai', '?festival=memorial', '/news/').effect
+    ).toBe('none');
+    expect(runInitializerInZone(Date.UTC(2026, 11, 25, 12, 0, 0), 'Asia/Shanghai', '', '/news/').effect).toBe('snow');
+    expect(runInitializerInZone(Date.UTC(2027, 0, 1, 12, 0, 0), 'Asia/Shanghai', '', '/news/').effect).toBe('ribbon');
   });
 
   it('renders nothing during static SSR so build dates never leak into HTML', () => {
