@@ -111,6 +111,9 @@
 .team-card[data-member='qiuziye'] {
   --portrait-scale: 0.903;
 }
+.team-card[data-member='liwenhuai'] {
+  --portrait-scale: 1;
+}
 
 .team-card h3 {
   margin: 20px 0 8px;

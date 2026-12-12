@@ -503,6 +503,8 @@ const TEAM_DESCRIPTIONS_EN: Record<string, string> = {
     'Song Haosheng, Executive Director of Nanjing Linxi Zhijue Technology and Investment Manager at Jiasu Capital, focused on HarmonyOS app development, technology transfer, and early-stage investments.',
   qiuziye:
     'Qiu Ziye, R&D Department Lead at Elexvx managing the Zhiheng trustworthy enterprise agent execution project, coordinating verifiable tool calls, field-level lineage, and cross-team delivery.',
+  liwenhuai:
+    'Li Wenhuai, Medical LLM Training Specialist at Elexvx, combining Traditional Chinese Medicine rehabilitation training from Nanjing University of Chinese Medicine with cross-disciplinary research and end-to-end TCM-tech project execution.',
 };
 
 const DIRECTION_DESCRIPTIONS_EN: Record<string, string> = {

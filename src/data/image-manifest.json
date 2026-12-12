@@ -1268,6 +1268,15 @@
       { "src": "/optimized/3549fb45b89ae01f-2000.webp", "width": 2000 }
     ]
   },
+  "/team/liwenhuai-cutout.png": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      { "src": "/optimized/28715d4142235ee0-480.webp", "width": 480 },
+      { "src": "/optimized/28715d4142235ee0-960.webp", "width": 960 },
+      { "src": "/optimized/28715d4142235ee0-1672.webp", "width": 1672 }
+    ]
+  },
   "/team/mengxiaohua-cutout.png": {
     "width": 1678,
     "height": 937,
