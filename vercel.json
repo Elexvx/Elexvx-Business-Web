@@ -1342,7 +1342,7 @@
       ]
     },
     {
-      "source": "/activities/(.*)",
+      "source": "/activities/(.*)\\.(webp|png|jpe?g|avif|gif|svg)",
       "headers": [
         {
           "key": "Cache-Control",

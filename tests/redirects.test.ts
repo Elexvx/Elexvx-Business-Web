@@ -162,4 +162,41 @@ describe('redirect configuration', () => {
       }
     }
   });
+
+  it('does not apply long-lived media Cache-Control headers to activities HTML routes', () => {
+    const raw = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8');
+    const config = JSON.parse(raw) as {
+      headers?: Array<{ source: string; headers?: Array<{ key: string; value: string }> }>;
+    };
+
+    const longCacheRules = (config.headers ?? []).filter((rule) =>
+      (rule.headers ?? []).some(
+        (header) =>
+          header.key.toLowerCase() === 'cache-control' && /(?:max-age=604800|max-age=31536000)/.test(header.value)
+      )
+    );
+
+    const htmlRoutes = [
+      '/activities/',
+      '/activities/jinxi-entrepreneurship-roadshow-2026/',
+      '/activities/category/roadshows/',
+    ];
+    for (const rule of longCacheRules) {
+      const matcher = pathToRegexp(rule.source);
+      for (const route of htmlRoutes) {
+        expect(matcher.test(route), `${rule.source} should not match ${route}`).toBe(false);
+      }
+    }
+
+    const activitiesMediaRule = longCacheRules.find((rule) => rule.source.startsWith('/activities/'));
+    expect(activitiesMediaRule).toBeDefined();
+    const mediaMatcher = pathToRegexp(activitiesMediaRule!.source);
+    for (const mediaPath of [
+      '/activities/jinxi-2026-group-photo.png',
+      '/activities/jinxi-2026/ai-marketing.jpg',
+      '/activities/jimihui-enterprise-brand-ip-2026/venue.webp',
+    ]) {
+      expect(mediaMatcher.test(mediaPath), `${activitiesMediaRule!.source} should match ${mediaPath}`).toBe(true);
+    }
+  });
 });
