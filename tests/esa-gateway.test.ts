@@ -55,8 +55,8 @@ describe('single ESA project', () => {
     expect(resolveRedirect(new URL('https://www.elexvx.com/company/about/?ref=old'))).toBe(
       'https://www.elexvx.com/company/?ref=old'
     );
-    expect(resolveRedirect(new URL('https://www.elexvx.com/en/research/?category=chip-architecture&ref=old'))).toBe(
-      'https://www.elexvx.com/en/research/category/chip-architecture/?ref=old'
+    expect(resolveRedirect(new URL('https://www.elexvx.com/en/activities/?category=roadshows&ref=old'))).toBe(
+      'https://www.elexvx.com/en/activities/category/roadshows/?ref=old'
     );
     expect(resolveRedirect(new URL('https://www.elexvx.com/research/'))).toBeUndefined();
   });

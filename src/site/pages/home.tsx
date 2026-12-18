@@ -167,18 +167,22 @@ const HomeResearchSection = ({ items }: { items: ActivitySummary[] }) => {
           </h2>
           <TextLink href="/research">查看更多</TextLink>
         </div>
-        <div className="home-media-grid home-products-grid">
-          {papers.map((paper) => (
-            <ArticleCard
-              key={paper.slug}
-              href={`/research/${paper.slug}`}
-              title={paper.title}
-              cover={paper.cover}
-              category={paper.category || '研究'}
-              publishedAt={paper.publishedAt}
-            />
-          ))}
-        </div>
+        {papers.length > 0 ? (
+          <div className="home-media-grid home-products-grid">
+            {papers.map((paper) => (
+              <ArticleCard
+                key={paper.slug}
+                href={`/research/${paper.slug}`}
+                title={paper.title}
+                cover={paper.cover}
+                category={paper.category || '研究'}
+                publishedAt={paper.publishedAt}
+              />
+            ))}
+          </div>
+        ) : (
+          <HomeEmptyContent />
+        )}
       </div>
     </section>
   );

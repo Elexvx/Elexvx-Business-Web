@@ -6,7 +6,7 @@ describe('shared navigation availability', () => {
   it('links category menus to independently crawlable pages', () => {
     const groups = withNewsCategories(navigationGroups, ['公告']);
     const links = groups.flatMap((group) => group.columns.flatMap((column) => column.links));
-    expect(links.some((link) => link.href === '/research/category/chip-architecture/')).toBe(true);
+    expect(links.some((link) => link.href === '/activities/category/roadshows/')).toBe(true);
     expect(links.some((link) => link.href === '/news/category/announcements/')).toBe(true);
     expect(links.some((link) => link.href.includes('?category='))).toBe(false);
     const available = createLinkAvailability(['/research/category/chip-architecture']);

@@ -27,7 +27,8 @@ describe('content publication gates', () => {
     for (const insight of insights.filter((item) => item.status === 'published')) {
       expect(routes).toContain(`/insights/${insight.slug}`);
     }
-    expect(routes).toContain('/research/moe-chiplet-expert-reuse');
+    expect(routes).toContain('/research/ai-data');
+    expect(routes).not.toContain('/research/moe-chiplet-expert-reuse');
     expect(routes).not.toContain('/insights/llm-safety-boundaries');
     expect(routes).not.toContain('/insights/question-before-model');
     expect(routes).not.toContain('/insights/industrial-safety-data');

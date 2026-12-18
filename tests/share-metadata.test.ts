@@ -16,11 +16,11 @@ import { activityArticleStructuredData } from '../src/site/seo/activity-article-
 import { caseStudyArticleStructuredData } from '../src/site/seo/case-study-article-json-ld';
 import { buildBreadcrumbStructuredData, buildSoftwareApplicationStructuredData } from '../src/site/seo/structured-data';
 import { publishedCaseStudies } from '../src/data/case-studies';
-import { publishedResearch } from '../src/data/research-articles';
+import { publishedActivities } from '../src/data/activities';
 
 describe('static share metadata', () => {
   it('publishes Article structured data for research with a localized author fallback', () => {
-    const item = { ...publishedResearch[0], author: '' };
+    const item = { ...publishedActivities[0], author: '' };
     const data = JSON.parse(activityArticleStructuredData(item, 'research', 'en'));
     expect(data['@type']).toBe('Article');
     expect(data.mainEntityOfPage).toBe(`https://www.elexvx.com/en/research/${item.slug}/`);
@@ -29,11 +29,7 @@ describe('static share metadata', () => {
     expect(data.dateModified).toBe(item.updatedAt || item.publishedAt);
   });
   it('gives category pages their own canonical, language alternates and localized metadata', () => {
-    for (const path of [
-      '/research/category/chip-architecture',
-      '/activities/category/roadshows',
-      '/news/category/updates',
-    ]) {
+    for (const path of ['/activities/category/roadshows', '/news/category/updates']) {
       const route = getStaticRoutes(loadInsights(), loadNews()).find((route) => route.path === path);
       expect(route?.meta.updatedAt).toBeTruthy();
       for (const locale of ['zh-CN', 'en'] as const) {

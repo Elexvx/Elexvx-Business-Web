@@ -1,31 +1,5 @@
 {
-  "research": [
-    {
-      "slug": "moe-chiplet-expert-reuse",
-      "category": "芯片架构",
-      "categorySlug": "chip-architecture"
-    },
-    {
-      "slug": "agent-kv-cache-lifecycle",
-      "category": "推理系统",
-      "categorySlug": "inference-systems"
-    },
-    {
-      "slug": "portable-fp4-quantization",
-      "category": "量化与编译",
-      "categorySlug": "quantization-compilation"
-    },
-    {
-      "slug": "edge-npu-llm-compilation",
-      "category": "量化与编译",
-      "categorySlug": "quantization-compilation"
-    },
-    {
-      "slug": "memory-centric-inference",
-      "category": "芯片架构",
-      "categorySlug": "chip-architecture"
-    }
-  ],
+  "research": [],
   "activities": [
     {
       "slug": "aigc-teacher-training-2026",

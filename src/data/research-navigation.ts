@@ -5,7 +5,11 @@ import { newsCategorySlug } from './article-categories';
 import { homeContent } from './page-content';
 import { researchDirections } from './site';
 import { documentationUrl, serviceRoutePaths } from './service-routes';
-const { research: publishedResearch, activities: publishedActivities } = catalog;
+type CatalogItem = { slug: string; category: string; categorySlug: string };
+const { research: publishedResearch, activities: publishedActivities } = catalog as {
+  research: CatalogItem[];
+  activities: CatalogItem[];
+};
 
 type NavigationLink = { label: string; href: string };
 

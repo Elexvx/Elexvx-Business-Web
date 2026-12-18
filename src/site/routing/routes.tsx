@@ -174,9 +174,9 @@ const staticRoutes: SiteRoute[] = [
     meta: {
       title: '研究方向',
       description:
-        '围绕 AI 与数据智能、工业智能与安全、LLM / AI 安全三大研究方向，公开发布 MoE Chiplet 专家复用、AgentKV 缓存、TransFP4 量化、EdgeLLM-MLIR 编译与内存中心化推理架构论文。',
+        '围绕 AI 与数据智能、工业智能与安全、LLM / AI 安全三大研究方向，系统展示宏翔商道-Elexvx 面向真实产业场景的核心研究问题、技术方法路径、阶段性工程验证边界与长期研究布局，为科研协同与行业应用提供可核验的技术基础。',
       descriptionEn:
-        'Explore Elexvx Research across AI & data intelligence, industrial safety, and LLM safety, featuring papers on CoMoE-Chip, AgentKV, TransFP4, and EdgeLLM-MLIR.',
+        'Explore Elexvx Research across AI and data intelligence, industrial intelligence and safety, and LLM safety, detailing core research questions, technical methods, verification boundaries, and long-term engineering directions.',
       updatedAt: latestContentDate(researchItems),
     },
     render: () => <ResearchPage items={researchItems} />,
