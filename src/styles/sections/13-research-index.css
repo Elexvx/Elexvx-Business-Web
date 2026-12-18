@@ -221,6 +221,47 @@
 @media (width > 760px) {
   .research-index-row-media {
     grid-template-columns: clamp(10rem, 14vw, 12rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .research-index-row-media .research-index-media {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .research-index-row-media .research-index-copy {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .research-index-row-media .research-index-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0.7rem;
+  }
+
+  .research-index-row-media .research-index-copy h2 {
+    line-height: 1.18;
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
+
+  .research-index-row-media .research-index-card-meta {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    line-height: 1.15;
+    text-box-trim: trim-end;
+    text-box-edge: cap alphabetic;
+  }
+}
+
+@media (width > 1100px) {
+  .research-index-row-media .research-index-copy p {
+    -webkit-line-clamp: 4;
   }
 }
 
@@ -239,19 +280,29 @@
   .research-index-toolbar {
     align-items: flex-start;
     flex-direction: column;
-    padding-bottom: 3rem;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
   }
 
   .research-index-controls {
     width: 100%;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .research-index-view-toggle {
+    margin-left: auto;
+    gap: 0.25rem;
   }
 
   .research-index-tabs {
     width: 100%;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.15rem;
+    overflow: visible;
+    padding-bottom: 0;
+    white-space: normal;
   }
 
   .research-index-row {
@@ -261,12 +312,40 @@
 
   .research-index-row-media {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 0.9rem;
     padding-block: 1.5rem;
   }
 
   .research-index-row-media .research-index-media {
-    max-width: 8rem;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .research-index-row-media .research-index-copy {
+    min-width: 0;
+  }
+
+  .research-index-row-media .research-index-copy h2 {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+    line-height: 1.3;
+  }
+
+  .research-index-row-media .research-index-copy p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .research-index-row-media .research-index-card-meta {
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
   }
 
   .research-index-meta {

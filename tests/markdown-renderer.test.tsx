@@ -27,4 +27,26 @@ describe('MarkdownRenderer tables', () => {
     expect(tableRuleMatch?.[0]).not.toContain('display: block');
     expect(editorialCss).toContain('.article-body .markdown-table-wrap');
   });
+
+  it('renders chart fenced code blocks as bilingual SVG figures without leaking Chinese into English pages', () => {
+    const zhHtml = renderToStaticMarkup(
+      <LanguageProvider locale="zh-CN" path="/research/distortion-free-dual-transport-watermarking">
+        <MarkdownRenderer source={'```chart\ndistortion-free-dual-transport-watermarking/figure1\n```'} />
+      </LanguageProvider>
+    );
+    const enHtml = renderToStaticMarkup(
+      <LanguageProvider locale="en" path="/en/research/distortion-free-dual-transport-watermarking">
+        <MarkdownRenderer source={'```chart\ndistortion-free-dual-transport-watermarking/figure1\n```'} />
+      </LanguageProvider>
+    );
+
+    expect(zhHtml).toContain('class="research-chart-figure"');
+    expect(zhHtml).toContain('<svg');
+    expect(zhHtml).toContain('SLDT-WM（本文）');
+
+    expect(enHtml).toContain('class="research-chart-figure"');
+    expect(enHtml).toContain('<svg');
+    expect(enHtml).toContain('SLDT-WM (Ours)');
+    expect(enHtml).not.toMatch(/[\u4e00-\u9fff]/);
+  });
 });

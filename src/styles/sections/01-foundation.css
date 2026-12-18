@@ -166,13 +166,13 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   background: var(--color-parchment);
 }
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background: var(--color-parchment);
   color: var(--color-ink);
   font-family: var(--font-system);

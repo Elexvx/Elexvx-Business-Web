@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 import { ArticleImage } from './article-gallery';
 import { MermaidDiagram } from './mermaid-diagram';
+import { ResearchChart } from './research-chart';
 import { createElement, useMemo, type ReactNode } from 'react';
 import { parseMarkdown, type BlockNode, type InlineNode } from '../../content/markdown';
 import { useI18n } from '../providers/i18n-context';
@@ -163,6 +164,7 @@ const renderBlocks = (blocks: BlockNode[], context: RenderContext, keyPrefix = '
       case 'code':
         if (block.language === 'math') return <MathExpression key={key} value={block.value} displayMode />;
         if (block.language === 'mermaid') return <MermaidDiagram key={key} chart={block.value} />;
+        if (block.language === 'chart') return <ResearchChart key={key} id={block.value.trim()} />;
         return (
           <pre key={key} data-language={block.language}>
             <code>{block.value}</code>
