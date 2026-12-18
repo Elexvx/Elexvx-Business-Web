@@ -77,17 +77,17 @@ export type ResearchChartSpec = {
   panels: [ChartPanel, ChartPanel];
 };
 
-// High-contrast, colorblind-friendly palette tuned for both dark and light surfaces
+// Refined editorial palette inspired by modern alignment reports (high-contrast on dark & light surfaces)
 const C = {
-  red: '#ef4444',
-  blue: '#3b82f6',
-  teal: '#14b8a6',
-  amber: '#f59e0b',
-  purple: '#a855f7',
-  emerald: '#22c55e',
-  slate: '#64748b',
-  sky: '#0ea5e9',
-  rose: '#f43f5e',
+  red: '#e26a5a',
+  blue: '#589eff',
+  teal: '#2bb8a4',
+  amber: '#c86a35',
+  purple: '#a982f8',
+  emerald: '#35c47f',
+  slate: '#7e8a9c',
+  sky: '#4da8e8',
+  rose: '#e06684',
 };
 
 export const RESEARCH_CHARTS: Record<string, ResearchChartSpec> = {

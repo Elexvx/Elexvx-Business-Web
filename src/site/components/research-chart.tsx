@@ -369,21 +369,25 @@ const ChartPanelView = ({ panel, isEn }: { panel: ChartPanel; isEn: boolean }) =
             const isHighlightedCat = visibleSeries.length === 1 && panel.highlightCategoryIndex === cIdx;
             const fill = isHighlightedCat ? '#ef4444' : s.color;
             const isHovered = hoveredIdx === cIdx;
+            const barPath = (() => {
+              const r = Math.min(4, barW / 2, bh);
+              const x1 = bx + barW;
+              const y1 = by + bh;
+              return `M ${bx} ${y1} L ${bx} ${by + r} Q ${bx} ${by} ${bx + r} ${by} L ${x1 - r} ${by} Q ${x1} ${by} ${x1} ${by + r} L ${x1} ${y1} Z`;
+            })();
             return (
               <g key={`${s.id}-${cIdx}`}>
-                <rect
-                  x={bx}
-                  y={by}
-                  width={barW}
-                  height={bh}
-                  rx={3}
+                <path
+                  d={barPath}
                   fill={fill}
-                  fillOpacity={hoveredIdx === null || isHovered ? 0.9 : 0.45}
+                  fillOpacity={hoveredIdx === null || isHovered ? 0.92 : 0.4}
+                  stroke="color-mix(in srgb, var(--color-ink) 20%, transparent)"
+                  strokeWidth={0.75}
                 />
                 {panel.showValues && (
                   <text
                     x={bx + barW / 2}
-                    y={Math.max(padTop + 10, by - 5)}
+                    y={Math.max(padTop + 10, by - 6)}
                     textAnchor="middle"
                     className="research-chart-val-label"
                   >
@@ -484,6 +488,36 @@ const ChartPanelView = ({ panel, isEn }: { panel: ChartPanel; isEn: boolean }) =
   return (
     <div className="research-chart-panel">
       <div className="research-chart-panel-title">{title}</div>
+      {/* Top-aligned editorial legend with circular dots */}
+      {panel.kind === 'scatter' && (panel.scatterLines?.length ?? 0) > 0 && (
+        <div className="research-chart-legend">
+          {(panel.scatterLines ?? []).map((line) => (
+            <span key={`sleg-${line.id}`} className="research-chart-legend-item">
+              <span className="research-chart-swatch" style={{ background: line.color }} />
+              <span>{isEn ? line.labelEn : line.labelZh}</span>
+            </span>
+          ))}
+        </div>
+      )}
+      {panel.kind !== 'scatter' && panel.series.length > 1 && (
+        <div className="research-chart-legend" role="group" aria-label={isEn ? 'Chart legend' : '图例'}>
+          {panel.series.map((s) => {
+            const isHidden = Boolean(hiddenIds[s.id]);
+            return (
+              <button
+                key={`leg-${s.id}`}
+                type="button"
+                className={`research-chart-legend-item${isHidden ? ' is-muted' : ''}`}
+                onClick={() => toggleSeries(s.id)}
+                aria-pressed={!isHidden}
+              >
+                <span className="research-chart-swatch" style={{ background: s.color }} />
+                <span>{isEn ? s.labelEn : s.labelZh}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div
         className="research-chart-svg-wrap"
         onMouseLeave={() => {
@@ -562,8 +596,7 @@ const ChartPanelView = ({ panel, isEn }: { panel: ChartPanel; isEn: boolean }) =
             );
           })}
 
-          {/* Axes */}
-          <line x1={padLeft} y1={padTop} x2={padLeft} y2={padTop + plotH} className="research-chart-axis" />
+          {/* Baseline only (minimal horizontal gridlines, no vertical axis wall) */}
           <line
             x1={padLeft}
             y1={padTop + plotH}
@@ -651,9 +684,11 @@ const ChartPanelView = ({ panel, isEn }: { panel: ChartPanel; isEn: boolean }) =
         {panel.kind !== 'scatter' && hoveredIdx !== null && (
           <div
             className="research-chart-tooltip"
-            style={{
-              left: `${Math.min(72, Math.max(8, (xCenter(hoveredIdx) / width) * 100))}%`,
-            }}
+            style={
+              xCenter(hoveredIdx) / width > 0.55
+                ? { right: `${Math.max(2, (1 - xCenter(hoveredIdx) / width) * 100)}%` }
+                : { left: `${Math.max(4, (xCenter(hoveredIdx) / width) * 100)}%` }
+            }
           >
             <div className="research-chart-tooltip-head">{categories[hoveredIdx]}</div>
             {visibleSeries.map((s) => {
@@ -690,37 +725,6 @@ const ChartPanelView = ({ panel, isEn }: { panel: ChartPanel; isEn: boolean }) =
           </div>
         )}
       </div>
-
-      {/* Interactive legend */}
-      {panel.kind === 'scatter' && (panel.scatterLines?.length ?? 0) > 0 && (
-        <div className="research-chart-legend">
-          {(panel.scatterLines ?? []).map((line) => (
-            <span key={`sleg-${line.id}`} className="research-chart-legend-item">
-              <span className="research-chart-swatch" style={{ background: line.color }} />
-              <span>{isEn ? line.labelEn : line.labelZh}</span>
-            </span>
-          ))}
-        </div>
-      )}
-      {panel.kind !== 'scatter' && panel.series.length > 1 && (
-        <div className="research-chart-legend" role="group" aria-label={isEn ? 'Chart legend' : '图例'}>
-          {panel.series.map((s) => {
-            const isHidden = Boolean(hiddenIds[s.id]);
-            return (
-              <button
-                key={`leg-${s.id}`}
-                type="button"
-                className={`research-chart-legend-item${isHidden ? ' is-muted' : ''}`}
-                onClick={() => toggleSeries(s.id)}
-                aria-pressed={!isHidden}
-              >
-                <span className="research-chart-swatch" style={{ background: s.color }} />
-                <span>{isEn ? s.labelEn : s.labelZh}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 };
