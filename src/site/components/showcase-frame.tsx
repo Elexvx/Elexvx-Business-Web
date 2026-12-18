@@ -43,9 +43,11 @@ function usePreviewScrollRise(facadeRef: RefObject<HTMLElement | null>, enabled:
 
     let rafId = 0;
     let appliedTranslateY = 0;
+    let inViewport = typeof IntersectionObserver !== 'function';
 
     const update = () => {
       rafId = 0;
+      if (!inViewport) return;
       const naturalTop = preview.getBoundingClientRect().top - appliedTranslateY;
       const frame = computeScrollRise(naturalTop, window.innerHeight);
       appliedTranslateY = frame.translateY;
@@ -53,14 +55,28 @@ function usePreviewScrollRise(facadeRef: RefObject<HTMLElement | null>, enabled:
     };
 
     const scheduleUpdate = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
+      if (!inViewport || rafId) return;
+      rafId = window.requestAnimationFrame(update);
     };
+
+    const observer =
+      typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inViewport = entry.isIntersecting;
+              if (inViewport) scheduleUpdate();
+            },
+            { rootMargin: '120px 0px' }
+          )
+        : null;
+    observer?.observe(preview);
 
     scheduleUpdate();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
+      observer?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);

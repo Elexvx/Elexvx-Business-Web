@@ -24,123 +24,148 @@ export const toCaseStudySummary = (item: CaseStudy): CaseStudySummary => omitFie
 
 const caseStudies: CaseStudy[] = [
   {
-    slug: 'kaicheng-international-journal-publishing-system',
-    title: 'ELEXVX 期刊管理与出版协同系统助力凯城国际',
-    titleEn: 'ELEXVX Journal Management & Publishing Collaboration System for Kaicheng International',
+    slug: 'google-colab-compute',
+    title: '依托 Google Colab 算力平台开展全栈算法与大模型训练',
+    titleEn: 'Full-Stack Algorithm and LLM Training Powered by Google Colab Compute',
     excerpt:
-      'ELEXVX 期刊管理与出版协同系统已在凯城国际出版社使用，围绕海外出版工作连接期刊策划、稿件流转、编辑协作、元数据整理与多语种发布。',
+      '算法研发与大语言模型训练全部由 Google Colab 平台提供算力支撑，涵盖 NVIDIA RTX PRO 6000 Blackwell（96 GB 显存）及 H100、A100、L4、T4 等多型号 GPU 算力底座。',
     excerptEn:
-      'ELEXVX Journal Management & Publishing Collaboration System is now used by Kaicheng International Publishing House to connect journal planning, manuscript workflows, editorial collaboration, metadata, and multilingual release for overseas publishing.',
-    publishedAt: '2026-09-07',
-    author: 'Elexvx',
-    keywords: ['期刊管理', '海外出版', '编辑协作', '多语种发布', '出版数字化'],
-    keywordsEn: [
-      'journal management',
-      'overseas publishing',
-      'editorial collaboration',
-      'multilingual release',
-      'publishing systems',
-    ],
-    category: '出版数字化',
-    categoryEn: 'Publishing systems',
+      'All core algorithm R&D and large language model training are powered by Google Colab compute across NVIDIA RTX PRO 6000 Blackwell (96 GB VRAM), H100, A100, L4, and T4 GPUs.',
+    publishedAt: '2026-12-17',
+    author: '研发中心',
+    keywords: ['Google Colab', '大模型训练', 'NVIDIA RTX PRO 6000', '96GB 显存', 'AI 算力'],
+    keywordsEn: ['Google Colab', 'LLM Training', 'NVIDIA RTX PRO 6000', '96 GB VRAM', 'AI Compute'],
+    category: '生态实践',
+    categoryEn: 'Ecosystem Integration',
     status: 'published',
-    cover: '/visuals/ai-safety-gradient.jpg',
-    body: `## 项目背景
+    cover: '/visuals/cases/google-colab-compute/cover.webp',
+    body: `![依托 Google Colab 开展算法与大模型训练](/visuals/cases/google-colab-compute/cover-banner.webp)
 
-凯城国际出版社持续推进海外出版业务，需要把期刊选题、作者沟通、审稿协作、编辑加工、排版校对、元数据整理与海外发行安排组织到一条清晰的工作链路中。原有流程分散在邮件、表格和即时沟通工具里，参与者很难在同一个页面看到稿件当前状态、下一步责任人和待处理事项。
+我们研发团队在大模型微调、垂类智能体评测与核心算法研发中的**全部训练与实验算力均由谷歌旗下大模型训练与云端算力平台 Google Colab 提供**。依托 Google Colab 稳定、弹性且高度可复现的云端 GPU 运行时体系，研发团队无需自建高成本重资产机房，即可按任务阶段灵活调度从入门验证到超大显存旗舰卡的完整 NVIDIA GPU 算力梯队，支撑多条产品与研究线持续迭代。
 
-ELEXVX 围绕“让出版流程可追踪，让协作信息可复用”的目标，为凯城国际出版社提供期刊管理与出版协同系统，帮助团队把一次次出版任务沉淀为可持续运行的工作方法。
+## 算力底座与在用 NVIDIA 显卡型号
 
-![ELEXVX 期刊管理与出版协同系统项目视觉](/visuals/ai-safety-gradient.jpg)
+针对大模型预训练实验、全参数与 LoRA 微调、长上下文推理验证以及传统深度学习与多模态算法开发等不同计算密度场景，团队在 Google Colab 平台集中使用以下 NVIDIA GPU 型号矩阵：
 
-图 1 ELEXVX 期刊管理与出版协同系统项目视觉。
+- **NVIDIA RTX PRO 6000 Blackwell（96 GB 显存 · G4 运行时）**：团队目前进行大参数模型训练、长上下文微调与高显存智能体链路验证的核心主力显卡。高达 **96 GB 的单卡 GDDR7 超大显存** 使 30B+ 参数级开源权重模型、长序列 KV 缓存压力测试与高批量多模态训练得以在单卡显存域内直接完成加载与梯度更新，省去复杂多卡拆分与跨节点通信开销，大幅缩短关键实验的收敛周期。
+- **NVIDIA H100（80 GB 显存）**：依托 Hopper 架构与第四代 Tensor Core，用于高吞吐 Transformer 模型训练、BF16 / FP8 混合精度加速试验以及底层量化与推理吞吐基准评测。
+- **NVIDIA A100（80 GB / 40 GB 显存）**：承担大语言模型监督微调（SFT）、偏好对齐训练（DPO）以及企业知识库检索增强生成（RAG）重排模型的常规批量训练任务。
+- **NVIDIA L4（24 GB 显存）**：服务于轻量级微调、视觉与图文多模态特征提取模型训练，以及面向生产部署前的低延迟推理验证。
+- **NVIDIA T4（16 GB 显存）**：用于早期算法原型快速验证、数据清洗管道调试、小参数基线模型回归测试与自动化脚本校验。
 
-## 从期刊管理到海外发行
+## 为什么选择 Google Colab 作为全栈训练平台
 
-系统以期刊和出版项目为基本单元，为每个项目建立统一的资料空间、人员关系和流程状态。编辑可以从选题或征稿开始创建任务，逐步记录稿件进入、初审、外审、修改、终审、排版和发布等节点；管理人员则可以按期刊、批次、责任人和时间范围查看整体进度。
+将全部算法及大模型训练管线统一在 Google Colab 上运行，使团队把工程精力集中在模型架构、数据质量与业务验证本身，而不是繁琐的集群运维：
 
-海外出版还需要处理语言版本、作者信息、摘要关键词、栏目分类、版权说明和发行渠道等资料。系统将这些信息作为结构化字段管理，减少重复录入，也让不同版本之间的对应关系更容易被复核。
+- **按需无缝切换多档显存规格**：开发调试期在 T4 与 L4 上快速试错，进入中大规模微调与高显存上下文实验时直接切换至 A100（40 GB / 80 GB）、H100（80 GB）乃至 **96 GB 显存的 NVIDIA RTX PRO 6000**，同一套训练脚本无需重写即可纵向平滑扩展。
+- **代码、数据与检查点一体化复现**：结合云端存储挂载与标准化 Notebook / CLI 任务封装，每次训练的超参数配置、损失曲线、量化参数与权重检查点均可完整归档与一键复现，直接对接团队的 KV 缓存优化与低比特量化研究管线。
+- **轻资产、高弹性研发节奏**：避免本地 GPU 机房空闲折旧与维护成本，配合团队在科研与商业项目上的波峰算力需求，随用随取、用完即释放，将算力投入精确匹配到每一次模型迭代。
 
-## 系统如何协作
+## 面向研究与产业应用的持续协同
 
-### 1. 统一项目台账
+当前，团队围绕大语言模型推理效率、长上下文显存管理、模型安全评测及行业智能系统的研发仍在持续推进。Google Colab 提供的 96 GB 旗舰级 NVIDIA RTX PRO 6000 及多型号 GPU 算力支撑，已成为日常算法工程化落地与科研探索的固定基础设施。`,
+    bodyEn: `![Full-stack algorithm and LLM training on Google Colab](/visuals/cases/google-colab-compute/cover-banner.webp)
 
-每本期刊、每一期内容和每项出版任务都有独立记录，编辑团队可以在一个入口中查看稿件、作者、审稿人、文件和时间节点。重要变更保留操作记录，方便在多人协作时回看处理过程。
+**All core compute for our algorithm R&D, large language model fine-tuning, and agent evaluation is powered by Google Colab**, Google’s cloud platform for machine learning and large-model training. By relying on Google Colab’s elastic, reproducible GPU runtime tiers, our R&D team avoids heavy on-premise cluster overhead while scaling smoothly from lightweight prototyping to ultra-high-VRAM single-GPU training runs.
 
-### 2. 让流程状态清楚可见
+## Compute Matrix and NVIDIA GPU Models in Use
 
-系统把出版工作拆分为可理解的阶段，并为不同角色显示对应的待办事项。编辑关注稿件质量和沟通，排版人员关注文件与校对，项目负责人关注批次进度和发布准备，所有人都以同一套状态作为协作依据。
+Across pre-training experiments, full-parameter and LoRA fine-tuning, long-context memory profiling, and multimodal algorithm development, the team provisions the following tiered NVIDIA GPU lineup on Google Colab:
 
-### 3. 支持多语种资料准备
+- **NVIDIA RTX PRO 6000 Blackwell (96 GB VRAM · G4 Runtime)**: Our flagship workhorse for large-parameter training, long-context window tuning, and memory-intensive agent loops. With **96 GB of GDDR7 VRAM on a single GPU**, 30B+ open-weight models, long-sequence KV-cache stress tests, and larger batch workloads fit inside one unified device memory space—eliminating multi-GPU sharding overhead and accelerating iteration speed.
+- **NVIDIA H100 (80 GB VRAM)**: Leveraged for high-throughput Transformer training experiments, BF16/FP8 mixed-precision kernels, and inference latency and quantization benchmarking.
+- **NVIDIA A100 (80 GB / 40 GB VRAM)**: Powers routine supervised fine-tuning (SFT), preference alignment (DPO), and enterprise retrieval-reranking model training.
+- **NVIDIA L4 (24 GB VRAM)**: Used for lightweight model adaptation, multimodal feature extraction, and pre-deployment inference efficiency checks.
+- **NVIDIA T4 (16 GB VRAM)**: Supports early algorithm prototyping, data-pipeline debugging, compact baseline regression runs, and automated notebook validation.
 
-围绕海外发行需要的英文标题、摘要、关键词、作者简介和版权信息，系统提供集中整理与校对的位置。中文原稿、英文版本和最终发布资料保持关联，便于在交付前完成逐项检查。
+## Why Google Colab Anchors Our Training Workflow
 
-### 4. 连接交付与发布
+Standardizing all algorithm and LLM training pipelines on Google Colab lets the engineering team focus directly on model quality, quantization accuracy, and real-world system reliability rather than hardware maintenance:
 
-出版文件、封面、目录、元数据和渠道资料按照项目归档。系统通过清单提醒团队完成发布前检查，将编辑完成与正式发行之间的交接变成可确认的步骤。
+- **Seamless Vertical Scaling Across VRAM Tiers**: Teams prototype quickly on T4 and L4 instances and switch directly to A100 (40 GB / 80 GB), H100 (80 GB), or the **96 GB NVIDIA RTX PRO 6000** for high-capacity training runs without rewriting training code.
+- **End-to-End Reproducibility**: With mounted cloud storage and standardized training notebooks, hyperparameters, evaluation metrics, and checkpoints remain archived and reproducible across our KV-cache and low-bit quantization pipelines.
+- **Elastic, Asset-Light Engineering Velocity**: Compute usage scales directly with active research milestones and customer delivery cycles, avoiding idle hardware depreciation while preserving access to enterprise Blackwell and Hopper silicon.
 
-## 交付重点
+## Ongoing Synergy Across Research and Delivery
 
-本次合作重点不在于增加一个孤立的后台页面，而在于把出版社已有的工作经验整理成可以共同使用的系统语言。项目从流程访谈和角色梳理开始，逐步明确数据对象、权限边界、状态变化和文件关系，再根据团队的实际节奏安排模块建设与验证。
+As our engineering team advances work in LLM inference efficiency, lifecycle-aware KV-cache management, model safety evaluation, and industrial AI systems, Google Colab’s 96 GB NVIDIA RTX PRO 6000 and multi-tier GPU infrastructure remain the foundational compute backbone behind every training run.`,
+  },
+  {
+    slug: 'humite-fnos-launch',
+    title: '开源藏书阁 Humite 首次上架飞牛 NAS（fnOS）应用市场',
+    titleEn: 'Open-Source Digital Library Humite Launches on the fnOS NAS App Center',
+    excerpt:
+      '开源自托管家庭数字藏书阁与三维书楼系统 Humite（书林）首次发布至飞牛私有云（fnOS）应用市场，为家庭与个人 NAS 用户提供开箱即用的数字藏书管理与沉浸式阅读体验。',
+    excerptEn:
+      'The open-source, self-hosted family digital library and 3D pavilion Humite has launched for the first time on the fnOS NAS App Center, bringing turnkey collection management and immersive reading to NAS users.',
+    publishedAt: '2026-12-16',
+    author: '研发中心',
+    keywords: ['Humite', '开源产品', '飞牛 NAS', '自托管', '应用市场'],
+    keywordsEn: ['Humite', 'Open-Source Product', 'fnOS NAS', 'Self-Hosted', 'App Center'],
+    category: '生态实践',
+    categoryEn: 'Ecosystem Integration',
+    status: 'published',
+    cover: '/visuals/cases/humite-fnos-launch/cover.webp',
+    body: `![Humite 首次发布至飞牛 NAS（fnOS）应用市场](/visuals/cases/humite-fnos-launch/cover-banner.webp)
 
-在系统落地过程中，ELEXVX 与凯城国际出版社围绕真实出版任务进行走查，持续调整字段、筛选条件、提醒方式和协作入口，让系统贴合编辑团队的日常工作，而不是要求团队改变全部工作习惯来适应工具。
+宏翔商道-Elexvx 研发的开源自托管家庭数字藏书阁与三维书楼系统 Humite（书林）正式首次上架飞牛私有云（fnOS）应用市场。这也是 Humite 开源发布以来首次以应用商店原生分发形态登陆国产 NAS 生态，让更多家庭与个人用户无需手动配置命令行环境，即可在私有云上搭建属于自己的长期数字书房。
 
-## 项目价值
+## 从容器编排到飞牛应用中心
 
-通过期刊管理、编辑协作、资料校验和发布准备的统一，凯城国际出版社可以更清楚地掌握海外出版项目的进展与责任边界。出版资料从分散文件变成有上下文的项目记录，后续的新一期、新期刊或新的海外渠道也可以沿用已经验证过的流程。
+对于许多家庭与个人用户而言，NAS 中往往长期沉淀了大量 EPUB 电子书与 PDF 文献资料，但文件分散在多层目录中，既缺乏统一的学科编目与封面展示，也难以满足多位家庭成员共同使用、各自保留阅读记录的需求。
 
-对 ELEXVX 而言，这次合作进一步验证了“从复杂工作流中提炼可复用系统”的方法：先理解业务现场，再组织数据和权限，最后用持续反馈推动产品化。系统的具体功能会随着凯城国际出版社的出版计划和海外合作范围继续演进。
+此前，Humite 主要面向具备容器运维经验的开发者与自托管玩家，通过源码仓库与 Docker Compose 方式部署运行。此次登陆飞牛 NAS（fnOS）应用市场后，系统将 API 服务、异步入库 Worker、持久化数据库与内嵌三维场景资源整合进面向应用中心的标准分发包中，大幅降低了普通用户从下载、配置到进入阅读的门槛。
 
-> 本案例为官网展示稿，具体合作范围、交付版本和后续计划以双方确认的信息为准。
-`,
-    bodyEn: `## Project context
+## 核心能力与面向 NAS 的设计
 
-Kaicheng International Publishing House is expanding its overseas publishing work and needs a clear workflow that connects journal planning, author communication, peer-review coordination, editorial processing, proofreading, metadata preparation, and international release. The existing work was spread across email, spreadsheets, and messaging tools, making it difficult for everyone to see the current manuscript status, the next owner, and outstanding tasks in one place.
+围绕「让好书相聚，让阅读归于自己」的产品理念，Humite 在设计之初即聚焦家庭 NAS 长期自托管场景，具备以下核心能力：
 
-ELEXVX provides the Journal Management & Publishing Collaboration System now used by Kaicheng International Publishing House. Built around one goal—to make the publishing workflow traceable and collaboration information reusable—the system turns individual publishing tasks into a working method that the team can continue to use.
+- **受控 NAS 书库纳管**：支持本地挂载书库目录扫描与流式上传，原生兼容 EPUB 与 PDF，集成 Thema 1.6 学科分类、SHA-256 文件去重校验与 2:3 封面规范裁切；所有写操作支持指纹预览与回滚保护，避免静默改写 NAS 原始藏书。
+- **「观文藏阁」三维明式书楼**：基于 Three.js 打造二层明式木构虚拟书楼，将 NAS 中的真实馆藏按学科 1:1 映射上架，支持第一人称步行漫游、书架定位、四时晨昏天色切换与每日读书签抽取。
+- **双引擎纸感阅读与文钞馆**：分别集成 epub.js 与 PDF.js 阅读器，支持自定义中文字体排版、阅读位置持久化、多色划线批注与独立笔记；内置网页文章剪藏「文钞馆」与全馆知识图谱网络，便于沉淀长期阅读脉络。
+- **全家共享藏书，个人隐私隔离**：提供主人、管理员与成员三级权限体系，全家人可共览同一套典藏书目，而每个人的阅读进度、书签、划线与笔记均在数据库查询层按账号严格隔离，并配备支持 TOTP 二次验证的加密秘阁空间。
 
-![ELEXVX journal management and publishing collaboration system for Kaicheng International](/visuals/ai-safety-gradient.jpg)
+## 安装使用与开源共建
 
-Figure 1. Visual for the ELEXVX journal management and publishing collaboration system used by Kaicheng International.
+飞牛私有云（fnOS）用户现在可直接打开系统内置的应用市场，搜索并安装 Humite，在配置界面挂载本地书库目录后，即可通过浏览器访问完整书库后台、双引擎阅读器与「观文藏阁」三维空间。
 
-## From journal management to international release
+作为开源项目，Humite 将持续围绕文档解析、阅读器体验与更多 NAS 平台适配迭代演进。欢迎社区用户与开发者前往项目仓库交流反馈、提交建议或参与共建。
 
-The system treats journals and publishing projects as the primary units. Each project has a shared space for materials, people, and workflow status. Editors can create a task from a topic or call for papers and record each stage from submission, initial review, peer review, revision, and final review through layout and release. Managers can view progress by journal, issue, owner, or date range.
+[了解 Humite 产品详情与技术架构](/products/humite/)
 
-International publishing also requires language versions, author information, abstracts, keywords, section categories, copyright statements, and channel materials. The system manages these items as structured fields so the team can reduce duplicate entry and review the relationships between versions more easily.
+[访问 Humite（Silvae）GitHub 开源仓库](https://github.com/johntao2004/Silvae)
 
-## How the system supports collaboration
+[浏览飞牛私有云（fnOS）官网](https://www.fnnas.com/)`,
+    bodyEn: `![Humite launches on the fnOS NAS App Center for the first time](/visuals/cases/humite-fnos-launch/cover-banner.webp)
 
-### 1. One project register
+Humite, the open-source, self-hosted family digital library and 3D pavilion developed by Hongxiang Shangdao-Elexvx, has officially launched for the first time on the fnOS NAS App Center. This marks Humite’s first native app-center distribution in a domestic NAS ecosystem since its open-source release, enabling households and individual readers to set up a long-term private digital study without manual command-line configuration.
 
-Every journal, issue, and publishing task has its own record. Editors can review manuscripts, authors, reviewers, files, and milestones from one entry point. Important changes retain an activity history so the team can revisit decisions in a multi-person workflow.
+## From Container Orchestration to the fnOS App Center
 
-### 2. Visible workflow status
+For many households and individuals, a NAS quietly accumulates large collections of EPUB e-books and PDF documents over time—often scattered across nested folders without unified subject cataloging, cover organization, or isolated reading records for different family members.
 
-The system breaks publishing into understandable stages and shows each role its relevant tasks. Editors focus on manuscript quality and communication, production staff focus on files and proofreading, and project owners focus on issue progress and release readiness. Everyone works from the same status model.
+Previously, Humite primarily served developers and self-hosting enthusiasts experienced with containers via source builds and Docker Compose. By packaging the API server, asynchronous ingestion worker, persistent database, and embedded 3D pavilion assets into a standard package for the fnOS App Center, everyday NAS users can move from installation and storage mounting straight into reading with minimal setup friction.
 
-### 3. Multilingual preparation
+## Core Capabilities Built for NAS Self-Hosting
 
-For English titles, abstracts, keywords, author biographies, and copyright information required for overseas release, the system provides a shared place for preparation and review. Chinese source material, English versions, and final publishing assets remain linked so the team can check them item by item before delivery.
+Guided by the principle of bringing books together while keeping reading personal, Humite was engineered from day one for long-term NAS self-hosting with the following core capabilities:
 
-### 4. Connected delivery and release
+- **Controlled NAS Archive Ingestion**: Supports scanning mounted NAS directories and streaming uploads with native EPUB and PDF compatibility, Thema 1.6 subject classification, SHA-256 deduplication, and standardized 2:3 cover cropping. Write operations preview fingerprints with rollback protection so original NAS files are never silently altered.
+- **Guanwen Library 3D Ming Pavilion**: Powered by Three.js, this two-story Ming-style timber virtual pavilion maps real NAS holdings 1:1 onto shelves by subject, supporting first-person walking tours, shelf navigation, seasonal day-night atmosphere presets, and daily reading fortune cards.
+- **Dual-Engine Reader & Article Clippings**: Integrates epub.js and PDF.js for reflowable and fixed-layout reading with custom Chinese typography, persistent progress, multi-color highlights, and independent notes, paired with offline web article clipping and a library-wide knowledge graph.
+- **Shared Household Catalog, Private Per-Account Isolation**: Provides three-tier Owner, Admin, and Member permissions so families share one curated catalog while isolating reading progress, bookmarks, highlights, and notes per account at the query layer, complemented by an encrypted Vault protected with TOTP 2FA.
 
-Publishing files, covers, tables of contents, metadata, and channel materials are archived by project. A release checklist helps the team confirm each handoff between editorial completion and formal publication.
+## Installation & Open-Source Collaboration
 
-## Delivery focus
+fnOS users can now open the built-in App Center, search for and install Humite, mount their local book directory during setup, and immediately access the full library workspace, dual-engine reader, and 3D Guanwen Library through the browser.
 
-The work was not about adding an isolated administration screen. It was about translating the publisher's existing experience into a shared system language. The project began with workflow interviews and role mapping, then clarified data objects, permission boundaries, status transitions, and file relationships before modules were built and reviewed against the team's actual rhythm.
+As an open-source project, Humite will continue evolving its document parsing, reading experience, and broader NAS platform support. Community members and developers are welcome to visit the repository to share feedback, report issues, or contribute.
 
-ELEXVX and Kaicheng International Publishing House walked through real publishing tasks during implementation and refined fields, filters, reminders, and collaboration entry points. This kept the system close to the editorial team's daily work instead of asking the team to replace its entire working method for the tool.
+[Explore Humite’s features and architecture](/products/humite/)
 
-## Project value
+[Visit the Humite (Silvae) GitHub repository](https://github.com/johntao2004/Silvae)
 
-By bringing journal management, editorial collaboration, material checks, and release preparation together, Kaicheng International Publishing House can see the progress and ownership boundaries of overseas publishing projects more clearly. Publishing materials become contextual project records instead of disconnected files, and the validated workflow can be reused for new issues, journals, and international channels.
-
-For ELEXVX, the collaboration further validates a method for turning complex workflows into reusable systems: understand the working context first, organize data and permissions next, and use continuous feedback to guide productization. The system will continue to evolve with Kaicheng International Publishing House's publishing schedule and international partnerships.
-
-> This is a website case-study draft. The specific scope, delivered version, and follow-up plan remain subject to confirmation by both parties.
-`,
+[Visit the official fnOS website](https://www.fnnas.com/)`,
   },
 ];
 

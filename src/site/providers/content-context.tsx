@@ -11,31 +11,58 @@ const ContentContext = createContext<InsightSummary[]>([]);
 const RoutePathsContext = createContext<string[]>([]);
 
 const NewsContext = createContext<NewsSummary[]>([]);
+const NewsCategoriesContext = createContext<ReadonlyArray<string> | undefined>(undefined);
+
+const asInsightSummary = (item: Insight | InsightSummary): InsightSummary =>
+  'body' in item ? toInsightSummary(item) : item;
+
+const asNewsSummary = (item: NewsItem | NewsSummary): NewsSummary => ('body' in item ? toNewsSummary(item) : item);
 
 export const ContentProvider = ({
   insights,
   news,
+  newsCategories,
   children,
   routePaths,
 }: {
-  insights: ReadonlyArray<Insight | InsightSummary>;
-  news: ReadonlyArray<NewsItem | NewsSummary>;
+  insights?: ReadonlyArray<Insight | InsightSummary>;
+  news?: ReadonlyArray<NewsItem | NewsSummary>;
+  newsCategories?: ReadonlyArray<string>;
   children: ReactNode;
-  routePaths: string[];
+  routePaths?: string[];
 }) => {
+  const parentInsights = useContext(ContentContext);
+  const parentNews = useContext(NewsContext);
+  const parentRoutePaths = useContext(RoutePathsContext);
+  const parentNewsCategories = useContext(NewsCategoriesContext);
+
   const availableInsights = useMemo(
-    () => insights.filter((item) => !isDisabledPath(`/insights/${item.slug}`)).map(toInsightSummary),
-    [insights]
+    () =>
+      insights
+        ? insights.filter((item) => !isDisabledPath(`/insights/${item.slug}`)).map(asInsightSummary)
+        : parentInsights,
+    [insights, parentInsights]
   );
   const availableNews = useMemo(
-    () => news.filter((item) => !isDisabledPath(`/news/${item.slug}`)).map(toNewsSummary),
-    [news]
+    () => (news ? news.filter((item) => !isDisabledPath(`/news/${item.slug}`)).map(asNewsSummary) : parentNews),
+    [news, parentNews]
+  );
+  const resolvedRoutePaths = routePaths ?? parentRoutePaths;
+  const resolvedNewsCategories = useMemo(
+    () =>
+      newsCategories ??
+      (news
+        ? [...new Set(availableNews.filter((item) => item.status === 'published').map((item) => item.category))]
+        : parentNewsCategories),
+    [newsCategories, news, availableNews, parentNewsCategories]
   );
 
   return (
     <ContentContext.Provider value={availableInsights}>
       <NewsContext.Provider value={availableNews}>
-        <RoutePathsContext.Provider value={routePaths}>{children}</RoutePathsContext.Provider>
+        <NewsCategoriesContext.Provider value={resolvedNewsCategories}>
+          <RoutePathsContext.Provider value={resolvedRoutePaths}>{children}</RoutePathsContext.Provider>
+        </NewsCategoriesContext.Provider>
       </NewsContext.Provider>
     </ContentContext.Provider>
   );
@@ -60,9 +87,10 @@ export const useAvailableLink = () => {
 export const useVisibleNavigationGroups = (): NavigationGroup[] => {
   const isAvailableLink = useAvailableLink();
   const publishedNews = usePublishedNews();
+  const explicitNewsCategories = useContext(NewsCategoriesContext);
 
   return useMemo(() => {
-    const newsCategories = publishedNews.map((item) => item.category);
+    const newsCategories = [...(explicitNewsCategories ?? publishedNews.map((item) => item.category))];
     return withNewsCategories(navigationGroups, newsCategories)
       .map((group) => ({
         ...group,
@@ -74,5 +102,5 @@ export const useVisibleNavigationGroups = (): NavigationGroup[] => {
           .filter((column) => column.links.length > 0),
       }))
       .filter((group) => isAvailableLink(group.href) && group.columns.length > 0);
-  }, [isAvailableLink, publishedNews]);
+  }, [explicitNewsCategories, isAvailableLink, publishedNews]);
 };

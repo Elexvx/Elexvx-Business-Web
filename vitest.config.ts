@@ -7,6 +7,8 @@ export default defineConfig({
       '**/node_modules/**',
       '**/dist/**',
       '**/dist-dev/**',
+      '**/.next/**',
+      '**/.local/**',
       '**/esa/**',
       '**/.git/**',
       '**/.claude/**',

@@ -517,117 +517,121 @@
     "width": 4944,
     "height": 3491,
     "variants": [
-      { "src": "/optimized/2bbe4b775b2c2140-480.webp", "width": 480 },
-      { "src": "/optimized/2bbe4b775b2c2140-960.webp", "width": 960 },
-      { "src": "/optimized/2bbe4b775b2c2140-1600.webp", "width": 1600 }
+      { "src": "/optimized/fef13c4d0518e541-960.webp", "width": 960 },
+      { "src": "/optimized/fef13c4d0518e541-1600.webp", "width": 1600 },
+      { "src": "/optimized/fef13c4d0518e541-2400.webp", "width": 2400 }
     ]
   },
   "/company/qualifications/campus-portal-1.png": {
     "width": 1800,
     "height": 1273,
     "variants": [
-      { "src": "/optimized/fb42208b3fdc0ac0-480.webp", "width": 480 },
-      { "src": "/optimized/fb42208b3fdc0ac0-960.webp", "width": 960 },
-      { "src": "/optimized/fb42208b3fdc0ac0-1600.webp", "width": 1600 }
+      { "src": "/optimized/1cf2e525d3dfe47a-960.webp", "width": 960 },
+      { "src": "/optimized/1cf2e525d3dfe47a-1600.webp", "width": 1600 },
+      { "src": "/optimized/1cf2e525d3dfe47a-1800.webp", "width": 1800 }
     ]
   },
   "/company/qualifications/crane-plan-1.png": {
     "width": 1800,
     "height": 1273,
     "variants": [
-      { "src": "/optimized/fa7b91a04d76bf5f-480.webp", "width": 480 },
-      { "src": "/optimized/fa7b91a04d76bf5f-960.webp", "width": 960 },
-      { "src": "/optimized/fa7b91a04d76bf5f-1600.webp", "width": 1600 }
+      { "src": "/optimized/1ea0627e3f21a954-960.webp", "width": 960 },
+      { "src": "/optimized/1ea0627e3f21a954-1600.webp", "width": 1600 },
+      { "src": "/optimized/1ea0627e3f21a954-1800.webp", "width": 1800 }
     ]
   },
   "/company/qualifications/elexvx-artwork-1.png": {
     "width": 1800,
     "height": 1272,
     "variants": [
-      { "src": "/optimized/702f060a83fafe03-480.webp", "width": 480 },
-      { "src": "/optimized/702f060a83fafe03-960.webp", "width": 960 },
-      { "src": "/optimized/702f060a83fafe03-1600.webp", "width": 1600 }
+      { "src": "/optimized/73fa3f83a4496522-960.webp", "width": 960 },
+      { "src": "/optimized/73fa3f83a4496522-1600.webp", "width": 1600 },
+      { "src": "/optimized/73fa3f83a4496522-1800.webp", "width": 1800 }
     ]
   },
   "/company/qualifications/elexvx-artwork-2.png": {
     "width": 1272,
     "height": 1800,
     "variants": [
-      { "src": "/optimized/d3985bc8c2cbc9d7-480.webp", "width": 480 },
-      { "src": "/optimized/d3985bc8c2cbc9d7-960.webp", "width": 960 },
-      { "src": "/optimized/d3985bc8c2cbc9d7-1272.webp", "width": 1272 }
+      { "src": "/optimized/5de771a11a700ab9-960.webp", "width": 960 },
+      { "src": "/optimized/5de771a11a700ab9-1272.webp", "width": 1272 }
     ]
   },
   "/company/qualifications/elexvx-dci-1.png": {
     "width": 1800,
     "height": 1275,
     "variants": [
-      { "src": "/optimized/51b261d53596e6b9-480.webp", "width": 480 },
-      { "src": "/optimized/51b261d53596e6b9-960.webp", "width": 960 },
-      { "src": "/optimized/51b261d53596e6b9-1600.webp", "width": 1600 }
+      { "src": "/optimized/5bc5a79a4acfbff2-960.webp", "width": 960 },
+      { "src": "/optimized/5bc5a79a4acfbff2-1600.webp", "width": 1600 },
+      { "src": "/optimized/5bc5a79a4acfbff2-1800.webp", "width": 1800 }
     ]
   },
   "/company/qualifications/elexvx-trademark-83097947.png": {
     "width": 6347,
     "height": 9024,
     "variants": [
-      { "src": "/optimized/e8cc0dd1522fb46e-480.webp", "width": 480 },
-      { "src": "/optimized/e8cc0dd1522fb46e-960.webp", "width": 960 },
-      { "src": "/optimized/e8cc0dd1522fb46e-1600.webp", "width": 1600 }
+      { "src": "/optimized/310e5ca2709cc03d-960.webp", "width": 960 },
+      { "src": "/optimized/310e5ca2709cc03d-1600.webp", "width": 1600 },
+      { "src": "/optimized/310e5ca2709cc03d-2400.webp", "width": 2400 }
     ]
+  },
+  "/company/qualifications/ip-agency-filing.png": {
+    "width": 836,
+    "height": 500,
+    "variants": [{ "src": "/optimized/17ab0fad3e1d1646-836.webp", "width": 836 }]
   },
   "/company/qualifications/labor-dispatch-license.png": {
     "width": 3309,
     "height": 2339,
     "variants": [
-      { "src": "/optimized/cdd3300cd2e32ec8-480.webp", "width": 480 },
-      { "src": "/optimized/cdd3300cd2e32ec8-960.webp", "width": 960 },
-      { "src": "/optimized/cdd3300cd2e32ec8-1600.webp", "width": 1600 }
+      { "src": "/optimized/b24ddadc7a46432e-960.webp", "width": 960 },
+      { "src": "/optimized/b24ddadc7a46432e-1600.webp", "width": 1600 },
+      { "src": "/optimized/b24ddadc7a46432e-2400.webp", "width": 2400 }
     ]
   },
-  "/company/qualifications/patent-acceptance-2026200816889.png": {
-    "width": 3969,
-    "height": 5613,
+  "/company/qualifications/patent-acceptance-2026219828021.png": {
+    "width": 2480,
+    "height": 3508,
     "variants": [
-      { "src": "/optimized/88acb231f56961d8-480.webp", "width": 480 },
-      { "src": "/optimized/88acb231f56961d8-960.webp", "width": 960 },
-      { "src": "/optimized/88acb231f56961d8-1600.webp", "width": 1600 }
+      { "src": "/optimized/c0c321d971285235-960.webp", "width": 960 },
+      { "src": "/optimized/c0c321d971285235-1600.webp", "width": 1600 },
+      { "src": "/optimized/c0c321d971285235-2400.webp", "width": 2400 }
     ]
   },
   "/company/qualifications/software-2022SR1632187.png": {
     "width": 2480,
     "height": 3360,
     "variants": [
-      { "src": "/optimized/2fcb2dbe486b3c8e-480.webp", "width": 480 },
-      { "src": "/optimized/2fcb2dbe486b3c8e-960.webp", "width": 960 },
-      { "src": "/optimized/2fcb2dbe486b3c8e-1600.webp", "width": 1600 }
+      { "src": "/optimized/e5598ae223f9b777-960.webp", "width": 960 },
+      { "src": "/optimized/e5598ae223f9b777-1600.webp", "width": 1600 },
+      { "src": "/optimized/e5598ae223f9b777-2400.webp", "width": 2400 }
     ]
   },
   "/company/qualifications/software-2023SR0755057.jpg": {
     "width": 2480,
     "height": 3360,
     "variants": [
-      { "src": "/optimized/07add958c9941a41-480.webp", "width": 480 },
-      { "src": "/optimized/07add958c9941a41-960.webp", "width": 960 },
-      { "src": "/optimized/07add958c9941a41-1600.webp", "width": 1600 }
+      { "src": "/optimized/15aaff9915089bc1-960.webp", "width": 960 },
+      { "src": "/optimized/15aaff9915089bc1-1600.webp", "width": 1600 },
+      { "src": "/optimized/15aaff9915089bc1-2400.webp", "width": 2400 }
     ]
   },
   "/company/qualifications/software-2026SR0501747.png": {
     "width": 6347,
     "height": 8587,
     "variants": [
-      { "src": "/optimized/697abc30bc036361-480.webp", "width": 480 },
-      { "src": "/optimized/697abc30bc036361-960.webp", "width": 960 },
-      { "src": "/optimized/697abc30bc036361-1600.webp", "width": 1600 }
+      { "src": "/optimized/289a18f05af82c1e-960.webp", "width": 960 },
+      { "src": "/optimized/289a18f05af82c1e-1600.webp", "width": 1600 },
+      { "src": "/optimized/289a18f05af82c1e-2400.webp", "width": 2400 }
     ]
   },
   "/company/qualifications/technology-sme.png": {
     "width": 2287,
     "height": 1711,
     "variants": [
-      { "src": "/optimized/d4007cd5139d1d07-480.webp", "width": 480 },
-      { "src": "/optimized/d4007cd5139d1d07-960.webp", "width": 960 },
-      { "src": "/optimized/d4007cd5139d1d07-1600.webp", "width": 1600 }
+      { "src": "/optimized/42c93bd2dbbe05ab-960.webp", "width": 960 },
+      { "src": "/optimized/42c93bd2dbbe05ab-1600.webp", "width": 1600 },
+      { "src": "/optimized/42c93bd2dbbe05ab-2287.webp", "width": 2287 }
     ]
   },
   "/images/post/doc/20250717/01.PNG": {
@@ -1473,6 +1477,44 @@
       { "src": "/optimized/f0bb303d1ea06534-480.webp", "width": 480 },
       { "src": "/optimized/f0bb303d1ea06534-960.webp", "width": 960 },
       { "src": "/optimized/f0bb303d1ea06534-1586.webp", "width": 1586 }
+    ]
+  },
+  "/visuals/cases/google-colab-compute/cover-banner.webp": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/7ff534d2551e572a-480.webp", "width": 480 },
+      { "src": "/optimized/7ff534d2551e572a-960.webp", "width": 960 },
+      { "src": "/optimized/7ff534d2551e572a-1440.webp", "width": 1440 },
+      { "src": "/optimized/7ff534d2551e572a-2560.webp", "width": 2560 }
+    ]
+  },
+  "/visuals/cases/google-colab-compute/cover.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/3b94582b794aa2b4-480.webp", "width": 480 },
+      { "src": "/optimized/3b94582b794aa2b4-960.webp", "width": 960 },
+      { "src": "/optimized/3b94582b794aa2b4-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/cases/humite-fnos-launch/cover-banner.webp": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/180d664e87a301b6-480.webp", "width": 480 },
+      { "src": "/optimized/180d664e87a301b6-960.webp", "width": 960 },
+      { "src": "/optimized/180d664e87a301b6-1440.webp", "width": 1440 },
+      { "src": "/optimized/180d664e87a301b6-2560.webp", "width": 2560 }
+    ]
+  },
+  "/visuals/cases/humite-fnos-launch/cover.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/a7ca01cad18a7a07-480.webp", "width": 480 },
+      { "src": "/optimized/a7ca01cad18a7a07-960.webp", "width": 960 },
+      { "src": "/optimized/a7ca01cad18a7a07-1440.webp", "width": 1440 }
     ]
   },
   "/visuals/industrial-intelligence-gradient.jpg": {

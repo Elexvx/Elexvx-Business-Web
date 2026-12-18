@@ -76,16 +76,16 @@ describe('content publication gates', () => {
     expect(firstPageOnly).not.toContain('/news/page/2');
   });
 
-  it('publishes the cooperation case as its own route with an English body', () => {
+  it('excludes the withdrawn Kaicheng International cooperation case study', () => {
     const insights = loadInsights();
     const news = loadNews();
     const routes = getStaticRoutes(insights, news).map((route) => route.path);
-    expect(publishedCaseStudies).toHaveLength(1);
-    expect(routes).toContain(`/cases/${publishedCaseStudies[0].slug}`);
-    expect(publishedCaseStudies[0].title).toBe('ELEXVX 期刊管理与出版协同系统助力凯城国际');
-    expect(publishedCaseStudies[0].excerpt).toContain('凯城国际出版社');
-    expect(publishedCaseStudies[0].titleEn).toContain('ELEXVX Journal Management & Publishing Collaboration System');
-    expect(publishedCaseStudies[0].bodyEn).toContain('Kaicheng International Publishing House');
+    const slug = 'kaicheng-international-journal-publishing-system';
+    expect(publishedCaseStudies.some((item) => item.slug === slug)).toBe(false);
+    expect(publishedCaseStudies.some((item) => item.slug === 'humite-fnos-launch')).toBe(true);
+    expect(routes).toContain('/cases');
+    expect(routes).toContain('/cases/humite-fnos-launch');
+    expect(routes).not.toContain(`/cases/${slug}`);
   });
 
   it('excludes the withdrawn ElexvxAI announcement and its former activity redirects', () => {

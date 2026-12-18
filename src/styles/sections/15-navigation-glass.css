@@ -1,10 +1,7 @@
-/* The bar stays translucent. The open panel sits on a solid theme surface. */
+/* Keep both the navigation bar and its open panel on a solid theme surface. */
 html[data-theme] .site-shell-openai .global-nav {
-  --navigation-glass: rgba(0, 0, 0, 0.96);
-  background: var(--navigation-glass);
-}
-html[data-theme='light'] .site-shell-openai .global-nav {
-  --navigation-glass: rgba(255, 255, 255, 0.96);
+  --navigation-glass: var(--color-canvas);
+  background: var(--color-canvas);
 }
 html[data-theme] .site-shell-openai .global-nav .desktop-menu-panel {
   background: var(--color-canvas);

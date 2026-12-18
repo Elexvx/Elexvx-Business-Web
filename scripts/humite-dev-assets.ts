@@ -2,6 +2,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 
 const contentTypes: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
@@ -128,15 +129,9 @@ export async function startHumiteDevAssetServer(
         return;
       }
 
-      const stream = createReadStream(resolved.file);
-      stream.on('error', () => {
-        if (!response.headersSent) {
-          response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-        }
-        response.destroy();
-      });
-      stream.pipe(response);
-    })().catch(() => {
+      await pipeline(createReadStream(resolved.file), response);
+    })().catch((error: unknown) => {
+      if ((error as NodeJS.ErrnoException)?.code === 'ERR_STREAM_PREMATURE_CLOSE') return;
       if (!response.headersSent) {
         response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
       }

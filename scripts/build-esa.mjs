@@ -20,6 +20,7 @@ for (const prefix of ['', '/en']) {
   for (const placeholder of [
     'insights/__empty__',
     'activities/__empty__',
+    'cases/__empty__',
     'products/__empty__',
     'news/page/__empty__',
     'news/category/__empty__',

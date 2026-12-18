@@ -11,8 +11,11 @@ import { metadata as statusZhMetadata } from '../src/app/status/page';
 import { brandedHomepageTitle, brandedPageTitle, metadataForRoute } from '../src/site/routing/metadata-base';
 import { insightArticleStructuredData } from '../src/site/seo/insight-article-json-ld';
 import { newsArticleStructuredData } from '../src/site/seo/news-article-json-ld';
+import { CANONICAL_ORIGIN } from '../src/data/site-origins';
 import { activityArticleStructuredData } from '../src/site/seo/activity-article-json-ld';
+import { caseStudyArticleStructuredData } from '../src/site/seo/case-study-article-json-ld';
 import { buildBreadcrumbStructuredData, buildSoftwareApplicationStructuredData } from '../src/site/seo/structured-data';
+import { publishedCaseStudies } from '../src/data/case-studies';
 import { publishedResearch } from '../src/data/research-articles';
 
 describe('static share metadata', () => {
@@ -251,5 +254,50 @@ describe('static share metadata', () => {
       url: 'https://www.elexvx.com/en/products/humite/',
       inLanguage: 'en',
     });
+  });
+
+  it('emits localized Article and BreadcrumbList JSON-LD for published case studies', () => {
+    const item = publishedCaseStudies[0];
+    expect(item).toBeDefined();
+
+    const enMeta = nextMetadata(`/cases/${item.slug}`, 'en');
+    expect(enMeta.title).toEqual({ absolute: `Hongxiang Shangdao-Elexvx — ${item.titleEn}` });
+
+    const zhJsonLd = JSON.parse(caseStudyArticleStructuredData(item, 'zh-CN'));
+    const enJsonLd = JSON.parse(caseStudyArticleStructuredData(item, 'en'));
+    expect(zhJsonLd).toMatchObject({
+      '@type': 'Article',
+      headline: item.title,
+      url: `${CANONICAL_ORIGIN}/cases/${item.slug}/`,
+      articleSection: item.category,
+      inLanguage: 'zh-CN',
+    });
+    expect(enJsonLd).toMatchObject({
+      '@type': 'Article',
+      headline: item.titleEn,
+      url: `${CANONICAL_ORIGIN}/en/cases/${item.slug}/`,
+      articleSection: item.categoryEn,
+      keywords: item.keywordsEn,
+      inLanguage: 'en',
+    });
+    expect(JSON.stringify(enJsonLd)).not.toMatch(/[\u4e00-\u9fff]/u);
+
+    const caseBreadcrumb = JSON.parse(
+      buildBreadcrumbStructuredData({
+        path: `/cases/${item.slug}`,
+        locale: 'en',
+        title: item.titleEn,
+      })
+    );
+    expect(caseBreadcrumb.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${CANONICAL_ORIGIN}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Cases', item: `${CANONICAL_ORIGIN}/en/cases/` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: item.titleEn,
+        item: `${CANONICAL_ORIGIN}/en/cases/${item.slug}/`,
+      },
+    ]);
   });
 });

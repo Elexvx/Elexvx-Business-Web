@@ -31,14 +31,14 @@ const sendRawRequest = (origin: string, path: string, method = 'GET') =>
   );
 
 describe('startHumiteDevAssetServer', () => {
-  let assetServer: Awaited<ReturnType<typeof startHumiteDevAssetServer>>;
+  let assetServer!: Awaited<ReturnType<typeof startHumiteDevAssetServer>>;
 
   beforeAll(async () => {
     assetServer = await startHumiteDevAssetServer();
   });
 
   afterAll(async () => {
-    await assetServer.close();
+    await assetServer?.close();
   });
 
   it('serves the Humite showcase index page with query params', async () => {

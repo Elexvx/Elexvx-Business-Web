@@ -5,6 +5,7 @@ import { useRef, type RefObject } from 'react';
 import type { NavigationGroup } from '../../data/research-navigation';
 import type { Locale } from '../providers/i18n-context';
 import { classNames } from './ui';
+import { CloseIcon } from './inline-icons';
 import { ModalContent } from './primitives/modal';
 
 const NavigationSearch = dynamic(() => import('./navigation-search').then((module) => module.NavigationSearch));
@@ -33,15 +34,21 @@ export const MobileNavigationDrawer = ({
   onClose: () => void;
 }) => {
   const portalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div ref={portalRef}>
       <ModalContent
         container={portalRef.current}
         returnFocusRef={triggerRef}
+        overlayClassName="mobile-navigation-overlay"
         className={classNames('mobile-navigation', tone === 'dark' && 'mobile-navigation-dark', menuOpen && 'is-open')}
         id="mobile-navigation"
         aria-describedby={undefined}
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          closeButtonRef.current?.focus({ preventScroll: true });
+        }}
         onEscapeKeyDown={(event) => {
           const search = event.target instanceof Element ? event.target.closest('.navigation-search') : null;
           if (search?.querySelector<HTMLInputElement>('input')?.value) event.preventDefault();
@@ -53,8 +60,14 @@ export const MobileNavigationDrawer = ({
         <div className="mobile-navigation-inner">
           <div className="mobile-navigation-heading">
             {menuOpen && <NavigationSearch onNavigate={onClose} />}
-            <button type="button" className="mobile-close-button" onClick={onClose} aria-label={t('关闭导航菜单')}>
-              ×
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="mobile-close-button"
+              onClick={onClose}
+              aria-label={t('关闭导航菜单')}
+            >
+              <CloseIcon />
             </button>
           </div>
           <nav className="mobile-navigation-groups" aria-label={t('移动端主导航')}>

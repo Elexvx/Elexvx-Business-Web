@@ -1,5 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { ensureHumiteCliEnv } from './humite-env';
+
+await ensureHumiteCliEnv(import.meta.url);
 import { contentPath, loadInsights } from '../src/content/loader';
 import { loadNews, newsContentPath } from '../src/content/news-loader';
 import type { Insight, NewsItem } from '../src/content/types';

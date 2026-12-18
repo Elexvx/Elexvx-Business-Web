@@ -22,26 +22,21 @@ export const homeBrands: HomeBrand[] = [
     logo: { src: '/brand/ecosystem/alibaba-cloud-wordmark.svg', width: 644, height: 72, format: 'wide-wordmark' },
   },
   {
-    name: '腾讯',
+    name: 'Google Cloud',
     colorful: true,
-    logo: { src: '/brand/ecosystem/tencent.svg', width: 1015, height: 130, format: 'wide-wordmark' },
+    logo: { src: '/brand/ecosystem/google-cloud.svg', width: 178, height: 30, format: 'wide-wordmark' },
   },
   {
-    name: 'Apple',
-    logo: { src: '/brand/ecosystem/apple.svg', width: 2424, height: 830 },
-  },
-  {
-    name: 'Google',
+    name: 'Google Colab',
     colorful: true,
-    logo: { src: '/brand/ecosystem/google-wordmark.svg', width: 750, height: 258 },
+    logo: { src: '/brand/ecosystem/google-colab.webp', width: 96, height: 96 },
+    showName: true,
   },
   {
-    name: 'GitHub',
-    logo: { src: '/brand/ecosystem/github.svg', width: 106, height: 25 },
-  },
-  {
-    name: 'OpenAI',
-    logo: { src: '/brand/ecosystem/openai-wordmark.svg', width: 936, height: 231 },
+    name: 'Gemini',
+    colorful: true,
+    logo: { src: '/brand/ecosystem/gemini.svg', width: 24, height: 24 },
+    showName: true,
   },
   {
     name: 'DeepSeek',
@@ -49,22 +44,27 @@ export const homeBrands: HomeBrand[] = [
     logo: { src: '/brand/ecosystem/deepseek.svg', width: 1810, height: 384 },
   },
   {
-    name: 'Grok',
-    logo: { src: '/brand/ecosystem/grok.svg', width: 88, height: 33 },
+    name: 'Vercel',
+    logo: { src: '/brand/ecosystem/vercel.svg', width: 283, height: 64 },
   },
   {
-    name: '桐谷霁屿',
-    logo: { src: '/brand/ecosystem/tongujiyu.png', width: 1280, height: 1280, format: 'wide-symbol' },
+    name: 'Apple',
+    logo: { src: '/brand/ecosystem/apple.svg', width: 2424, height: 830 },
+  },
+  {
+    name: 'GitHub',
+    logo: { src: '/brand/ecosystem/github.svg', width: 106, height: 25 },
+  },
+  {
+    name: '飞牛',
+    colorful: true,
+    logo: { src: '/brand/ecosystem/fnos.webp', width: 149, height: 115 },
     showName: true,
   },
   {
-    name: '林汐智觉',
-    logo: {
-      src: '/brand/ecosystem/linxi-cognitive-tech.svg',
-      darkSrc: '/brand/ecosystem/linxi-cognitive-tech-white.svg',
-      width: 372,
-      height: 432,
-    },
+    name: '飞书',
+    colorful: true,
+    logo: { src: '/brand/ecosystem/feishu.webp', width: 160, height: 127, format: 'overlap-symbol' },
     showName: true,
   },
   {
@@ -84,24 +84,25 @@ export const homeBrands: HomeBrand[] = [
     showName: true,
   },
   {
-    name: 'Visa',
-    colorful: true,
-    logo: { src: '/brand/ecosystem/visa.svg', width: 1000, height: 325 },
-  },
-  {
     name: 'Mastercard',
     colorful: true,
     logo: { src: '/brand/ecosystem/mastercard.svg', width: 466, height: 289, format: 'overlap-symbol' },
     showName: true,
   },
   {
-    name: 'Google Cloud',
-    colorful: true,
-    logo: { src: '/brand/ecosystem/google-cloud.svg', width: 178, height: 30, format: 'wide-wordmark' },
+    name: '桐谷霁屿',
+    logo: { src: '/brand/ecosystem/tongujiyu.png', width: 1280, height: 1280, format: 'wide-symbol' },
+    showName: true,
   },
   {
-    name: 'Vercel',
-    logo: { src: '/brand/ecosystem/vercel.svg', width: 283, height: 64 },
+    name: '林汐智觉',
+    logo: {
+      src: '/brand/ecosystem/linxi-cognitive-tech.svg',
+      darkSrc: '/brand/ecosystem/linxi-cognitive-tech-white.svg',
+      width: 372,
+      height: 432,
+    },
+    showName: true,
   },
   {
     name: '集米荟',

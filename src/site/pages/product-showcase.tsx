@@ -4,32 +4,43 @@ import type { ProductShowcaseContent } from '../../data/product-pages';
 import { ActionButton, SiteShell } from '../components/index';
 import { SiteImage } from '../components/site-image';
 import { ShowcaseFrame } from '../components/showcase-frame';
-import { Translated, useI18n } from '../providers/i18n';
+import { Translated, useI18n } from '../providers/i18n-context';
 
-const ShowcaseHero = ({ hero, image }: { hero: ProductShowcaseContent['hero']; image: string }) => (
-  <header className="lumira-hero">
-    <div>
-      <p className="eyebrow">
-        <Translated>{hero.eyebrow}</Translated>
-      </p>
-      <h1>{hero.title}</h1>
-      <h2>
-        <Translated>{hero.subtitle}</Translated>
-      </h2>
-      <p>
-        <Translated>{hero.description}</Translated>
-      </p>
-      <div className="lumira-actions">
-        {hero.actions.map((action) => (
-          <ActionButton key={action.href} href={action.href} secondary={action.secondary}>
-            {action.label}
-          </ActionButton>
-        ))}
+const ShowcaseHero = ({ hero, image }: { hero: ProductShowcaseContent['hero']; image: string }) => {
+  const { t } = useI18n();
+  return (
+    <header className="lumira-hero">
+      <div>
+        <p className="eyebrow">
+          <Translated>{hero.eyebrow}</Translated>
+        </p>
+        <h1>
+          <Translated>{hero.title}</Translated>
+        </h1>
+        <h2>
+          <Translated>{hero.subtitle}</Translated>
+        </h2>
+        <p>
+          <Translated>{hero.description}</Translated>
+        </p>
+        <div className="lumira-actions">
+          {hero.actions.map((action) => (
+            <ActionButton key={action.href} href={action.href} secondary={action.secondary}>
+              {action.label}
+            </ActionButton>
+          ))}
+        </div>
       </div>
-    </div>
-    <SiteImage src={image} alt={hero.imageAlt} width={hero.imageSize} height={hero.imageSize} fetchPriority="high" />
-  </header>
-);
+      <SiteImage
+        src={image}
+        alt={t(hero.imageAlt)}
+        width={hero.imageSize}
+        height={hero.imageSize}
+        fetchPriority="high"
+      />
+    </header>
+  );
+};
 
 const ShowcasePillars = ({ pillars }: { pillars: ProductShowcaseContent['pillars'] }) => (
   <section className="lumira-section" aria-labelledby={pillars.titleId}>

@@ -14,7 +14,7 @@ import { classNames, Eyebrow, ResearchTile, SiteShell } from '../components/inde
 import { IndexHeading } from '../components/index-heading';
 import { useArticleCategoryFilter } from '../providers/category-filter';
 import { usePublishedInsights } from '../providers/content-context';
-import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n';
+import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n-context';
 import { EmptyState, InsightList, NotFoundPage, PageHero, ProjectCard } from './shared';
 
 const DEFAULT_RESEARCH_CATEGORY = '技术文章';

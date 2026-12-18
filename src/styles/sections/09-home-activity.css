@@ -130,17 +130,9 @@
   }
 }
 
-/* Both the homepage and activity index render the same ActivitySection. */
+/* Both the homepage and directory pages share one card and spacing system. */
 .activities-page-inner {
   padding: 0 32px 64px;
-}
-
-.site-shell-home .activities-page-inner .home-media-card-body {
-  row-gap: 12px;
-}
-
-.site-shell-home .activities-page-inner .home-media-card-body > .eyebrow {
-  margin-top: auto;
 }
 
 .site-shell-home .home-section-topline .activity-section-heading {

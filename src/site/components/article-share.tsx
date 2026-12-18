@@ -1,13 +1,15 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useId, useRef, useState } from 'react';
-import { LinkOutlined, QrcodeOutlined, CloseOutlined } from '@ant-design/icons';
-import { Dialog } from 'radix-ui';
-import { useI18n } from '../providers/i18n';
+import { LinkOutlined, QrcodeOutlined } from '@ant-design/icons';
+import { useI18n } from '../providers/i18n-context';
 import { shareDataFromDocument } from '../sharing/card';
-import { ModalContent } from './primitives/modal';
+import type { ShareMode } from './article-share-dialog';
 
-type ShareMode = 'link' | 'card';
+const ArticleShareDialog = dynamic(() => import('./article-share-dialog').then((module) => module.ArticleShareDialog), {
+  ssr: false,
+});
 type CardTask = { key: string; result: Promise<string>; value?: string };
 
 export function ArticleShare() {
@@ -99,12 +101,7 @@ export function ArticleShare() {
   };
 
   return (
-    <Dialog.Root
-      open={opened}
-      onOpenChange={(next) => {
-        if (!next) close();
-      }}
-    >
+    <>
       <section className="article-share" aria-label={isEnglish ? 'Share article' : '转发文章'}>
         <span className="article-share-label">{isEnglish ? 'Share' : '转发'}</span>
         <div className="article-share-options">
@@ -128,55 +125,22 @@ export function ArticleShare() {
           </button>
         </div>
       </section>
-      <ModalContent
-        id={dialogId}
-        returnFocusRef={triggerRef}
-        className="article-share-dialog"
-        onOpenAutoFocus={(event) => {
-          if (mode !== 'link' || !inputRef.current) return;
-          event.preventDefault();
-          inputRef.current.focus();
-          inputRef.current.select();
-        }}
-      >
-        <header>
-          <Dialog.Title asChild>
-            <h2>{mode === 'link' ? (isEnglish ? 'Web link' : '网页链接') : isEnglish ? 'QR card' : '二维码卡片'}</h2>
-          </Dialog.Title>
-          <Dialog.Close asChild>
-            <button type="button" aria-label={isEnglish ? 'Close' : '关闭'}>
-              <CloseOutlined aria-hidden="true" />
-            </button>
-          </Dialog.Close>
-        </header>
-        <Dialog.Description asChild>
-          <p role="status" aria-atomic="true">
-            {status}
-          </p>
-        </Dialog.Description>
-        {(mode === 'link' || (!busy && !card)) && (
-          <input
-            ref={inputRef}
-            aria-label={isEnglish ? 'Page link' : '页面链接'}
-            value={url}
-            readOnly
-            onFocus={(e) => e.currentTarget.select()}
-          />
-        )}
-        {mode === 'card' && !busy && !card && (
-          <button className="article-share-retry" type="button" onClick={() => void open('card')}>
-            {isEnglish ? 'Try again' : '重新生成'}
-          </button>
-        )}
-        {mode === 'card' && card && (
-          <div className="article-share-card">
-            <img src={card} alt={isEnglish ? 'Article card with QR code' : '包含文章标题、封面和二维码的分享卡片'} />
-            <a href={card} download="elexvx-share.png">
-              {isEnglish ? 'Download card' : '下载卡片'}
-            </a>
-          </div>
-        )}
-      </ModalContent>
-    </Dialog.Root>
+      {opened && (
+        <ArticleShareDialog
+          dialogId={dialogId}
+          opened={opened}
+          mode={mode}
+          status={status}
+          card={card}
+          url={url}
+          busy={busy}
+          isEnglish={isEnglish}
+          triggerRef={triggerRef}
+          inputRef={inputRef}
+          onClose={close}
+          onRetryCard={() => void open('card')}
+        />
+      )}
+    </>
   );
 }

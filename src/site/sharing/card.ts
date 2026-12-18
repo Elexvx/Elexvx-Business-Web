@@ -81,8 +81,11 @@ export function shareDataFromDocument(): ShareData {
     typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
       ? window.location.origin
       : undefined;
+  const cleanedTitle = rawTitle
+    .replace(/^(?:宏翔商道-Elexvx|Hongxiang Shangdao-Elexvx)\s*—\s*/u, '')
+    .replace(/\s*(?:·\s*Elexvx Research|\|\s*宏翔商道-Elexvx)$/u, '');
   return {
-    title: rawTitle.replace(/\s*(?:·\s*Elexvx Research|\|\s*宏翔商道-Elexvx)$/u, '') || rawTitle,
+    title: cleanedTitle || rawTitle,
     description: meta('og:description'),
     url: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || `${CANONICAL_ORIGIN}/`,
     image: origin ? new URL(rawImage, origin).href : rawImage,

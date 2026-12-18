@@ -63,7 +63,7 @@ const collectReferences = async (directory) => {
         ? `/${relativeFile.slice(0, -'index.html'.length)}`
         : `/${relativeFile}`;
     for (const match of text.matchAll(
-      /(?:src|srcset|imagesrcset|href|xlink:href|content|poster|data-src|data-background)\s*=\s*(["'])(.*?)\1/gi
+      /(?<![a-zA-Z0-9_-])(?:src|srcset|imagesrcset|href|xlink:href|content|poster|data-src|data-background)\s*=\s*(["'])(.*?)\1/gi
     )) {
       recordUrlList(match[2], basePath);
     }

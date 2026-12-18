@@ -41,13 +41,13 @@ export const ROOT_METADATA_DEFAULTS: Record<
 const METADATA_LIMITS = {
   titleMin: { 'zh-CN': 18, en: 36 },
   descriptionMax: { 'zh-CN': 160, en: 180 },
-  minClippedDescription: 48,
 } as const;
 
 const EXACT_TITLE_CONTEXTS: Record<string, Record<Locale, string>> = {
   '/activities': { 'zh-CN': '项目合作', en: 'Projects and partnerships' },
   '/business': { 'zh-CN': '企业服务', en: 'Enterprise services' },
   '/careers': { 'zh-CN': '岗位招聘', en: 'Open positions' },
+  '/cases': { 'zh-CN': '合作实践与交付案例', en: 'Client delivery and collaboration cases' },
   '/company': { 'zh-CN': '企业信息', en: 'Company information' },
   '/company/design': { 'zh-CN': '设计规范', en: 'Design standards' },
   '/company/qualifications': { 'zh-CN': '企业资质', en: 'Company credentials' },
@@ -137,11 +137,8 @@ const clipText = (text: string, limit: number, locale: Locale) => {
   return `${clipped || slice}…`;
 };
 
-const compactDescription = (description: string, _title: string, locale: Locale) =>
+const formatMetaDescription = (description: string, locale: Locale) =>
   clipText(description.trim(), METADATA_LIMITS.descriptionMax[locale], locale);
-
-const enrichDescription = (description: string, title: string, _path: string, locale: Locale) =>
-  compactDescription(description, title, locale);
 
 const buildMetadataAlternates = (path: string, canonical: string): NonNullable<Metadata['alternates']> => {
   const suffix = path === '/' ? '/' : `${path}/`;
@@ -221,13 +218,11 @@ export const metadataForRoute = (meta: RouteMeta, path: string, locale: Locale =
     path === '/'
       ? brandedHomepageTitle(ROOT_METADATA_DEFAULTS[locale].pageTitle, locale)
       : brandedPageTitle(enrichTitle(localizedPageTitle, path, locale), locale);
-  const description = enrichDescription(
+  const description = formatMetaDescription(
     withBrandDescription(
       locale === 'en' && meta.descriptionEn ? meta.descriptionEn : localizedText(meta.description, locale),
       locale
     ),
-    localizedPageTitle,
-    path,
     locale
   );
 
@@ -262,12 +257,7 @@ export const serviceMetadata = ({
   const normalizedBasePath = path.replace(/\/+$/, '') || '/';
   const localizedPath = locale === 'en' ? `/en${path.startsWith('/') ? path : `/${path}`}` : path;
   const canonical = `${CANONICAL_ORIGIN}${localizedPath}`;
-  const enrichedDescription = enrichDescription(
-    withBrandDescription(description, locale),
-    normalizedPageName(title),
-    normalizedBasePath,
-    locale
-  );
+  const enrichedDescription = formatMetaDescription(withBrandDescription(description, locale), locale);
   return {
     title: { absolute: pageTitleText },
     description: enrichedDescription,

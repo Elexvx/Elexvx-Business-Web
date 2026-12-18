@@ -4,8 +4,9 @@ import type { CaseStudy, CaseStudySummary } from '../../data/case-studies';
 import { Eyebrow } from '../components/index';
 import { ArticleBody, ArticleMetadata, ContinueReading } from '../components/article-reading';
 import { ArticleCard } from '../components/article-card';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 import { SiteShell } from '../components/shell';
+import { CollectionDirectoryPage } from './shared';
 
 const localizedCase = (item: CaseStudy, locale: 'zh-CN' | 'en') => ({
   title: locale === 'en' ? item.titleEn : item.title,
@@ -20,27 +21,53 @@ const localizedCaseSummary = (item: CaseStudySummary, locale: 'zh-CN' | 'en') =>
   category: locale === 'en' ? item.categoryEn : item.category,
 });
 
-export const CaseStudyCard = ({ item }: { item: CaseStudySummary }) => {
+export const CaseStudyCard = ({
+  item,
+  priority = false,
+  showExcerpt = false,
+}: {
+  item: CaseStudySummary;
+  priority?: boolean;
+  showExcerpt?: boolean;
+}) => {
   const { locale } = useI18n();
   const copy = localizedCaseSummary(item, locale);
   return (
     <ArticleCard
       className="home-case-card"
       cover={item.cover}
+      imagePriority={priority ? 'high' : undefined}
       category={copy.category}
       publishedAt={item.publishedAt}
       title={copy.title}
-      excerpt={copy.excerpt}
+      excerpt={showExcerpt ? copy.excerpt : undefined}
       href={`/cases/${item.slug}`}
     />
   );
 };
 
+export const CasesPage = ({ items }: { items: CaseStudySummary[] }) => {
+  const { locale } = useI18n();
+  const sorted = [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return (
+    <CollectionDirectoryPage
+      activePath="/cases"
+      headingId="cases-index-title"
+      title={locale === 'en' ? 'Cases' : '案例'}
+      hasItems={sorted.length > 0}
+    >
+      {sorted.map((item, index) => (
+        <CaseStudyCard key={item.slug} item={item} priority={index === 0} />
+      ))}
+    </CollectionDirectoryPage>
+  );
+};
+
 export const CaseStudyPage = ({ item, related }: { item: CaseStudy; related: CaseStudySummary[] }) => {
-  const { locale, href } = useI18n();
+  const { locale, href, t } = useI18n();
   const copy = localizedCase(item, locale);
   return (
-    <SiteShell activePath="/" className="site-shell-case-study">
+    <SiteShell activePath="/cases" className="site-shell-case-study">
       <article className="article-layout article-layout-case-study">
         <header className="article-header">
           <div className="article-kicker">
@@ -49,17 +76,23 @@ export const CaseStudyPage = ({ item, related }: { item: CaseStudy; related: Cas
           </div>
           <h1>{copy.title}</h1>
           <p className="article-excerpt">{copy.excerpt}</p>
-          <div className="article-meta">{item.author}</div>
+          <div className="article-meta">{t(item.author)}</div>
         </header>
         <ArticleBody source={copy.body}>
           <ArticleMetadata author={item.author} keywords={item.keywords} keywordsEn={item.keywordsEn} />
         </ArticleBody>
-        <div className="article-evidence">
-          <Eyebrow>{locale === 'en' ? 'CASE STUDY' : '合作案例'}</Eyebrow>
-          <span>{locale === 'en' ? 'Publishing systems' : '出版数字化'}</span>
-          <a href={href('/')}>{locale === 'en' ? 'Back to home' : '返回首页'}</a>
-        </div>
-        <ContinueReading items={related} current={item} base="/cases" />
+        <ContinueReading
+          items={related}
+          current={item}
+          base="/cases"
+          before={
+            <div className="article-evidence">
+              <Eyebrow>{locale === 'en' ? 'CASE STUDY' : '合作案例'}</Eyebrow>
+              <span>{copy.category}</span>
+              <a href={href('/')}>{locale === 'en' ? 'Back to home' : '返回首页'}</a>
+            </div>
+          }
+        />
       </article>
     </SiteShell>
   );

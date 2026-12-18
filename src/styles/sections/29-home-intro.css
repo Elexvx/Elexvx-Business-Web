@@ -344,8 +344,8 @@
 }
 
 .home-partner-grid {
-  --partner-columns: 5;
-  --partner-column-gap: 28px;
+  --partner-columns: 6;
+  --partner-column-gap: 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -371,65 +371,65 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
   max-width: 100%;
   font-family: var(--font-system);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.2;
   text-align: start;
 }
 
 /* Optical widths balance long wordmarks, compact symbols, and text lockups. */
 .home-brand-mark[data-brand='阿里云'] {
-  --brand-logo-width: 140px;
-}
-.home-brand-mark[data-brand='腾讯'] {
-  --brand-logo-width: 132px;
-}
-.home-brand-mark[data-brand='Apple'] {
-  --brand-logo-width: 88px;
-}
-.home-brand-mark[data-brand='Google'] {
-  --brand-logo-width: 92px;
+  --brand-logo-width: 152px;
 }
 .home-brand-mark[data-brand='Google Cloud'] {
-  --brand-logo-width: 136px;
+  --brand-logo-width: 146px;
 }
-.home-brand-mark[data-brand='GitHub'] {
-  --brand-logo-width: 108px;
-}
-.home-brand-mark[data-brand='OpenAI'] {
-  --brand-logo-width: 112px;
-}
-.home-brand-mark[data-brand='DeepSeek'] {
-  --brand-logo-width: 120px;
-}
-.home-brand-mark[data-brand='Grok'] {
-  --brand-logo-width: 82px;
-}
-.home-brand-mark[data-brand='TikTok'] {
-  --brand-logo-width: 104px;
-}
-.home-brand-mark[data-brand='支付宝'] {
-  --brand-logo-width: 88px;
-}
-.home-brand-mark[data-brand='微信支付'] {
+.home-brand-mark[data-brand='Google Colab'] {
   --brand-logo-width: 28px;
 }
-.home-brand-mark[data-brand='Visa'] {
-  --brand-logo-width: 72px;
+.home-brand-mark[data-brand='Gemini'] {
+  --brand-logo-width: 26px;
+}
+.home-brand-mark[data-brand='DeepSeek'] {
+  --brand-logo-width: 126px;
+}
+.home-brand-mark[data-brand='Vercel'] {
+  --brand-logo-width: 102px;
+}
+.home-brand-mark[data-brand='Apple'] {
+  --brand-logo-width: 92px;
+}
+.home-brand-mark[data-brand='GitHub'] {
+  --brand-logo-width: 112px;
+}
+.home-brand-mark[data-brand='飞牛'] {
+  --brand-logo-width: 30px;
+}
+.home-brand-mark[data-brand='飞书'] {
+  --brand-logo-width: 28px;
+}
+.home-brand-mark[data-brand='TikTok'] {
+  --brand-logo-width: 106px;
+}
+.home-brand-mark[data-brand='支付宝'] {
+  --brand-logo-width: 92px;
+}
+.home-brand-mark[data-brand='微信支付'] {
+  --brand-logo-width: 30px;
 }
 .home-brand-mark[data-brand='Mastercard'] {
-  --brand-logo-width: 34px;
-  font-size: 14px;
+  --brand-logo-width: 36px;
 }
 .home-brand-mark[data-brand='林汐智觉'] {
-  --brand-logo-width: 23px;
+  --brand-logo-width: 26px;
 }
 .home-brand-mark[data-brand='集数财务'] {
-  --brand-logo-width: 31px;
+  --brand-logo-width: 34px;
 }
 
 .home-brand-mark img {
@@ -443,8 +443,8 @@
 }
 
 .home-brand-mark[data-brand='集米荟'] img {
-  width: 46px;
-  max-height: 46px;
+  width: 38px;
+  max-height: 36px;
 }
 
 .home-brand-mark[data-brand='集数财务'] img {
@@ -453,8 +453,8 @@
 
 .home-brand-mark[data-format='wide-symbol'] img {
   flex: 0 0 auto;
-  width: 44px;
-  height: 23px;
+  width: 46px;
+  height: 25px;
   object-fit: cover;
   object-position: center 52%;
 }
@@ -521,9 +521,15 @@ html[data-theme='light'] .home-brand-mark[data-format='overlap-symbol'] img {
   line-height: 1.6;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1239px) {
   .home-partner-grid {
     --partner-columns: 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-partner-grid {
+    --partner-columns: 3;
   }
 }
 
@@ -562,14 +568,15 @@ html[data-theme='light'] .home-brand-mark[data-format='overlap-symbol'] img {
     margin-bottom: 32px;
   }
   .home-partner-grid li {
-    min-height: 52px;
+    min-height: 54px;
   }
   .home-brand-mark {
-    gap: 7px;
+    gap: 8px;
+    font-size: 16px;
   }
   .home-brand-mark[data-brand='集米荟'] img {
-    width: 40px;
-    max-height: 40px;
+    width: 34px;
+    max-height: 34px;
   }
 }
 
@@ -579,14 +586,11 @@ html[data-theme='light'] .home-brand-mark[data-format='overlap-symbol'] img {
     --partner-column-gap: 20px;
     row-gap: 16px;
   }
-  .home-partner-grid li:nth-last-child(-n + 3) {
-    flex-basis: calc((100% - 2 * var(--partner-column-gap)) / 3);
-  }
   .home-brand-mark {
-    font-size: 14px;
+    font-size: 15px;
   }
   .home-brand-mark[data-format='wide-wordmark'] img {
-    max-width: 120px;
+    max-width: 126px;
   }
 }
 

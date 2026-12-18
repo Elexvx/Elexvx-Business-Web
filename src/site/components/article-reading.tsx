@@ -5,16 +5,18 @@ import { ArticleCard } from './article-card';
 import { ArticleGallery } from './article-gallery';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { MarkdownRenderer } from './lazy-markdown-renderer';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 
 const ACTIVE_HEADING_SCROLL_OFFSET_PX = 150;
 
 type ReadingItem = {
   slug: string;
   title: string;
+  titleEn?: string;
   publishedAt: string;
   cover?: string;
   category?: string;
+  categoryEn?: string;
   externalUrl?: string;
   status: string;
 };
@@ -39,18 +41,28 @@ export const ArticleBody = ({
       return { id: node.id, text: node.textContent || '' };
     });
     setHeadings(entries);
-    const update = () => {
+    let scrollFrame = 0;
+    const computeActiveHeading = () => {
+      scrollFrame = 0;
       let id = entries[0]?.id || 'article-content';
-      nodes.forEach((node) => {
+      for (const node of nodes) {
         if (node.getBoundingClientRect().top <= ACTIVE_HEADING_SCROLL_OFFSET_PX) id = node.id;
-      });
-      setActive(id);
+        else break;
+      }
+      setActive((previous) => (previous === id ? previous : id));
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
+    const scheduleUpdate = () => {
+      if (scrollFrame !== 0) return;
+      scrollFrame = window.requestAnimationFrame(computeActiveHeading);
+    };
+    computeActiveHeading();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
     const hash = window.location.hash.slice(1);
     if (entries.some((entry) => entry.id === hash)) document.getElementById(hash)?.scrollIntoView();
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      if (scrollFrame !== 0) window.cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('scroll', scheduleUpdate);
+    };
   }, [source, locale]);
   const hasHeadings = showToc && headings.length > 0;
   return (
@@ -126,11 +138,13 @@ export const ContinueReading = ({
   current,
   base,
   indexHref = base,
+  before,
 }: {
   items: ReadingItem[];
   current: ReadingItem;
   base: string;
   indexHref?: string;
+  before?: ReactNode;
 }) => {
   const { href, locale } = useI18n();
   const related = items
@@ -143,26 +157,29 @@ export const ContinueReading = ({
     .slice(0, 3);
   if (!related.length) return null;
   return (
-    <section className="article-continue" aria-label={locale === 'en' ? 'Continue reading' : '继续阅读'}>
-      <div className="home-section-topline">
-        <h2>{locale === 'en' ? 'Continue reading' : '继续阅读'}</h2>
-        <a className="text-link" href={href(indexHref)}>
-          {locale === 'en' ? 'View more' : '查看更多'}
-        </a>
-      </div>
-      <div className="article-continue-grid">
-        {related.map((item) => (
-          <ArticleCard
-            key={item.slug}
-            variant="related"
-            href={item.externalUrl || `${base}/${item.slug}`}
-            title={item.title}
-            cover={item.cover}
-            category={item.category}
-            publishedAt={item.publishedAt}
-          />
-        ))}
-      </div>
-    </section>
+    <>
+      {before}
+      <section className="article-continue" aria-label={locale === 'en' ? 'Continue reading' : '继续阅读'}>
+        <div className="home-section-topline">
+          <h2>{locale === 'en' ? 'Continue reading' : '继续阅读'}</h2>
+          <a className="text-link" href={href(indexHref)}>
+            {locale === 'en' ? 'View more' : '查看更多'}
+          </a>
+        </div>
+        <div className="article-continue-grid">
+          {related.map((item) => (
+            <ArticleCard
+              key={item.slug}
+              variant="related"
+              href={item.externalUrl || `${base}/${item.slug}`}
+              title={locale === 'en' && item.titleEn ? item.titleEn : item.title}
+              cover={item.cover}
+              category={locale === 'en' && item.categoryEn ? item.categoryEn : item.category}
+              publishedAt={item.publishedAt}
+            />
+          ))}
+        </div>
+      </section>
+    </>
   );
 };

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 
 import { serviceNavigationLinks, type ServiceNavigationConfig } from '../../data/service-navigation';
 import { SiteSelect } from '../components/primitives/select';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 import { canonicalContentHref } from '../routing/content-href';
 
 const SCOPE_STORAGE_KEY = 'elexvx-navigation-scope';
@@ -126,16 +126,26 @@ export function DirectorySearch({ searchConfig }: { searchConfig: SearchConfig }
 
   const searchLocale = locale === 'en' ? 'en-US' : 'zh-CN';
   const listboxId = 'navigation-search-suggestions';
+  const indexedSearchLinks = useMemo(
+    () =>
+      DIRECTORY_SEARCH_LINKS.map((link) => ({
+        link,
+        localizedNameLower: t(link.name).toLocaleLowerCase(searchLocale),
+        rawNameLower: link.name.toLocaleLowerCase(searchLocale),
+        searchable: [link.name, t(link.name), link.description, t(link.description), ...link.tags, ...link.tags.map(t)]
+          .join(' ')
+          .toLocaleLowerCase(searchLocale),
+      })),
+    [searchLocale, t]
+  );
   const suggestions = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(searchLocale);
     if (!normalized || scope !== 'internal') return [];
-    return DIRECTORY_SEARCH_LINKS.filter((link) =>
-      [link.name, t(link.name), link.description, t(link.description), ...link.tags, ...link.tags.map(t)]
-        .join(' ')
-        .toLocaleLowerCase(searchLocale)
-        .includes(normalized)
-    ).slice(0, searchConfig.maxSuggestions);
-  }, [query, scope, searchConfig.maxSuggestions, searchLocale, t]);
+    return indexedSearchLinks
+      .filter((entry) => entry.searchable.includes(normalized))
+      .slice(0, searchConfig.maxSuggestions)
+      .map((entry) => entry.link);
+  }, [indexedSearchLinks, query, scope, searchConfig.maxSuggestions, searchLocale]);
 
   const selectedEngine = enabledSearchEngines.find((engine) => engine.name === engineId) ?? enabledSearchEngines[0];
   const suggestionsVisible = suggestionsOpen && scope === 'internal' && suggestions.length > 0;
@@ -153,11 +163,8 @@ export function DirectorySearch({ searchConfig }: { searchConfig: SearchConfig }
     const normalized = query.trim().toLocaleLowerCase(searchLocale);
     if (!normalized) return undefined;
     return (
-      DIRECTORY_SEARCH_LINKS.find(
-        (link) =>
-          link.name.toLocaleLowerCase(searchLocale) === normalized ||
-          t(link.name).toLocaleLowerCase(searchLocale) === normalized
-      ) ?? suggestions[0]
+      indexedSearchLinks.find((entry) => entry.rawNameLower === normalized || entry.localizedNameLower === normalized)
+        ?.link ?? suggestions[0]
     );
   };
 

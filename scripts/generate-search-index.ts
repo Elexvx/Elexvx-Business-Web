@@ -1,4 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { ensureHumiteCliEnv } from './humite-env';
+
+await ensureHumiteCliEnv(import.meta.url);
 
 import { loadInsights } from '../src/content/loader';
 import { loadNews } from '../src/content/news-loader';

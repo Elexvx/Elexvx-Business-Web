@@ -240,9 +240,10 @@ function canonicalizeCategoryQuery(url: URL): Response | undefined {
   if (!/^\/(?:en\/)?(?:news|research|activities)\/?$/.test(url.pathname) || !url.searchParams.has('category')) {
     return undefined;
   }
-  url.searchParams.delete('category');
-  if (!url.pathname.endsWith('/')) url.pathname += '/';
-  return createRedirectResponse(url.href);
+  const canonicalUrl = new URL(url);
+  canonicalUrl.searchParams.delete('category');
+  if (!canonicalUrl.pathname.endsWith('/')) canonicalUrl.pathname += '/';
+  return createRedirectResponse(canonicalUrl.href);
 }
 
 export async function handleRequest(

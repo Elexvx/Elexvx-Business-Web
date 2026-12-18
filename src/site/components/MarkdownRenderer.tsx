@@ -1,10 +1,11 @@
+import dynamic from 'next/dynamic';
 import { ArticleImage } from './article-gallery';
 import { MermaidDiagram } from './mermaid-diagram';
-import 'katex/dist/katex.min.css';
-import katex from 'katex';
-import { createElement, type ReactNode } from 'react';
+import { createElement, useMemo, type ReactNode } from 'react';
 import { parseMarkdown, type BlockNode, type InlineNode } from '../../content/markdown';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
+
+const MathExpression = dynamic(() => import('./math-expression').then((module) => module.MathExpression));
 
 type RenderContext = {
   t: (value: string) => string;
@@ -51,14 +52,7 @@ const renderInline = (nodes: InlineNode[], context: RenderContext, keyPrefix = '
     const key = `${keyPrefix}-${index}`;
     switch (node.type) {
       case 'math':
-        return (
-          <span
-            key={key}
-            dangerouslySetInnerHTML={{
-              __html: katex.renderToString(node.value, { throwOnError: false, trust: false, strict: false }),
-            }}
-          />
-        );
+        return <MathExpression key={key} value={node.value} />;
       case 'text':
         return node.value
           .split('\n')
@@ -167,21 +161,7 @@ const renderBlocks = (blocks: BlockNode[], context: RenderContext, keyPrefix = '
           </div>
         );
       case 'code':
-        if (block.language === 'math')
-          return (
-            <div
-              className="paper-equation"
-              key={key}
-              dangerouslySetInnerHTML={{
-                __html: katex.renderToString(block.value, {
-                  displayMode: true,
-                  throwOnError: false,
-                  trust: false,
-                  strict: false,
-                }),
-              }}
-            />
-          );
+        if (block.language === 'math') return <MathExpression key={key} value={block.value} displayMode />;
         if (block.language === 'mermaid') return <MermaidDiagram key={key} chart={block.value} />;
         return (
           <pre key={key} data-language={block.language}>
@@ -197,7 +177,9 @@ const renderBlocks = (blocks: BlockNode[], context: RenderContext, keyPrefix = '
 
 export const MarkdownRenderer = ({ source }: { source: string }) => {
   const { t, href } = useI18n();
-  const blocks = parseMarkdown(source);
-  const firstImage = findFirstImageInBlocks(blocks);
+  const { blocks, firstImage } = useMemo(() => {
+    const parsed = parseMarkdown(source);
+    return { blocks: parsed, firstImage: findFirstImageInBlocks(parsed) };
+  }, [source]);
   return <>{renderBlocks(blocks, { t, href, firstImage })}</>;
 };

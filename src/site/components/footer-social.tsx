@@ -31,7 +31,11 @@ const channels = [
     id: 'xiaohongshu',
     zh: '小红书',
     en: 'Xiaohongshu',
-    qr: null,
+    qr: {
+      light: '/images/xiaohongshu-follow-code.webp',
+      dark: '/images/xiaohongshu-follow-code-dark.webp',
+      size: 656,
+    },
   },
 ] as const;
 
@@ -90,16 +94,15 @@ export const FooterSocial = () => {
               <SocialChannelIcon channelId={channel.id} locale={locale} />
             </button>
             <div
-              className={channel.qr ? 'footer-social-panel footer-social-panel-qr' : 'footer-social-panel'}
+              className="footer-social-panel footer-social-panel-qr"
               id={`footer-social-${channel.id}`}
               hidden={!expanded}
             >
               <div className="footer-social-panel-heading">
                 <strong>{label}</strong>
-                {!channel.qr && <span>{isEnglish ? 'Demo' : '演示'}</span>}
               </div>
-              {channel.qr ? (
-                expanded && (
+              {expanded && (
+                <div className="footer-social-qr-frame">
                   <SiteImage
                     className="footer-social-qr"
                     src={channel.qr[theme]}
@@ -108,19 +111,7 @@ export const FooterSocial = () => {
                     height={channel.qr.size}
                     loading="eager"
                   />
-                )
-              ) : (
-                <>
-                  <p className="footer-social-account">@elexvx_demo</p>
-                  <p>
-                    {isEnglish
-                      ? `Open ${label}, search for the account ID, then select Follow.`
-                      : `打开${label}，搜索上方账号，进入主页后点击关注。`}
-                  </p>
-                  <small>
-                    {isEnglish ? 'Sample account for demonstration only.' : '示例账号，仅用于展示关注方式。'}
-                  </small>
-                </>
+                </div>
               )}
             </div>
           </div>

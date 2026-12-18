@@ -1,6 +1,6 @@
 'use client';
 import { Fragment } from 'react';
-import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n';
+import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n-context';
 import { useArticleCategoryFilter } from '../providers/category-filter';
 import { articleCategories } from '../../data/article-categories';
 import { newsInCategory, newsPageCount, newsPageHref, newsPageSize } from '../../data/news-pagination';
@@ -170,13 +170,20 @@ export const InsightPage = ({ insight }: { insight: Insight }) => {
         <ArticleBody source={insight.body}>
           <ArticleMetadata author={insight.author} keywords={insight.keywords} keywordsEn={insight.keywordsEn} />
         </ArticleBody>
-        <div className="article-evidence">
-          <Eyebrow>{t('公开证据')}</Eyebrow>
-          {insight.evidence.map((item) => (
-            <span key={item.label}>{t(item.label)}</span>
-          ))}
-        </div>
-        <ContinueReading items={allInsights} current={insight} base="/insights" indexHref="/research/" />
+        <ContinueReading
+          items={allInsights}
+          current={insight}
+          base="/insights"
+          indexHref="/research/"
+          before={
+            <div className="article-evidence">
+              <Eyebrow>{t('公开证据')}</Eyebrow>
+              {insight.evidence.map((item) => (
+                <span key={item.label}>{t(item.label)}</span>
+              ))}
+            </div>
+          }
+        />
       </article>
     </SiteShell>
   );

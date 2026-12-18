@@ -296,13 +296,22 @@ navigation:
           - Google
           - Agent
         status: available
-      - name: AI雷达
-        url: https://codex-reset-radar.pages.dev/
-        description: Codex 模型与额度信息
+      - name: Google Colab
+        url: https://colab.research.google.com/
+        description: Google 大模型与云端 GPU 训练平台
+        icon: /images/logos/colab.webp
+        tags:
+          - AI
+          - Google
+          - GPU
+        status: available
+      - name: Gemini 雷达
+        url: https://geminiradar.com/
+        description: Gemini 模型与额度信息
         icon: /images/logos/ai-radar.png
         tags:
           - AI
-          - Codex
+          - Gemini
         status: available
   - category: 公众平台
     links:

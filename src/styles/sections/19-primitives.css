@@ -5,6 +5,9 @@
   z-index: 90;
   background: #0009;
 }
+.ui-dialog-overlay.mobile-navigation-overlay {
+  top: 64px;
+}
 .ui-dialog-content[data-state] {
   z-index: 100;
   outline: none;

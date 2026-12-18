@@ -6,7 +6,7 @@ import { ArticleCard } from '../components/article-card';
 import { HomeHero, HomeLaunchProvider } from '../components/home-hero';
 import { SiteShell } from '../components/index';
 import { SiteImage } from '../components/site-image';
-import { Translated, useI18n } from '../providers/i18n';
+import { Translated, useI18n } from '../providers/i18n-context';
 import { ProductShowcase } from './product-showcase';
 import { NotFoundPage } from './shared';
 

@@ -1,6 +1,5 @@
-import { loadInsights } from '../content/loader';
 import { loadNews } from '../content/news-loader';
-import { toInsightSummary, toNewsSummary } from '../content/summaries';
+import { isDisabledPath } from '../data/disabled-sections';
 import { ContentProvider } from '../site/providers/content-context';
 import routePaths from '../data/route-paths.json';
 import type { Metadata } from 'next';
@@ -72,8 +71,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const insights = loadInsights();
-  const news = loadNews();
+  const newsCategories = [
+    ...new Set(
+      loadNews()
+        .filter((item) => item.status === 'published' && !isDisabledPath(`/news/${item.slug}`))
+        .map((item) => item.category)
+    ),
+  ];
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
@@ -83,11 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <ThemeProvider>
-          <ContentProvider
-            insights={insights.map(toInsightSummary)}
-            news={news.map(toNewsSummary)}
-            routePaths={routePaths}
-          >
+          <ContentProvider newsCategories={newsCategories} routePaths={routePaths}>
             {children}
           </ContentProvider>
           <FestivalEffects />

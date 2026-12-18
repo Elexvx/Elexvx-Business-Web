@@ -224,14 +224,12 @@ export function StatusPanel({
   refreshing: boolean;
 }) {
   const groups = useMemo(() => groupStatusMonitors(data.monitors), [data.monitors]);
-  const [openGroups, setOpenGroups] = useState<string[]>(() => groups.map((group) => group.id));
-
-  useEffect(() => {
-    setOpenGroups(groups.map((group) => group.id));
-  }, [groups]);
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
 
   const toggleGroup = (id: string) => {
-    setOpenGroups((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
+    setCollapsedGroups((current) =>
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
+    );
   };
 
   return (
@@ -239,7 +237,7 @@ export function StatusPanel({
       <StatusSummary data={data} onRefresh={onRefresh} refreshing={refreshing} />
       <div className="service-status-groups">
         {groups.map((group) => {
-          const open = openGroups.includes(group.id);
+          const open = !collapsedGroups.includes(group.id);
           return (
             <div className="service-status-group" key={group.id}>
               <button

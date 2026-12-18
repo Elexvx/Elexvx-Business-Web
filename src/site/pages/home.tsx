@@ -1,15 +1,17 @@
 'use client';
-import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n';
+import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n-context';
 
 import { SiteImage } from '../components/site-image';
 import { HomeHero, HomeLaunchProvider, HomeProductsLaunch } from '../components/home-hero';
 import { homeBrands } from '../../data/home-intro';
 
 import { HomeActivityHighlights } from './activities';
+import { CaseStudyCard } from './case-studies';
 import { homeContent, productsBeforeLaunch } from '../../data/page-content';
 import { usePublishedNews } from '../providers/content-context';
 import type { NewsSummary } from '../../content/types';
 import type { ActivitySummary } from '../../data/activities';
+import type { CaseStudySummary } from '../../data/case-studies';
 import { Eyebrow, SiteShell, TextLink } from '../components/index';
 
 import { HomeEmptyContent } from './shared';
@@ -112,12 +114,43 @@ const HomeNewsSection = ({ news }: { news: NewsSummary[] }) => {
           {rows.map((row) => (
             <div className="home-news-row" key={row[0].slug}>
               {row.map((item) => (
-                <NewsCard item={item} key={item.slug} showExcerpt={false} />
+                <NewsCard item={item} key={item.slug} showExcerpt={false} dateFormat="iso" />
               ))}
             </div>
           ))}
           {!news.length && <HomeEmptyContent />}
         </div>
+      </div>
+    </section>
+  );
+};
+
+const HomeCasesSection = ({ items }: { items: CaseStudySummary[] }) => {
+  const content = homeContent.cases;
+  const cases = [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
+  return (
+    <section className="home-content-section" id="cooperation-cases" aria-labelledby="cooperation-cases-title">
+      <div className="home-content-inner">
+        <div className="home-section-topline">
+          <div>
+            <Eyebrow>
+              <Translated>{content.eyebrow}</Translated>
+            </Eyebrow>
+            <h2 id="cooperation-cases-title">
+              <Title text={content.title} />
+            </h2>
+          </div>
+          {cases.length > 0 && <TextLink href="/cases">查看更多</TextLink>}
+        </div>
+        {cases.length > 0 ? (
+          <div className="home-media-grid home-case-grid">
+            {cases.map((item) => (
+              <CaseStudyCard item={item} key={item.slug} />
+            ))}
+          </div>
+        ) : (
+          <HomeEmptyContent />
+        )}
       </div>
     </section>
   );
@@ -138,11 +171,11 @@ const HomeResearchSection = ({ items }: { items: ActivitySummary[] }) => {
           {papers.map((paper) => (
             <ArticleCard
               key={paper.slug}
-              variant="feature"
               href={`/research/${paper.slug}`}
               title={paper.title}
               cover={paper.cover}
               category={paper.category || '研究'}
+              publishedAt={paper.publishedAt}
             />
           ))}
         </div>
@@ -156,7 +189,6 @@ export const HomeProductsSection = ({
 }: {
   items?: typeof homeContent.product.items;
 }) => {
-  const { t } = useI18n();
   const content = homeContent.product;
   return (
     <section className="home-content-section home-products-section" id="products" aria-labelledby="products-title">
@@ -176,13 +208,10 @@ export const HomeProductsSection = ({
           {items.map((product) => (
             <ArticleCard
               key={product.slug}
-              variant="feature"
               href={product.href}
               title={product.name}
               cover={product.image}
               category={product.category}
-              excerpt={product.description}
-              imageLinkLabel={`${product.name} · ${t(product.category)} · ${t(product.description)}`}
             />
           ))}
         </div>
@@ -211,6 +240,7 @@ const HomeCompanyEntry = () => {
 type HomeContentProps = {
   activities: ActivitySummary[];
   research: ActivitySummary[];
+  caseStudies: CaseStudySummary[];
 };
 
 export const HomeNewsAndResearch = ({ research }: Pick<HomeContentProps, 'research'>) => {
@@ -223,9 +253,14 @@ export const HomeNewsAndResearch = ({ research }: Pick<HomeContentProps, 'resear
   );
 };
 
-export const HomeCasesAndCompany = () => <HomeCompanyEntry />;
+export const HomeCasesAndCompany = ({ caseStudies }: Pick<HomeContentProps, 'caseStudies'>) => (
+  <>
+    <HomeCasesSection items={caseStudies} />
+    <HomeCompanyEntry />
+  </>
+);
 
-const HomeContent = ({ activities, research }: HomeContentProps) => (
+const HomeContent = ({ activities, research, caseStudies }: HomeContentProps) => (
   <HomeLaunchProvider>
     <HomeWelcome items={activities} />
     <HomeNewsAndResearch research={research} />
@@ -234,7 +269,7 @@ const HomeContent = ({ activities, research }: HomeContentProps) => (
     >
       <HomeProductsSection />
     </HomeProductsLaunch>
-    <HomeCasesAndCompany />
+    <HomeCasesAndCompany caseStudies={caseStudies} />
   </HomeLaunchProvider>
 );
 

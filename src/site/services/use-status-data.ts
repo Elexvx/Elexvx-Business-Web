@@ -22,6 +22,7 @@ interface StoredStatusData {
 
 const STATUS_CACHE_KEY = 'elexvx-status-data-v1';
 const STATUS_CACHE_MAX_AGE_MS = 10 * 60 * 1000;
+const STATUS_REQUEST_TIMEOUT_MS = 10_000;
 const MILLISECONDS_PER_SECOND = 1000;
 
 const statusCacheKey = (historyDays: number) => `${STATUS_CACHE_KEY}-${historyDays}`;
@@ -64,6 +65,11 @@ async function sha256Hex(value: string): Promise<string> {
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+const createRequestSignal = (controller: AbortController): AbortSignal =>
+  typeof AbortSignal.any === 'function' && typeof AbortSignal.timeout === 'function'
+    ? AbortSignal.any([controller.signal, AbortSignal.timeout(STATUS_REQUEST_TIMEOUT_MS)])
+    : controller.signal;
+
 export function useStatusData(historyDays: number) {
   const { t } = useI18n();
   const [state, setState] = useState<StatusDataState>({
@@ -72,8 +78,16 @@ export function useStatusData(historyDays: number) {
     passwordRequired: false,
   });
   const mountedRef = useRef(true);
+  const requestIdRef = useRef(0);
+  const activeControllerRef = useRef<AbortController | null>(null);
 
   const load = useCallback(async () => {
+    activeControllerRef.current?.abort();
+    const controller = new AbortController();
+    activeControllerRef.current = controller;
+    const requestId = ++requestIdRef.current;
+    const isLatest = () => mountedRef.current && requestId === requestIdRef.current;
+
     setState((current) => ({
       ...current,
       error: undefined,
@@ -86,47 +100,44 @@ export function useStatusData(historyDays: number) {
         cache: 'no-store',
         credentials: 'same-origin',
         headers: { Accept: 'application/json' },
+        signal: createRequestSignal(controller),
       });
       const payload = await parseResponse(response);
+      if (!isLatest()) return;
 
       if ((!response.ok || !payload.data) && process.env.NODE_ENV === 'development') {
-        const demoData = createDemoStatusData(serviceNavigationConfig.status.historyDays);
-        if (mountedRef.current) {
-          setState({ data: demoData, loading: false, refreshing: false, passwordRequired: false });
-        }
+        const demoData = createDemoStatusData(historyDays);
+        setState({ data: demoData, loading: false, refreshing: false, passwordRequired: false });
         return;
       }
 
       if (!response.ok || !payload.data) {
         if (response.status === 401 && payload.passwordRequired) {
-          if (mountedRef.current) setState({ loading: false, refreshing: false, passwordRequired: true });
+          setState({ loading: false, refreshing: false, passwordRequired: true });
           return;
         }
         throw new Error(t(payload.message || '无法获取服务状态'));
       }
 
-      if (mountedRef.current) {
-        storeStatusData(payload.data, historyDays);
-        setState({ data: payload.data, loading: false, refreshing: false, passwordRequired: false });
-      }
+      storeStatusData(payload.data, historyDays);
+      setState({ data: payload.data, loading: false, refreshing: false, passwordRequired: false });
     } catch (error) {
-      if (mountedRef.current) {
-        if (process.env.NODE_ENV === 'development') {
-          setState({
-            data: createDemoStatusData(serviceNavigationConfig.status.historyDays),
-            loading: false,
-            refreshing: false,
-            passwordRequired: false,
-          });
-          return;
-        }
-        setState((current) => ({
-          ...current,
-          error: error instanceof Error ? t(error.message) : t('无法获取服务状态'),
+      if (controller.signal.aborted || !isLatest()) return;
+      if (process.env.NODE_ENV === 'development') {
+        setState({
+          data: createDemoStatusData(historyDays),
           loading: false,
           refreshing: false,
-        }));
+          passwordRequired: false,
+        });
+        return;
       }
+      setState((current) => ({
+        ...current,
+        error: error instanceof Error ? t(error.message) : t('无法获取服务状态'),
+        loading: false,
+        refreshing: false,
+      }));
     }
   }, [historyDays, t]);
 
@@ -138,6 +149,7 @@ export function useStatusData(historyDays: number) {
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: passwordHash }),
+        signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(STATUS_REQUEST_TIMEOUT_MS) : undefined,
       });
       const payload = await parseResponse(response);
       if (!response.ok) throw new Error(t(payload.message || '登录失败'));
@@ -160,6 +172,7 @@ export function useStatusData(historyDays: number) {
     );
     return () => {
       mountedRef.current = false;
+      activeControllerRef.current?.abort();
       window.clearInterval(timer);
     };
   }, [historyDays, load]);

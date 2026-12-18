@@ -1,5 +1,5 @@
 'use client';
-import { Translated, useI18n } from '../providers/i18n';
+import { Translated, useI18n } from '../providers/i18n-context';
 import { CompanyIntro } from '../components/company-intro';
 
 import { SiteImage } from '../components/site-image';

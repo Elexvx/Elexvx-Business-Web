@@ -20,7 +20,7 @@ type Qualification = {
   subtype?: (typeof intellectualPropertyCategories)[number]['id'];
 };
 
-// User-supplied materials; qualification image files include a light embedded display watermark.
+// Qualification images carry a protective diagonal overlay watermark by default and clean sources for opt-in downloads.
 export const qualifications: Qualification[] = [
   {
     id: 'campus-portal',
@@ -55,10 +55,10 @@ export const qualifications: Qualification[] = [
     subtype: 'copyright',
   },
   {
-    id: 'patent-2026200816889',
-    title: '一种港口起重设备磁吸传感器固定装置',
-    englishTitle: 'Magnetic Sensor Mounting Device for Port Lifting Equipment',
-    image: '/company/qualifications/patent-acceptance-2026200816889.png',
+    id: 'patent-2026219828021',
+    title: '一种带双键机械联锁与总线物理断路结构的签批终端',
+    englishTitle: 'Signing Terminal with Dual-Key Mechanical Interlock and Bus Physical Disconnection Structure',
+    image: '/company/qualifications/patent-acceptance-2026219828021.png',
     category: 'ip',
     subtype: 'patent',
   },
@@ -105,6 +105,13 @@ export const qualifications: Qualification[] = [
     title: '劳务派遣经营许可证',
     englishTitle: 'Labor dispatch business license',
     image: '/company/qualifications/labor-dispatch-license.png',
+    category: 'business',
+  },
+  {
+    id: 'ip-agency',
+    title: '知识产权代理机构',
+    englishTitle: 'Intellectual property agency qualification',
+    image: '/company/qualifications/ip-agency-filing.png',
     category: 'business',
   },
   {

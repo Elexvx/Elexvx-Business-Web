@@ -105,12 +105,27 @@ const tryParseInlineEmphasis = (source: string, rest: string, index: number): In
   return undefined;
 };
 
-const tryParseInlineToken = (source: string, rest: string, index: number): InlineMatch | undefined =>
-  tryParseInlineMath(rest, index) ??
-  tryParseInlineImage(rest, index) ??
-  tryParseInlineLink(rest, index) ??
-  tryParseInlineCode(rest, index) ??
-  tryParseInlineEmphasis(source, rest, index);
+const INLINE_TOKEN_START_REGEX = /[\\$![`*_]/;
+
+const tryParseInlineToken = (source: string, index: number): InlineMatch | undefined => {
+  const ch = source[index];
+  const rest = source.slice(index);
+  switch (ch) {
+    case '$':
+      return tryParseInlineMath(rest, index);
+    case '!':
+      return tryParseInlineImage(rest, index);
+    case '[':
+      return tryParseInlineLink(rest, index);
+    case '`':
+      return tryParseInlineCode(rest, index);
+    case '*':
+    case '_':
+      return tryParseInlineEmphasis(source, rest, index);
+    default:
+      return undefined;
+  }
+};
 
 export const parseInline = (source: string): InlineNode[] => {
   const nodes: InlineNode[] = [];
@@ -118,18 +133,26 @@ export const parseInline = (source: string): InlineNode[] => {
   let textStart = 0;
 
   const flushText = (end: number) => {
-    pushText(nodes, source.slice(textStart, end).replace(/\\([\\`*_{}[\]()#+.!-])/g, '$1'));
+    if (end <= textStart) return;
+    const raw = source.slice(textStart, end);
+    pushText(nodes, raw.includes('\\') ? raw.replace(/\\([\\`*_{}[\]()#+.!-])/g, '$1') : raw);
   };
 
   while (index < source.length) {
-    const rest = source.slice(index);
-
-    if (rest.startsWith('\\') && source[index + 1]) {
+    const ch = source[index];
+    if (ch === '\\' && source[index + 1]) {
       index += 2;
       continue;
     }
 
-    const match = tryParseInlineToken(source, rest, index);
+    if (!INLINE_TOKEN_START_REGEX.test(ch)) {
+      const nextOffset = source.slice(index + 1).search(INLINE_TOKEN_START_REGEX);
+      if (nextOffset === -1) break;
+      index += 1 + nextOffset;
+      continue;
+    }
+
+    const match = tryParseInlineToken(source, index);
     if (match) {
       flushText(index);
       match.emit(nodes);

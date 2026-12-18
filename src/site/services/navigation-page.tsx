@@ -11,7 +11,7 @@ import {
   type ServiceLink,
 } from '../../data/service-navigation';
 import { IndexHeading } from '../components/index-heading';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 import { DirectorySearch } from './navigation-search';
 import { canonicalContentHref } from '../routing/content-href';
 

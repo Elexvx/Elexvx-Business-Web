@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     title: englishRoot.title,
     description: englishRoot.description,
   },
+  other: {
+    google: 'notranslate',
+  },
 };
 
 export default function EnglishLayout({ children }: { children: ReactNode }) {

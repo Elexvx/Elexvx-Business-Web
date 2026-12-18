@@ -1,4 +1,5 @@
 import { humiteContent } from '#humite-content';
+import { publishedCaseStudies } from '../data/case-studies';
 
 export const existingEnglish: Record<string, string> = {
   新: 'new',
@@ -11,6 +12,8 @@ export const existingEnglish: Record<string, string> = {
   腾讯: 'Tencent',
   支付宝: 'Alipay',
   微信支付: 'WeChat Pay',
+  飞牛: 'fnOS',
+  飞书: 'Lark',
   林汐智觉: 'Linxi Cognitive Tech',
   桐谷霁屿: 'Tongu Jiyu',
   生态合作伙伴: 'Ecosystem partners',
@@ -111,6 +114,11 @@ export const existingEnglish: Record<string, string> = {
   探索新闻: 'Explore news',
   活动: 'Activities',
   产品: 'Products',
+  案例: 'Cases',
+  生态实践: 'Ecosystem Integration',
+  探索合作案例: 'Explore case studies',
+  '真实项目交付与合作实践记录。': 'Published client delivery records and collaboration practices.',
+  ...Object.fromEntries(publishedCaseStudies.map((item) => [item.title, item.titleEn])),
   芯片架构: 'Chip architecture',
   推理系统: 'Inference systems',
   量化与编译: 'Quantization & compilation',
@@ -125,16 +133,11 @@ export const existingEnglish: Record<string, string> = {
   企业导航: 'Business directory',
   服务状态: 'Service status',
   网站备案信息: 'Website filing information',
-  苏ICP备2025160017号: 'Su ICP Filing No. 2025160017',
-  苏公网安备32010502011583号: 'Su Public Security Registration No. 32010502011583',
+  苏ICP备2025160017号: 'ICP 2025160017',
+  苏公网安备32010502011583号: 'MPS 32010502011583',
   '© 2026 由宏翔商道 / Elexvx® 设计，并保留所有权利。':
     '© 2026 Designed by Hongxiang Shangdao / Elexvx®. All rights reserved.',
   查看案例: 'View case study',
-  'ELEXVX 期刊管理与出版协同系统助力凯城国际':
-    'ELEXVX Journal Management & Publishing Collaboration System for Kaicheng International',
-  'ELEXVX 期刊管理与出版协同系统已在凯城国际出版社使用，围绕海外出版工作连接期刊策划、稿件流转、编辑协作、元数据整理与多语种发布。':
-    'ELEXVX Journal Management & Publishing Collaboration System is now used by Kaicheng International Publishing House to connect journal planning, manuscript workflows, editorial collaboration, metadata, and multilingual release for overseas publishing.',
-  出版数字化: 'Publishing systems',
   主导航: 'Primary navigation',
   了解公司: 'About the company',
   了解公司主体: 'About the company',

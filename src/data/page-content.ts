@@ -97,7 +97,7 @@ export const homeContent = {
   cases: {
     eyebrow: '合作实践',
     title: '合作案例',
-    action: { label: '查看案例', href: '/cases/kaicheng-international-journal-publishing-system' },
+    action: { label: '查看案例', href: '/cases' },
   },
   product: {
     eyebrow: '产品一览',

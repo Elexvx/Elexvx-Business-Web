@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Translated } from '../providers/i18n';
+import { Translated } from '../providers/i18n-context';
 import { classNames } from './ui';
 
 /** Shared page introduction used by company pages and other page heroes. */

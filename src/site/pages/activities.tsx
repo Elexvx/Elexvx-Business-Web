@@ -2,14 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { ArticleCard } from '../components/article-card';
-import { IndexHeading } from '../components/index-heading';
 import { useArticleCategoryFilter } from '../providers/category-filter';
 import { articleCategories } from '../../data/article-categories';
 import type { Activity, ActivitySummary } from '../../data/activities';
 import { Eyebrow, SiteShell } from '../components/index';
 import { ArticleBody, ArticleMetadata, ContinueReading } from '../components/article-reading';
-import { Translated, useI18n } from '../providers/i18n';
-import { HomeEmptyContent } from './shared';
+import { Translated, useI18n } from '../providers/i18n-context';
+import { CollectionDirectorySection, HomeEmptyContent } from './shared';
 
 const highlightImageSizes = {
   lead: '(max-width: 720px) calc(100vw - 40px), (max-width: 1068px) calc(100vw - 64px), min(1026px, calc(75vw - 54px))',
@@ -122,35 +121,31 @@ export const ActivityDirectorySection = ({
   const categorySummary = ACTIVITY_CATEGORY_DESCRIPTIONS[category]?.[locale];
 
   return (
-    <section className="home-latest-activity" aria-labelledby="activity-section-title">
-      <IndexHeading
-        id="activity-section-title"
-        title={locale === 'en' ? 'Activities' : '活动'}
-        category={t(categories.find((item) => item.id === category)?.label || '')}
-      />
-      {categorySummary && <p className="index-category-intro">{categorySummary}</p>}
-      <nav className="research-index-tabs index-category-tabs" aria-label={t('活动分类')}>
-        {[{ id: 'all', label: '全部' }, ...categories].map(({ id, label }) => (
-          <a
-            key={id}
-            href={categoryHref(id)}
-            className={`research-index-tab ${category === id ? 'research-index-tab-active' : ''}`}
-            aria-current={category === id ? 'page' : undefined}
-          >
-            {t(label || '')}
-          </a>
-        ))}
-      </nav>
-      {shown.length ? (
-        <div className="home-media-grid home-products-grid">
-          {shown.map((item, index) => (
-            <ActivityCard key={item.slug} item={item} placement="grid" priority={index === 0} />
+    <CollectionDirectorySection
+      headingId="activity-section-title"
+      title={locale === 'en' ? 'Activities' : '活动'}
+      category={t(categories.find((item) => item.id === category)?.label || '')}
+      intro={categorySummary}
+      tabs={
+        <nav className="research-index-tabs index-category-tabs" aria-label={t('活动分类')}>
+          {[{ id: 'all', label: '全部' }, ...categories].map(({ id, label }) => (
+            <a
+              key={id}
+              href={categoryHref(id)}
+              className={`research-index-tab ${category === id ? 'research-index-tab-active' : ''}`}
+              aria-current={category === id ? 'page' : undefined}
+            >
+              {t(label || '')}
+            </a>
           ))}
-        </div>
-      ) : (
-        <HomeEmptyContent />
-      )}
-    </section>
+        </nav>
+      }
+      hasItems={shown.length > 0}
+    >
+      {shown.map((item, index) => (
+        <ActivityCard key={item.slug} item={item} placement="grid" priority={index === 0} />
+      ))}
+    </CollectionDirectorySection>
   );
 };
 

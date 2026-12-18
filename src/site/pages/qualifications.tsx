@@ -4,7 +4,7 @@ import { CompanyIntro } from '../components/company-intro';
 import { qualifications, qualificationCategories, intellectualPropertyCategories } from '../../data/qualifications';
 import { SiteShell } from '../components/index';
 import { ArticleImage, ArticleGallery } from '../components/article-gallery';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 
 export const QualificationsPage = () => {
   const { locale } = useI18n();
@@ -17,7 +17,7 @@ export const QualificationsPage = () => {
         alt={english ? item.englishTitle : item.title}
         sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) 45vw, 440px"
         fetchPriority={priority ? 'high' : undefined}
-        watermark="embedded"
+        watermark="overlay"
       />
       <figcaption>
         <h3>{english ? item.englishTitle : item.title}</h3>

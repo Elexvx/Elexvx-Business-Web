@@ -111,7 +111,18 @@ describe('ESA static output gate', () => {
       { cwd: root, env: { ...process.env, PORT: '0', TSX_DISABLE_CACHE: '1' }, stdio: ['ignore', 'pipe', 'pipe'] }
     );
     previewProcesses.push(preview);
-    const [ready] = await once(preview.stdout!, 'data');
+    let previewStderr = '';
+    preview.stderr?.on('data', (chunk: Buffer) => {
+      previewStderr += chunk.toString('utf8');
+    });
+    const [ready] = await Promise.race([
+      once(preview.stdout!, 'data'),
+      once(preview, 'exit').then(([code, signal]) => {
+        throw new Error(
+          `preview-static exited before listening (code=${String(code)}, signal=${String(signal)}): ${previewStderr.trim()}`
+        );
+      }),
+    ]);
     const port = String(ready).match(/127\.0\.0\.1:(\d+)/)?.[1];
     expect(port).toBeDefined();
     const previewOrigin = `http://127.0.0.1:${port}`;

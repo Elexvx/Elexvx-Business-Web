@@ -12,12 +12,18 @@ import { describe, expect, it } from 'vitest';
 describe('integrated service pages', () => {
   it('keeps the navigation snapshot complete', () => {
     expect(serviceNavigation).toHaveLength(7);
-    expect(serviceNavigationLinks).toHaveLength(30);
-    expect(serviceNavigationLinks.find((link) => link.name === 'AI雷达')).toMatchObject({
-      url: 'https://codex-reset-radar.pages.dev/',
-      description: 'Codex 模型与额度信息',
+    expect(serviceNavigationLinks).toHaveLength(31);
+    expect(serviceNavigationLinks.find((link) => link.name === 'Google Colab')).toMatchObject({
+      url: 'https://colab.research.google.com/',
+      description: 'Google 大模型与云端 GPU 训练平台',
+      icon: '/images/logos/colab.webp',
+    });
+    expect(serviceNavigationLinks.find((link) => link.name === 'Gemini 雷达')).toMatchObject({
+      url: 'https://geminiradar.com/',
+      description: 'Gemini 模型与额度信息',
       icon: '/images/logos/ai-radar.png',
     });
+    expect(serviceNavigationLinks.find((link) => link.name === 'AI雷达')).toBeUndefined();
     expect(serviceNavigationLinks.find((link) => link.name === 'Google Antigravity')).toMatchObject({
       url: 'https://antigravity.google.com/',
       description: 'Google 智能体开发平台',

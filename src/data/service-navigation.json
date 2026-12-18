@@ -346,12 +346,21 @@
           "status": "available"
         },
         {
-          "id": "人工智能-ai雷达-5",
-          "name": "AI雷达",
-          "url": "https://codex-reset-radar.pages.dev/",
-          "description": "Codex 模型与额度信息",
+          "id": "人工智能-google-colab-5",
+          "name": "Google Colab",
+          "url": "https://colab.research.google.com/",
+          "description": "Google 大模型与云端 GPU 训练平台",
+          "icon": "/images/logos/colab.webp",
+          "tags": ["AI", "Google", "GPU"],
+          "status": "available"
+        },
+        {
+          "id": "人工智能-gemini-雷达-6",
+          "name": "Gemini 雷达",
+          "url": "https://geminiradar.com/",
+          "description": "Gemini 模型与额度信息",
           "icon": "/images/logos/ai-radar.png",
-          "tags": ["AI", "Codex"],
+          "tags": ["AI", "Gemini"],
           "status": "available"
         }
       ],

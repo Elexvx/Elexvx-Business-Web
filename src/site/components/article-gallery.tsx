@@ -1,8 +1,8 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { useI18n } from '../providers/i18n';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useI18n } from '../providers/i18n-context';
 import type { GalleryPhoto, WatermarkMode } from './article-lightbox';
 import { SiteImage } from './site-image';
 
@@ -48,6 +48,7 @@ export function ArticleImage({
       type="button"
       className={`article-image-trigger${watermark === 'overlay' ? ' article-image-watermark-overlay' : ''}${className ? ` ${className}` : ''}`}
       data-gallery-image
+      data-gallery-src={src}
       data-watermark={watermark}
       aria-label={`${locale === 'en' ? 'Enlarge image: ' : '放大图片：'}${t(alt)}`}
       onClick={(event) => open(event.currentTarget)}
@@ -80,31 +81,35 @@ export function ArticleGallery({ children, watermark = false }: { children: Reac
     setIndex(requested.index);
   }, [opened, slide, requested, index]);
 
-  const openImage = (img: HTMLImageElement, source: HTMLElement) => {
+  const handleTriggerOpen = useCallback((button: HTMLButtonElement) => {
+    const img = button.querySelector('img');
+    if (!img) return;
     const images = Array.from(root.current?.querySelectorAll<HTMLImageElement>('[data-gallery-image] img') || []);
-    if (!images.includes(img)) return;
+    const targetIndex = images.indexOf(img);
+    if (targetIndex < 0) return;
     setPhotos(
-      images.map((item) => ({
-        src: item.currentSrc || item.src,
-        alt: item.alt,
-        watermark:
-          (item.closest<HTMLElement>('[data-gallery-image]')?.dataset.watermark as WatermarkMode | undefined) ?? 'none',
-      }))
+      images.map((item) => {
+        const triggerButton = item.closest<HTMLElement>('[data-gallery-image]');
+        const attrWidth = Number(item.getAttribute('width'));
+        const attrHeight = Number(item.getAttribute('height'));
+        return {
+          src: triggerButton?.dataset.gallerySrc || item.currentSrc || item.src,
+          alt: item.alt,
+          width: item.naturalWidth || (Number.isFinite(attrWidth) && attrWidth > 0 ? attrWidth : undefined),
+          height: item.naturalHeight || (Number.isFinite(attrHeight) && attrHeight > 0 ? attrHeight : undefined),
+          watermark: (triggerButton?.dataset.watermark as WatermarkMode | undefined) ?? 'none',
+        };
+      })
     );
-    trigger.current = source;
+    trigger.current = button;
     setSlide(null);
-    setRequested({ index: images.indexOf(img), direction: 1 });
-    setIndex(images.indexOf(img));
+    setRequested({ index: targetIndex, direction: 1 });
+    setIndex(targetIndex);
     setOpened(true);
-  };
+  }, []);
 
   return (
-    <GalleryContext.Provider
-      value={(button) => {
-        const img = button.querySelector('img');
-        if (img) openImage(img, button);
-      }}
-    >
+    <GalleryContext.Provider value={handleTriggerOpen}>
       <div ref={root} className={`article-gallery-root${watermark ? ' article-gallery-watermarked' : ''}`}>
         {children}
       </div>

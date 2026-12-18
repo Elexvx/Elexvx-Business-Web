@@ -1,7 +1,9 @@
 'use client';
+import type { ReactNode } from 'react';
 import { CompanyIntro } from '../components/company-intro';
 
 import { ErrorPage } from '../components/error-page';
+import { IndexHeading } from '../components/index-heading';
 import { SiteImage } from '../components/site-image';
 
 import { ArticleCard } from '../components/article-card';
@@ -9,9 +11,9 @@ import { isDisabledPath } from '../../data/disabled-sections';
 import { type PageHeroContent } from '../../data/page-content';
 
 import type { BusinessLine, InsightSummary, Project, Scenario } from '../../content/types';
-import { ActionButton, classNames, Eyebrow } from '../components/index';
+import { ActionButton, classNames, Eyebrow, SiteShell } from '../components/index';
 
-import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n';
+import { LocalizedText as T, LocalizedTitle as Title, Translated, useI18n } from '../providers/i18n-context';
 
 export const ProjectCard = ({ project }: { project: Project }) => {
   const { t, href, locale } = useI18n();
@@ -58,6 +60,51 @@ export const ProjectCard = ({ project }: { project: Project }) => {
     </article>
   );
 };
+
+export const CollectionDirectorySection = ({
+  headingId,
+  title,
+  category,
+  intro,
+  tabs,
+  hasItems,
+  children,
+}: {
+  headingId: string;
+  title: string;
+  category?: string;
+  intro?: string;
+  tabs?: ReactNode;
+  hasItems: boolean;
+  children: ReactNode;
+}) => (
+  <section className="home-latest-activity" aria-labelledby={headingId}>
+    <IndexHeading id={headingId} title={title} category={category} />
+    {intro && <p className="index-category-intro">{intro}</p>}
+    {tabs}
+    {hasItems ? <div className="home-media-grid">{children}</div> : <HomeEmptyContent />}
+  </section>
+);
+
+export const CollectionDirectoryPage = ({
+  activePath,
+  ...sectionProps
+}: {
+  activePath: string;
+  headingId: string;
+  title: string;
+  category?: string;
+  intro?: string;
+  tabs?: ReactNode;
+  hasItems: boolean;
+  children: ReactNode;
+}) => (
+  <SiteShell activePath={activePath} className="site-shell-home">
+    <div className="activities-page-inner">
+      <CollectionDirectorySection {...sectionProps} />
+    </div>
+  </SiteShell>
+);
 
 export const HomeEmptyContent = () => {
   const { locale } = useI18n();

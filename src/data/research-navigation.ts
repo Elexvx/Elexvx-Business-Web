@@ -1,4 +1,5 @@
 import catalog from './navigation-catalog.json';
+import { publishedCaseStudies } from './case-studies';
 import { startCollaborationAction } from './contact';
 import { newsCategorySlug } from './article-categories';
 import { homeContent } from './page-content';
@@ -74,6 +75,19 @@ const navigationDefinitions: NavigationGroupDefinition[] = [
     href: '/products',
     paths: ['/products'],
     links: homeContent.product.items.map((product) => ({ label: product.name, href: product.href })),
+  },
+  {
+    id: 'cases',
+    label: '案例',
+    englishTitle: 'CASES',
+    title: '探索合作案例',
+    intro: '真实项目交付与合作实践记录。',
+    href: '/cases',
+    paths: ['/cases'],
+    links: publishedCaseStudies.map((item) => ({
+      label: item.title,
+      href: `/cases/${item.slug}`,
+    })),
   },
   {
     id: 'services',

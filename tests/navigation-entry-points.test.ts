@@ -18,4 +18,12 @@ describe('shared navigation entry points', () => {
     expect(linksFor('company')).toContainEqual({ label: '联系我们', href: '/contact' });
     expect(existingEnglish['联系我们']).toBe('Contact us');
   });
+
+  it('exposes the cases group and published case links in navigation', () => {
+    const casesGroup = navigationGroups.find((group) => group.id === 'cases');
+    expect(casesGroup?.label).toBe('案例');
+    expect(casesGroup?.href).toBe('/cases');
+    expect(linksFor('cases').map((link) => link.href)).toContain('/cases');
+    expect(existingEnglish['案例']).toBe('Cases');
+  });
 });

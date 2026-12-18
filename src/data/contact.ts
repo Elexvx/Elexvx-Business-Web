@@ -34,6 +34,7 @@ export const contactOffices = [
     title: '商贸零售',
     region: '中国 · 江苏 · 镇江 · 句容市',
     address: '宝华镇开发区121号',
+    organizationName: '句容市宝华镇奥瑞芯商贸中心',
     businessCreditHref: 'https://aiqicha.baidu.com/company_detail_51228677772700',
   },
 ] as const;

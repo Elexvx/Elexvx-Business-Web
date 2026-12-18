@@ -112,6 +112,7 @@ const BREADCRUMB_PARENTS: Array<{ prefix: string; path: string; label: Record<Lo
   { prefix: '/research/', path: '/research', label: { 'zh-CN': '研究方向', en: 'Research' } },
   { prefix: '/insights/', path: '/research', label: { 'zh-CN': '研究方向', en: 'Research' } },
   { prefix: '/activities/', path: '/activities', label: { 'zh-CN': '活动', en: 'Activities' } },
+  { prefix: '/cases/', path: '/cases', label: { 'zh-CN': '案例', en: 'Cases' } },
   { prefix: '/news/', path: '/news', label: { 'zh-CN': '最新动态', en: 'Latest updates' } },
   { prefix: '/products/', path: '/products', label: { 'zh-CN': '产品', en: 'Products' } },
   { prefix: '/company/', path: '/company', label: { 'zh-CN': '公司与业务', en: 'Company and business' } },

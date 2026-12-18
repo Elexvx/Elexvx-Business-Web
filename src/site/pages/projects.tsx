@@ -1,5 +1,5 @@
 'use client';
-import { LocalizedText as T, LocalizedTitle as Title, Translated } from '../providers/i18n';
+import { LocalizedText as T, LocalizedTitle as Title, Translated } from '../providers/i18n-context';
 import { CheckOutlined } from '@ant-design/icons';
 
 import { capabilities, getDirection, getProject, getScenario, projects, scenarios } from '../../data/site';

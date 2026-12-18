@@ -17,7 +17,7 @@ const homeIntro = {
 export const humiteContent: HumiteReleaseContent = {
   intro: homeIntro,
   card: {
-    name: 'Humite',
+    name: 'Humite · 书林',
     slug: 'humite',
     image: '/products/humite-cover-textured.png',
     href: '/products/humite',
@@ -28,12 +28,12 @@ export const humiteContent: HumiteReleaseContent = {
   showcase: {
     hero: {
       eyebrow: '家庭数字藏书阁',
-      title: 'Humite',
+      title: 'Humite · 书林',
       subtitle: '让好书相聚，让阅读归于自己。',
       description:
         'Humite（书林）是面向家庭与个人的自托管数字藏书阁，将散落在 NAS 中的 EPUB 与 PDF 1:1 映射进两层明式三维藏书楼「观文藏阁」。全家人共享同一套书目典藏，每个人的阅读进度、划线批注与私人笔记严格按账号隔离。',
       actions: [{ label: '访问 GitHub', href: 'https://github.com/johntao2004/Silvae' }],
-      imageAlt: 'Humite',
+      imageAlt: 'Humite · 书林',
       imageSize: 1254,
     },
     pillars: {

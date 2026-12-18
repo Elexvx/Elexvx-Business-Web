@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <defs>
+    <radialGradient id="gemini-top" cx="50%" cy="10%" r="58%">
+      <stop offset="0%" stop-color="#EA4335" />
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gemini-left" cx="10%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#FBBC05" />
+      <stop offset="100%" stop-color="#FBBC05" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="gemini-bottom" cx="50%" cy="90%" r="58%">
+      <stop offset="0%" stop-color="#34A853" />
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gemini-base" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#34A853" />
+      <stop offset="45%" stop-color="#4285F4" />
+      <stop offset="100%" stop-color="#4285F4" />
+    </linearGradient>
+    <clipPath id="gemini-star">
+      <path d="M12 0.8C12.55 6.8 17.2 11.45 23.2 12C17.2 12.55 12.55 17.2 12 23.2C11.45 17.2 6.8 12.55 0.8 12C6.8 11.45 11.45 6.8 12 0.8Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#gemini-star)">
+    <rect width="24" height="24" fill="url(#gemini-base)" />
+    <rect width="24" height="24" fill="url(#gemini-top)" />
+    <rect width="24" height="24" fill="url(#gemini-left)" />
+    <rect width="24" height="24" fill="url(#gemini-bottom)" />
+  </g>
+</svg>

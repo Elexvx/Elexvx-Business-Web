@@ -1,5 +1,6 @@
 [
   "/activities",
+  "/cases",
   "/",
   "/research",
   "/company",
@@ -34,7 +35,8 @@
   "/activities/jimihui-enterprise-brand-ip-2026",
   "/activities/jimihui-entrepreneur-salon-4-2025",
   "/activities/jimihui-qingao-entrepreneur-meetup-2025",
-  "/cases/kaicheng-international-journal-publishing-system",
+  "/cases/google-colab-compute",
+  "/cases/humite-fnos-launch",
   "/news/2026-06-09-01",
   "/news/2026-01-14-01",
   "/news/2026-01-01-01",

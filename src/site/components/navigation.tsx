@@ -1,14 +1,22 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { Dialog } from 'radix-ui';
+import { useState } from 'react';
 
 import { useI18n } from '../providers/i18n-context';
 import { useVisibleNavigationGroups } from '../providers/content-context';
 import { resolveOriginHref } from '../routing/content-href';
-import { DesktopMenuPanel } from './desktop-menu-panel';
 import { MenuIcon } from './inline-icons';
-import { MobileNavigationDrawer } from './mobile-navigation-drawer';
 import { classNames, Logo } from './ui';
 import { useNavigationMenus } from './use-navigation-menus';
+
+const DesktopMenuPanel = dynamic(() => import('./desktop-menu-panel').then((module) => module.DesktopMenuPanel), {
+  ssr: false,
+});
+const MobileNavigationDrawer = dynamic(
+  () => import('./mobile-navigation-drawer').then((module) => module.MobileNavigationDrawer),
+  { ssr: false }
+);
 
 export const GlobalNav = ({
   activePath = '/',
@@ -41,10 +49,13 @@ export const GlobalNav = ({
     cancelScheduledClose,
   } = useNavigationMenus(visibleNavigationGroups);
 
+  const [drawerMounted, setDrawerMounted] = useState(false);
+
   return (
     <Dialog.Root
       open={menuOpen}
       onOpenChange={(open) => {
+        if (open) setDrawerMounted(true);
         setMenuOpen(open);
         if (open) {
           setMobileOpenGroup(null);
@@ -53,7 +64,7 @@ export const GlobalNav = ({
       }}
     >
       <header
-        className={classNames('global-nav', tone === 'dark' && 'global-nav-dark')}
+        className={classNames('global-nav', tone === 'dark' && 'global-nav-dark', menuOpen && 'global-nav-menu-open')}
         ref={navRef}
         onMouseEnter={cancelScheduledClose}
         onMouseLeave={scheduleClose}
@@ -124,18 +135,20 @@ export const GlobalNav = ({
         )}
       </header>
 
-      <MobileNavigationDrawer
-        triggerRef={mobileMenuButtonRef}
-        tone={tone}
-        menuOpen={menuOpen}
-        locale={locale}
-        t={t}
-        visibleNavigationGroups={visibleNavigationGroups}
-        mobileOpenGroup={mobileOpenGroup}
-        onToggleGroup={(groupId) => setMobileOpenGroup((currentGroup) => (currentGroup === groupId ? null : groupId))}
-        resolveHref={resolveHref}
-        onClose={() => setMenuOpen(false)}
-      />
+      {drawerMounted && (
+        <MobileNavigationDrawer
+          triggerRef={mobileMenuButtonRef}
+          tone={tone}
+          menuOpen={menuOpen}
+          locale={locale}
+          t={t}
+          visibleNavigationGroups={visibleNavigationGroups}
+          mobileOpenGroup={mobileOpenGroup}
+          onToggleGroup={(groupId) => setMobileOpenGroup((currentGroup) => (currentGroup === groupId ? null : groupId))}
+          resolveHref={resolveHref}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
     </Dialog.Root>
   );
 };

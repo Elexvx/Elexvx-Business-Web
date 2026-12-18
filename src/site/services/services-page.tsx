@@ -4,7 +4,7 @@ import { BookOutlined, CompassOutlined, LineChartOutlined } from '@ant-design/ic
 import type { ReactNode } from 'react';
 
 import { IndexHeading } from '../components/index-heading';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 import { documentationUrl } from '../../data/service-routes';
 
 type ServiceDestination = {
@@ -47,7 +47,13 @@ const serviceDestinations: ServiceDestination[] = [
   },
 ];
 
-const ServiceDestinationCard = ({ destination }: { destination: ServiceDestination }) => {
+const ServiceDestinationCard = ({
+  destination,
+  priority = false,
+}: {
+  destination: ServiceDestination;
+  priority?: boolean;
+}) => {
   const { t, href } = useI18n();
   return (
     <a className="service-overview-card" href={href(destination.href)}>
@@ -57,9 +63,9 @@ const ServiceDestinationCard = ({ destination }: { destination: ServiceDestinati
         alt={t(destination.title)}
         width={destination.imageWidth}
         height={destination.imageHeight}
-        loading="eager"
+        loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        fetchPriority="high"
+        fetchPriority={priority ? 'high' : undefined}
       />
       <span className="service-overview-card-icon">{destination.icon}</span>
       <div className="service-overview-card-body">
@@ -78,8 +84,8 @@ export const ServicesPage = () => {
       <div className="service-overview-inner">
         <IndexHeading id="services-index-title" title={t('服务')} />
         <div className="service-overview-grid">
-          {serviceDestinations.map((destination) => (
-            <ServiceDestinationCard destination={destination} key={destination.href} />
+          {serviceDestinations.map((destination, index) => (
+            <ServiceDestinationCard destination={destination} priority={index === 0} key={destination.href} />
           ))}
         </div>
       </div>

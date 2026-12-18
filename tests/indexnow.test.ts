@@ -13,11 +13,14 @@ describe('IndexNow content discovery', () => {
     const paths = [
       '/research/',
       '/activities/',
+      '/cases/',
       '/news/',
       '/research/example/',
+      '/cases/humite-fnos-launch/',
       '/insights/example/',
       '/research/category/chip-architecture/',
       '/en/activities/category/roadshows/',
+      '/en/cases/humite-fnos-launch/',
       '/en/news/',
     ];
     const xml = sitemap(paths.map((path) => [origin + path, '2026-09-28']));

@@ -1,6 +1,6 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { access, cp } from 'node:fs/promises';
-import { isHumiteReleaseDue } from '../src/data/humite-launch.mjs';
+import { cp } from 'node:fs/promises';
+import { resolveHumiteEnv } from './humite-env';
 import { startHumiteDevAssetServer } from './humite-dev-assets';
 
 const resolveDevPort = (argv: string[], envPort?: string) => {
@@ -19,20 +19,11 @@ const resolveDevPort = (argv: string[], envPort?: string) => {
 };
 
 const dev = process.argv.includes('--dev');
-const humitePublished = isHumiteReleaseDue();
+const { humitePublished, env: resolvedEnv } = await resolveHumiteEnv();
 const env: NodeJS.ProcessEnv = {
-  ...process.env,
+  ...resolvedEnv,
   NODE_ENV: dev ? 'development' : 'production',
-  NEXT_PUBLIC_HUMITE_PUBLISHED: String(humitePublished),
 };
-if (humitePublished) {
-  await Promise.all([access('release-assets/humite-content.ts'), access('release-assets/humite')]).catch(() => {
-    throw new Error(
-      'The launch time has arrived. The Humite release source and assets are required to build the site.'
-    );
-  });
-  env.NODE_OPTIONS = [env.NODE_OPTIONS, '--conditions=humite-release'].filter(Boolean).join(' ');
-}
 const run = (command: string, ...args: string[]) => {
   const result = spawnSync(command, args, { env, stdio: 'inherit' });
   if (result.error) throw result.error;
@@ -87,13 +78,13 @@ if (dev) {
   }
   run('next', 'build');
   if (humitePublished) await cp('release-assets/humite', 'dist', { recursive: true });
-  run('tsx', 'scripts/generate-site.tsx');
-  run('tsx', 'scripts/inline-home-css.ts');
-  run('node', 'scripts/prune-deployment-output.mjs');
-  run('tsx', 'scripts/generate-indexnow-manifest.ts');
+  run(process.execPath, '--import', 'tsx', 'scripts/generate-site.tsx');
+  run(process.execPath, '--import', 'tsx', 'scripts/inline-home-css.ts');
+  run(process.execPath, 'scripts/prune-deployment-output.mjs');
+  run(process.execPath, '--import', 'tsx', 'scripts/generate-indexnow-manifest.ts');
   npm('i18n:check');
   if (esa) {
-    run('node', 'scripts/build-esa.mjs');
+    run(process.execPath, 'scripts/build-esa.mjs');
     npm('check:esa-output');
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, Fragment, useContext, useEffect, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useEffect, useMemo, type ReactNode } from 'react';
 
 import { canonicalContentHref } from '../routing/content-href';
 
@@ -66,6 +66,11 @@ export const LocaleProvider = ({
   const hasParentProvider = Boolean(parent.hasProvider);
   const dictionary = translations ?? parent.dictionary ?? fallbackTranslations;
   useEffect(() => {
+    if (!hasParentProvider && document.documentElement.lang !== locale) {
+      document.documentElement.lang = locale;
+    }
+  }, [hasParentProvider, locale]);
+  useEffect(() => {
     if (!autoRedirect || locale === 'en' || path !== '/') return;
     let preferredLocale: Locale;
 
@@ -87,20 +92,36 @@ export const LocaleProvider = ({
     window.location.replace(`${canonicalContentHref(targetPath)}${window.location.search}${window.location.hash}`);
   }, [locale, path, autoRedirect]);
 
-  const href = (value: string) => {
-    const target = canonicalContentHref(value);
-    if (!shouldLocalizeEnglishHref(locale, target)) return target;
-    return target === '/' ? '/en/' : `/en${target}`;
-  };
-  const switchHref = canonicalContentHref(locale === 'en' ? path : path === '/' ? '/en/' : `/en${path}`);
-  const t = (value: string) => (locale === 'en' ? translateTextWithDictionary(value, dictionary) : value);
+  const href = useMemo(() => {
+    return (value: string) => {
+      const target = canonicalContentHref(value);
+      if (!shouldLocalizeEnglishHref(locale, target)) return target;
+      return target === '/' ? '/en/' : `/en${target}`;
+    };
+  }, [locale]);
+  const switchHref = useMemo(
+    () => canonicalContentHref(locale === 'en' ? path : path === '/' ? '/en/' : `/en${path}`),
+    [locale, path]
+  );
+  const t = useMemo(
+    () => (value: string) => (locale === 'en' ? translateTextWithDictionary(value, dictionary) : value),
+    [locale, dictionary]
+  );
+  const contextValue = useMemo<I18nContextValue>(
+    () => ({ locale, t, href, switchHref, dictionary, hasProvider: true }),
+    [locale, t, href, switchHref, dictionary]
+  );
 
   return (
-    <I18nContext.Provider value={{ locale, t, href, switchHref, dictionary, hasProvider: true }}>
+    <I18nContext.Provider value={contextValue}>
       {hasParentProvider ? (
         children
       ) : (
-        <div className="locale-root" lang={locale}>
+        <div
+          className={locale === 'en' ? 'locale-root notranslate' : 'locale-root'}
+          lang={locale}
+          translate={locale === 'en' ? 'no' : undefined}
+        >
           {children}
         </div>
       )}

@@ -760,22 +760,34 @@ button.qualification-image {
   padding: 0;
   cursor: zoom-in;
 }
-/* Qualification assets carry the display watermark in their pixels; overlays remain opt-in. */
+/* Qualification cards and lightbox previews carry a protective diagonal watermark overlay by default; clean downloads remain opt-in. */
 .article-image-trigger {
   position: relative;
 }
+.article-image-watermark-overlay {
+  overflow: hidden;
+}
 .article-gallery-watermarked .article-image-watermark-overlay::after,
-.article-lightbox-watermarked .lightbox-slide[data-watermark='overlay']::after {
-  content: '仅供官网展示';
+.article-lightbox-watermarked .lightbox-photo-frame[data-watermark='overlay']::after {
+  content: '';
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
   pointer-events: none;
-  font-size: clamp(16px, 2.4vw, 34px);
-  font-weight: 600;
-  color: rgb(70 70 70 / 22%);
-  text-shadow: 0 1px 2px rgb(255 255 255 / 40%);
-  transform: rotate(-24deg);
+  user-select: none;
   z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='160'%20viewBox='0%200%20240%20160'%3E%3Ctext%20x='120'%20y='80'%20text-anchor='middle'%20dominant-baseline='middle'%20transform='rotate(-26%20120%2080)'%20font-family='PingFang%20SC,Microsoft%20YaHei,sans-serif'%20font-size='15'%20font-weight='600'%20fill='rgba(40,48,60,0.22)'%20stroke='rgba(255,255,255,0.45)'%20stroke-width='0.75'%20paint-order='stroke'%3E%E5%AE%8F%E7%BF%94%E5%95%86%E9%81%93%20%C2%B7%20%E4%BB%85%E4%BE%9B%E5%AE%98%E7%BD%91%E5%B1%95%E7%A4%BA%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 120px;
+  background-position: center;
+}
+.article-lightbox-watermarked .lightbox-photo-frame[data-watermark='overlay']::after {
+  background-size: 240px 160px;
+}
+:lang(en) .article-gallery-watermarked .article-image-watermark-overlay::after,
+:lang(en) .article-lightbox-watermarked .lightbox-photo-frame[data-watermark='overlay']::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='160'%20viewBox='0%200%20260%20160'%3E%3Ctext%20x='130'%20y='80'%20text-anchor='middle'%20dominant-baseline='middle'%20transform='rotate(-26%20130%2080)'%20font-family='Inter,Arial,sans-serif'%20font-size='14'%20font-weight='600'%20fill='rgba(40,48,60,0.22)'%20stroke='rgba(255,255,255,0.45)'%20stroke-width='0.75'%20paint-order='stroke'%3EElexvx%20%C2%B7%20Official%20Display%20Only%3C/text%3E%3C/svg%3E");
+  background-size: 200px 124px;
+}
+:lang(en) .article-lightbox-watermarked .lightbox-photo-frame[data-watermark='overlay']::after {
+  background-size: 260px 160px;
 }

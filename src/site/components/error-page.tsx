@@ -88,9 +88,13 @@ export function ErrorPage({
   useEffect(() => {
     if (!needsLazyEnglish) return;
     let cancelled = false;
-    import('../translation-base').then((module) => {
-      if (!cancelled) setEnglishDictionary(module.existingEnglish);
-    });
+    void import('../translation-base')
+      .then((module) => {
+        if (!cancelled) setEnglishDictionary(module.existingEnglish);
+      })
+      .catch(() => {
+        // Keep the built-in English error copy visible even when offline or chunk loading fails.
+      });
     return () => {
       cancelled = true;
     };

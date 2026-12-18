@@ -2,17 +2,18 @@
 
 import type { ReactNode } from 'react';
 import type { NewsSummary } from '../../content/types';
-import { LocalizedTitle, useI18n, type Locale } from '../providers/i18n';
+import { LocalizedTitle, useI18n, type Locale } from '../providers/i18n-context';
 import { SiteImage } from './site-image';
 
 const fallbackCover = '/visuals/research-gradient.jpg';
 
+const articleDateFormatters: Record<Locale, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+  'zh-CN': new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric' }),
+};
+
 export const formatArticleDate = (date: string, locale: Locale) =>
-  new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'zh-CN', {
-    year: 'numeric',
-    month: locale === 'en' ? 'long' : 'numeric',
-    day: 'numeric',
-  }).format(new Date(`${date}T00:00:00`));
+  articleDateFormatters[locale].format(new Date(`${date}T00:00:00`));
 
 type ArticleCardProps = {
   href: string;
@@ -23,6 +24,7 @@ type ArticleCardProps = {
   imagePriority?: 'high' | 'auto';
   category?: string;
   publishedAt?: string;
+  dateFormat?: 'iso' | 'localized';
   excerpt?: string;
   splitTitle?: boolean;
   className?: string;
@@ -117,7 +119,7 @@ function FeatureArticleCard({
             <a href={view.href}>{view.titleText}</a>
           </h3>
         )}
-        {view.localizedCategory && <p className="eyebrow">{view.localizedCategory}</p>}
+        {(view.localizedCategory || view.date) && <p className="eyebrow">{view.inlineMeta}</p>}
         {view.summary}
       </div>
     </article>
@@ -172,6 +174,7 @@ export function ArticleCard(props: ArticleCardProps) {
     imagePriority,
     category,
     publishedAt,
+    dateFormat,
     excerpt,
     splitTitle,
     className,
@@ -183,10 +186,9 @@ export function ArticleCard(props: ArticleCardProps) {
   const heading = <h3 className="article-card-title">{titleText}</h3>;
   const summary = excerpt ? <p className="article-card-excerpt">{t(excerpt)}</p> : null;
   const localizedCategory = category ? t(category) : '';
+  const useLocalizedDate = dateFormat ? dateFormat === 'localized' : variant === 'news' || variant === 'editorial';
   const date = publishedAt && (
-    <time dateTime={publishedAt}>
-      {variant === 'news' || variant === 'editorial' ? formatArticleDate(publishedAt, locale) : publishedAt}
-    </time>
+    <time dateTime={publishedAt}>{useLocalizedDate ? formatArticleDate(publishedAt, locale) : publishedAt}</time>
   );
   const view: CardViewModel = {
     href,
@@ -268,10 +270,12 @@ export function NewsCard({
   item,
   showExcerpt = true,
   priority = false,
+  dateFormat,
 }: {
   item: NewsSummary;
   showExcerpt?: boolean;
   priority?: boolean;
+  dateFormat?: 'iso' | 'localized';
 }) {
   const { t } = useI18n();
   return (
@@ -284,6 +288,7 @@ export function NewsCard({
       imagePriority={priority ? 'high' : undefined}
       category={item.category}
       publishedAt={item.publishedAt}
+      dateFormat={dateFormat}
       excerpt={showExcerpt ? item.excerpt : undefined}
     />
   );

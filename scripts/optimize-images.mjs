@@ -26,8 +26,9 @@ async function walk(root, dir, generated) {
     const isWebp = /\.webp$/i.test(file);
     const isEcosystemLogo = relativePath.startsWith('brand/ecosystem/');
     const isNewsCoverWebp = isWebp && relativePath.startsWith('visuals/news/color-covers/');
+    const isCaseVisualWebp = isWebp && relativePath.startsWith('visuals/cases/');
     const isManagedWebp =
-      isWebp && /^(?:activities|visuals\/news|visuals\/research\/color-covers)\//.test(relativePath);
+      isWebp && /^(?:activities|visuals\/cases|visuals\/news|visuals\/research\/color-covers)\//.test(relativePath);
     if (!/\.(png|jpe?g)$/i.test(file) && !isManagedWebp) continue;
     const info = await stat(file);
     const meta = await sharp(file).metadata();
@@ -40,9 +41,10 @@ async function walk(root, dir, generated) {
     if (meta.width < 400) continue;
     const isShowcasePreview = relativePath === 'products/humite-library-preview.png';
     const isTeamPortrait = relativePath.startsWith('team/');
+    const isQualificationScan = relativePath.startsWith('company/qualifications/');
     const hash = createHash('sha256')
       .update(
-        `${key}:${info.size}:${info.mtimeMs}:${isShowcasePreview ? 'v4-q74-80' : isTeamPortrait ? 'v3-q86' : 'v2-q74'}`
+        `${key}:${info.size}:${info.mtimeMs}:${isShowcasePreview ? 'v4-q74-80' : isTeamPortrait ? 'v3-q86' : isQualificationScan ? 'v3-q92' : isCaseVisualWebp ? 'v2-q92' : 'v2-q74'}`
       )
       .digest('hex')
       .slice(0, 16);
@@ -51,15 +53,19 @@ async function walk(root, dir, generated) {
       ? [160, 480]
       : isNewsCoverWebp
         ? [360, 720]
-        : isShowcasePreview
-          ? [480, 720, 960, 1440, 1920, 2560]
-          : isTeamPortrait
-            ? [480, 960, 2000]
-            : HOME_FEATURED_IMAGES.has(relativePath)
-              ? [240, 480, 720, 960, 1440]
-              : isManagedWebp
-                ? [480, 960, 1440]
-                : [480, 960, 1600];
+        : isCaseVisualWebp
+          ? [480, 960, 1440, 2560]
+          : isShowcasePreview
+            ? [480, 720, 960, 1440, 1920, 2560]
+            : isTeamPortrait
+              ? [480, 960, 2000]
+              : isQualificationScan
+                ? [960, 1600, 2400]
+                : HOME_FEATURED_IMAGES.has(relativePath)
+                  ? [240, 480, 720, 960, 1440]
+                  : isManagedWebp
+                    ? [480, 960, 1440]
+                    : [480, 960, 1600];
     for (const width of [...new Set(targetWidths.map((w) => Math.min(w, meta.width)))]) {
       const name = `${hash}-${width}.webp`;
       const outPath = join(root, 'optimized', name);
@@ -73,9 +79,20 @@ async function walk(root, dir, generated) {
           .rotate()
           .resize({ width, withoutEnlargement: true })
           .webp({
-            quality: isShowcasePreview ? (width <= 960 ? 74 : 80) : isTeamPortrait ? 86 : isNewsCoverWebp ? 76 : 74,
+            quality:
+              isCaseVisualWebp || isQualificationScan
+                ? 92
+                : isShowcasePreview
+                  ? width <= 960
+                    ? 74
+                    : 80
+                  : isTeamPortrait
+                    ? 86
+                    : isNewsCoverWebp
+                      ? 76
+                      : 74,
             effort: 6,
-            smartSubsample: true,
+            smartSubsample: !(isCaseVisualWebp || isQualificationScan),
           })
           .toFile(outPath);
       }

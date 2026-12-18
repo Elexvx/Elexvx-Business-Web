@@ -1,10 +1,12 @@
 import type { Insight, NewsItem } from '../../content/types';
 import { publishedActivities } from '../../data/activities';
+import { publishedCaseStudies } from '../../data/case-studies';
 import { homeContent } from '../../data/page-content';
 import { publishedResearch } from '../../data/research-articles';
 import type { Locale } from '../providers/i18n';
 import { resolveRoute } from '../routing/routes';
 import { ActivityArticleJsonLd } from './activity-article-json-ld';
+import { CaseStudyArticleJsonLd } from './case-study-article-json-ld';
 import { InsightArticleJsonLd } from './insight-article-json-ld';
 import { NewsArticleJsonLd } from './news-article-json-ld';
 import { buildBreadcrumbStructuredData, buildSoftwareApplicationStructuredData, JsonLdScript } from './structured-data';
@@ -25,6 +27,9 @@ const articleJsonLd = ({
 
   const activity = publishedActivities.find((item) => path === `/activities/${item.slug}` && !item.externalUrl);
   if (activity) return <ActivityArticleJsonLd item={activity} section="activities" locale={locale} />;
+
+  const caseStudy = publishedCaseStudies.find((item) => path === `/cases/${item.slug}`);
+  if (caseStudy) return <CaseStudyArticleJsonLd item={caseStudy} locale={locale} />;
 
   if (path.startsWith('/insights/')) {
     const slug = path.slice('/insights/'.length);

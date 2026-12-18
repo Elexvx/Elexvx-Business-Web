@@ -8,7 +8,7 @@ import {
   typographyRows,
 } from '../../data/design-specimens';
 import { MarkdownRenderer } from '../components/lazy-markdown-renderer';
-import { Translated } from '../providers/i18n';
+import { Translated } from '../providers/i18n-context';
 
 const SPACING_BAR_SCALE = 1.5;
 const MIN_SPACING_BAR_WIDTH_PX = 16;

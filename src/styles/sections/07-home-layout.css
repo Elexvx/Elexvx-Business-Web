@@ -126,9 +126,9 @@
 
 .site-shell-home .home-media-card-body .eyebrow {
   order: 2;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: #9b9b9b;
-  font-size: 12px;
+  font-size: var(--eyebrow-size);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;

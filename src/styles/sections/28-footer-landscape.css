@@ -431,21 +431,26 @@ html[data-theme='light'] .site-shell-openai .site-footer.footer-landscape {
   font-size: 10px;
 }
 .footer-social-panel-qr {
-  width: 172px;
-  padding: 12px 10px 10px;
+  width: 144px;
+  padding: 8px;
   background: var(--color-surface-neutral);
 }
 .footer-social-panel-qr .footer-social-panel-heading {
   justify-content: flex-start;
-  /* The code artwork starts inside the image's transparent margin. */
-  padding-inline-start: 10%;
+  line-height: 1.25;
   text-align: start;
+}
+.footer-social-qr-frame {
+  overflow: hidden;
+  margin-top: 6px;
 }
 .footer-social-qr {
   display: block;
-  width: 100%;
+  width: 123%;
+  max-width: none;
   height: auto;
-  margin-top: 6px;
+  /* Trim the ~10% built-in transparent margin from the QR artwork. */
+  margin: -11.5%;
 }
 .footer-social-panel .footer-social-account {
   color: var(--footer-ink);

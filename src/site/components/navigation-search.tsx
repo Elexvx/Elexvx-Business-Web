@@ -1,10 +1,10 @@
 'use client';
 
 import type { SearchDocument } from '../search-index';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { SearchOutlined } from '@ant-design/icons';
 import { useAvailableLink } from '../providers/content-context';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 
 export const NavigationSearch = ({ onNavigate }: { onNavigate: () => void }) => {
   const { locale, href } = useI18n();
@@ -16,7 +16,8 @@ export const NavigationSearch = ({ onNavigate }: { onNavigate: () => void }) => 
   const resultsRef = useRef<HTMLDivElement>(null);
   const resultsId = useId();
   const en = locale === 'en';
-  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const terms = useMemo(() => normalizedQuery.split(/\s+/).filter(Boolean), [normalizedQuery]);
 
   useEffect(() => {
     if (!terms.length || searchIndex || searchIndexError) return;
@@ -39,24 +40,28 @@ export const NavigationSearch = ({ onNavigate }: { onNavigate: () => void }) => 
     };
   }, [searchIndex, searchIndexError, terms.length]);
 
-  const entries = terms.length && searchIndex ? searchIndex : [];
-  const seen = new Set<string>();
-  const results = terms.length
-    ? entries
-        .filter((item) => {
-          if (!isAvailableLink(item.path)) return false;
-          const searchable =
-            `${item.title} ${item.titleEn} ${item.path} ${en ? item.textEn : item.text}`.toLocaleLowerCase();
-          if (!terms.every((term) => searchable.includes(term)) || seen.has(item.path)) return false;
-          seen.add(item.path);
-          return true;
-        })
-        .sort(
-          (a, b) =>
-            Number((en ? b.titleEn : b.title).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())) -
-            Number((en ? a.titleEn : a.title).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
-        )
-    : [];
+  const indexedEntries = useMemo(() => {
+    if (!searchIndex) return [];
+    return searchIndex.map((item) => ({
+      item,
+      titleLower: (en ? item.titleEn : item.title).toLocaleLowerCase(),
+      searchable: `${item.title} ${item.titleEn} ${item.path} ${en ? item.textEn : item.text}`.toLocaleLowerCase(),
+    }));
+  }, [searchIndex, en]);
+
+  const results = useMemo(() => {
+    if (!terms.length || !indexedEntries.length) return [];
+    const seen = new Set<string>();
+    return indexedEntries
+      .filter(({ item, searchable }) => {
+        if (!isAvailableLink(item.path)) return false;
+        if (!terms.every((term) => searchable.includes(term)) || seen.has(item.path)) return false;
+        seen.add(item.path);
+        return true;
+      })
+      .sort((a, b) => Number(b.titleLower.includes(normalizedQuery)) - Number(a.titleLower.includes(normalizedQuery)))
+      .map(({ item }) => item);
+  }, [indexedEntries, isAvailableLink, normalizedQuery, terms]);
   const loading = terms.length > 0 && !searchIndex && !searchIndexError;
 
   return (

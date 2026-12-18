@@ -7,9 +7,10 @@ const host = CANONICAL_HOST;
 const origin = CANONICAL_ORIGIN;
 const key = INDEXNOW_KEY;
 const keyLocation = `${origin}/${INDEXNOW_KEY_FILE}`;
-const contentPath = /^\/(?:en\/)?(?:(?:activities|news|research)(?:\/(?:category\/)?[^/]+)?|insights\/[^/]+)\/?$/;
+const contentPath = /^\/(?:en\/)?(?:(?:activities|cases|news|research)(?:\/(?:category\/)?[^/]+)?|insights\/[^/]+)\/?$/;
 const DEFAULT_LOOKBACK_DAYS = 3;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+const INDEXNOW_REQUEST_TIMEOUT_MS = 15_000;
 
 type IndexNowSubmission = {
   status: number;
@@ -28,7 +29,10 @@ const validateUrls = (urls: string[]) => {
 };
 
 const verifyPublishedKey = async (verificationUrl = keyLocation) => {
-  const response = await fetch(verificationUrl, { cache: 'no-store' });
+  const response = await fetch(verificationUrl, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(INDEXNOW_REQUEST_TIMEOUT_MS),
+  });
   if (!response.ok || (await response.text()).trim() !== key) {
     throw new Error(`Production IndexNow key verification failed (HTTP ${response.status}).`);
   }
@@ -46,6 +50,7 @@ const postIndexNow = async (
     method: 'POST',
     headers: { 'content-type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host, key, keyLocation, urlList: uniqueUrls }),
+    signal: AbortSignal.timeout(INDEXNOW_REQUEST_TIMEOUT_MS),
   });
   const details = (await response.text()).trim();
   if (response.status !== 200 && response.status !== 202) {
@@ -99,7 +104,10 @@ export const selectIndexNowUrls = (
 export const submitRecentIndexNowPages = async (options: { lookbackDays?: number; includeAll?: boolean } = {}) => {
   const sitemapUrl = new URL('/sitemap.xml', origin);
   sitemapUrl.searchParams.set('_indexnow', String(Date.now()));
-  const sitemapResponse = await fetch(sitemapUrl, { cache: 'no-store' });
+  const sitemapResponse = await fetch(sitemapUrl, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(INDEXNOW_REQUEST_TIMEOUT_MS),
+  });
   if (!sitemapResponse.ok) throw new Error(`Production sitemap check failed (HTTP ${sitemapResponse.status}).`);
   return postIndexNow(selectIndexNowUrls(await sitemapResponse.text(), options));
 };

@@ -2,7 +2,7 @@
 
 import { SiteShell } from '../components/shell';
 import { useVisibleNavigationGroups } from '../providers/content-context';
-import { useI18n } from '../providers/i18n';
+import { useI18n } from '../providers/i18n-context';
 
 type SitemapLink = { href: string; label: string };
 

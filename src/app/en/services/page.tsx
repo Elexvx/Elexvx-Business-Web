@@ -7,7 +7,7 @@ import { translateEnglish } from '../../../site/translation';
 export const metadata = serviceMetadata({
   title: translateEnglish('服务中心'),
   description:
-    'Unified Hongxiang Shangdao-Elexvx Service Center providing direct access to the 30-link Enterprise Service Directory, real-time service uptime monitoring, and 60-day availability history.',
+    'Unified Hongxiang Shangdao-Elexvx Service Center providing direct access to the 31-link Enterprise Service Directory, real-time service uptime monitoring, and 60-day availability history.',
   path: '/services/',
   locale: 'en',
 });

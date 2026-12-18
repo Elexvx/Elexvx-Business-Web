@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LanguageProvider, LocalizedTitle, useI18n } from '../src/site/providers/i18n';
+import { ContentProvider } from '../src/site/providers/content-context';
+import { ContinueReading } from '../src/site/components/article-reading';
+import { publishedCaseStudies } from '../src/data/case-studies';
+import routePaths from '../src/data/route-paths.json';
 import { translateEnglish } from '../src/site/translation';
 import { existingEnglish, translateWithDictionary } from '../src/site/translation-base';
 import { navigationGroups, withNewsCategories } from '../src/data/research-navigation';
@@ -58,7 +62,8 @@ describe('English publishing', () => {
     );
     expect(html).not.toContain('footer-language-switcher');
     expect(html).toContain('Cookie 设置');
-    expect(html).toContain('@elexvx_demo');
+    expect(html).toContain('小红书关注方式');
+    expect(html).not.toContain('@elexvx_demo');
   });
   it.each(['zh-CN', 'en'] as const)('preserves the language menu on normal %s pages', (locale) => {
     const html = renderToStaticMarkup(
@@ -223,5 +228,39 @@ describe('English publishing', () => {
     for (const attr of html.matchAll(/\b(?:alt|title|aria-label|placeholder|data-search-tags)="([^"]*)"/g)) {
       expect(attr[1]).not.toMatch(/[\u4e00-\u9fff]/);
     }
+  });
+  it('renders English footer links, theme toggle, and simplified registration numbers without Chinese', () => {
+    const html = renderToStaticMarkup(
+      <ContentProvider insights={[]} news={[]} routePaths={routePaths}>
+        <ThemeProvider>
+          <LanguageProvider locale="en" path="/">
+            <Footer />
+          </LanguageProvider>
+        </ThemeProvider>
+      </ContentProvider>
+    );
+    expect(html).toContain('Overview');
+    expect(html).toContain('Auto (Dark)');
+    expect(html).toContain('ICP 2025160017');
+    expect(html).toContain('MPS 32010502011583');
+    expect(html).not.toContain('概览');
+    expect(html).not.toContain('总览');
+    expect(html).not.toContain('深色模式');
+    expect(html).not.toContain('Su ICP Filing No.');
+    expect(html).not.toContain('Su Public Security Registration No.');
+    const visibleWithoutSwitchOption = html.replace('>简体中文<', '><').replace(/<[^>]+>/g, ' ');
+    expect(visibleWithoutSwitchOption).not.toMatch(/[\u4e00-\u9fff]/);
+  });
+  it('renders English case study titles and categories in ContinueReading', () => {
+    const [first, second] = publishedCaseStudies;
+    if (!first || !second) return;
+    const html = renderToStaticMarkup(
+      <EnglishLanguageProvider path={`/cases/${first.slug}`}>
+        <ContinueReading items={publishedCaseStudies} current={first} base="/cases" />
+      </EnglishLanguageProvider>
+    );
+    expect(html).toContain(second.titleEn);
+    expect(html).toContain(second.categoryEn);
+    expect(html.replace(/<[^>]+>/g, ' ')).not.toMatch(/[\u4e00-\u9fff]/);
   });
 });
