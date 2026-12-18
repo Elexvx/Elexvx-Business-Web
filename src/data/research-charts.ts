@@ -1,4 +1,4 @@
-export type ChartMarker = 'circle' | 'square' | 'diamond' | 'triangle';
+export type ChartMarker = 'circle' | 'square' | 'diamond' | 'triangle' | 'star';
 
 export type ChartSeries = {
   id: string;
@@ -11,8 +11,31 @@ export type ChartSeries = {
   marker?: ChartMarker;
 };
 
+export type ScatterPoint = {
+  id: string;
+  x: number;
+  y: number;
+  labelZh: string;
+  labelEn: string;
+  shortLabel?: string;
+  color: string;
+  marker?: ChartMarker;
+  highlight?: boolean;
+  dx?: number;
+  dy?: number;
+};
+
+export type ScatterLine = {
+  id: string;
+  labelZh: string;
+  labelEn: string;
+  color: string;
+  dashed?: boolean;
+  points: Array<[number, number]>;
+};
+
 export type ChartPanel = {
-  kind: 'line' | 'bar';
+  kind: 'line' | 'bar' | 'scatter';
   titleZh: string;
   titleEn: string;
   xLabelZh?: string;
@@ -24,9 +47,28 @@ export type ChartPanel = {
   yMin?: number;
   yMax?: number;
   yTicks?: number[];
+  xMin?: number;
+  xMax?: number;
+  xTicks?: number[];
   valueFormat?: 'fixed2' | 'fixed3' | 'fixed4' | 'percent1' | 'speedup' | 'int';
   showValues?: boolean;
   highlightCategoryIndex?: number;
+  verticalGuide?: {
+    atIndex: number;
+    labelZh: string;
+    labelEn: string;
+    shadeRight?: boolean;
+    shadeLabelZh?: string;
+    shadeLabelEn?: string;
+  };
+  horizontalBand?: {
+    yFrom: number;
+    yTo: number;
+    labelZh: string;
+    labelEn: string;
+  };
+  scatterPoints?: ScatterPoint[];
+  scatterLines?: ScatterLine[];
   series: ChartSeries[];
 };
 
@@ -1242,6 +1284,379 @@ export const RESEARCH_CHARTS: Record<string, ResearchChartSpec> = {
             labelEn: '30% Attack TPR@1%FPR',
             color: C.red,
             values: [0.81, 0.4175, 0.815, 0.4475, 0.945],
+          },
+        ],
+      },
+    ],
+  },
+
+  'jacobian-spectral-entropy-reasoning/figure2': {
+    id: 'jacobian-spectral-entropy-reasoning/figure2',
+    panels: [
+      {
+        kind: 'line',
+        titleZh: '(a) 不同跳数深度下的准确率演化与超视界退化',
+        titleEn: '(a) Accuracy Evolution & Out-of-Horizon Degradation',
+        xLabelZh: '潜空间连续迭代步数 t',
+        xLabelEn: 'Latent Iteration Step t',
+        yLabelZh: '测试集推理准确率',
+        yLabelEn: 'Test Reasoning Accuracy',
+        categories: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
+        yMin: 0,
+        yMax: 1.05,
+        yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1.0],
+        valueFormat: 'fixed4',
+        verticalGuide: {
+          atIndex: 7.5,
+          labelZh: 'T_train = 8',
+          labelEn: 'T_train = 8',
+          shadeRight: true,
+          shadeLabelZh: '超训练视界外推区 (t > 8)',
+          shadeLabelEn: 'Out-of-Horizon (t > 8)',
+        },
+        series: [
+          {
+            id: 'k1',
+            labelZh: '跳数 k=1',
+            labelEn: 'Hops k=1',
+            color: C.blue,
+            values: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.97, 0.985, 0.935, 0.945, 0.925, 0.94],
+            marker: 'circle',
+          },
+          {
+            id: 'k2',
+            labelZh: '跳数 k=2',
+            labelEn: 'Hops k=2',
+            color: C.red,
+            values: [0.135, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.955, 0.975, 0.79, 0.795, 0.795, 0.79],
+            marker: 'square',
+          },
+          {
+            id: 'k4',
+            labelZh: '跳数 k=4',
+            labelEn: 'Hops k=4',
+            color: C.emerald,
+            values: [0.125, 0.205, 0.085, 1.0, 1.0, 1.0, 1.0, 1.0, 0.885, 0.735, 0.72, 0.72, 0.585, 0.52],
+            marker: 'triangle',
+          },
+          {
+            id: 'k6',
+            labelZh: '跳数 k=6',
+            labelEn: 'Hops k=6',
+            color: C.amber,
+            values: [0.135, 0.15, 0.115, 0.145, 0.12, 1.0, 1.0, 1.0, 0.68, 0.54, 0.35, 0.23, 0.255, 0.335],
+            marker: 'diamond',
+          },
+        ],
+      },
+      {
+        kind: 'line',
+        titleZh: '(b) 潜流形雅可比谱熵一阶等向相变轨迹',
+        titleEn: '(b) First-Order Isotropic Phase Transition of H_spec(J_t)',
+        xLabelZh: '潜空间连续迭代步数 t',
+        xLabelEn: 'Latent Iteration Step t',
+        yLabelZh: '归一化雅可比谱熵 H_spec(J_t)',
+        yLabelEn: 'Normalized Spectral Entropy',
+        categories: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
+        yMin: 0.4,
+        yMax: 1.02,
+        yTicks: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+        valueFormat: 'fixed4',
+        verticalGuide: {
+          atIndex: 7.5,
+          labelZh: 'T_train = 8',
+          labelEn: 'T_train = 8',
+          shadeRight: true,
+          shadeLabelZh: '超视界失稳区 (t ≥ 9)',
+          shadeLabelEn: 'Instability Zone (t ≥ 9)',
+        },
+        horizontalBand: {
+          yFrom: 0.5289,
+          yTo: 0.6531,
+          labelZh: '活跃演绎低熵带 (0.53–0.65)',
+          labelEn: 'Active Low-Entropy Band (0.53–0.65)',
+        },
+        series: [
+          {
+            id: 'k1',
+            labelZh: '跳数 k=1',
+            labelEn: 'Hops k=1',
+            color: C.blue,
+            values: [0.53, 0.9204, 0.925, 0.93, 0.935, 0.94, 0.94, 0.944, 0.804, 0.893, 0.824, 0.935, 0.89, 0.935],
+            marker: 'circle',
+          },
+          {
+            id: 'k2',
+            labelZh: '跳数 k=2',
+            labelEn: 'Hops k=2',
+            color: C.red,
+            values: [0.57, 0.625, 0.9045, 0.925, 0.935, 0.94, 0.94, 0.945, 0.715, 0.9, 0.73, 0.885, 0.9, 0.925],
+            marker: 'square',
+          },
+          {
+            id: 'k4',
+            labelZh: '跳数 k=4',
+            labelEn: 'Hops k=4',
+            color: C.emerald,
+            values: [0.555, 0.61, 0.6, 0.65, 0.8913, 0.92, 0.93, 0.94, 0.725, 0.876, 0.789, 0.915, 0.75, 0.785],
+            marker: 'triangle',
+          },
+          {
+            id: 'k6',
+            labelZh: '跳数 k=6',
+            labelEn: 'Hops k=6',
+            color: C.amber,
+            values: [0.562, 0.6, 0.61, 0.58, 0.575, 0.58, 0.835, 0.92, 0.565, 0.635, 0.565, 0.53, 0.54, 0.56],
+            marker: 'diamond',
+          },
+        ],
+      },
+    ],
+  },
+
+  'jacobian-spectral-entropy-reasoning/figure3': {
+    id: 'jacobian-spectral-entropy-reasoning/figure3',
+    panels: [
+      {
+        kind: 'scatter',
+        titleZh: '(a) 准确率—推理步数帕累托前沿实测对比',
+        titleEn: '(a) Accuracy vs. Mean Steps Pareto Frontier',
+        xLabelZh: '测试集平均演化步数 E[T]',
+        xLabelEn: 'Mean Iteration Steps E[T]',
+        yLabelZh: '测试集总体准确率',
+        yLabelEn: 'Overall Test Accuracy',
+        categories: [],
+        xMin: 0.5,
+        xMax: 14.5,
+        xTicks: [1, 3, 5, 7, 9, 11, 14],
+        yMin: 0.2,
+        yMax: 1.06,
+        yTicks: [0.2, 0.4, 0.6, 0.8, 1.0],
+        valueFormat: 'fixed4',
+        scatterLines: [
+          {
+            id: 'fixed-t',
+            labelZh: '静态步数 Fixed-T',
+            labelEn: 'Fixed-T Static Baseline',
+            color: C.slate,
+            dashed: true,
+            points: [
+              [2, 0.4183],
+              [4, 0.7025],
+              [6, 1.0],
+              [8, 1.0],
+              [11, 0.72],
+              [14, 0.6133],
+            ],
+          },
+          {
+            id: 'pareto',
+            labelZh: '帕累托前沿',
+            labelEn: 'Pareto Frontier',
+            color: C.red,
+            dashed: true,
+            points: [
+              [1.0, 0.29],
+              [2.0, 0.4183],
+              [4.0, 0.7025],
+              [4.8475, 0.9808],
+              [6.0, 1.0],
+            ],
+          },
+        ],
+        scatterPoints: [
+          {
+            id: 'conf',
+            x: 1.0,
+            y: 0.29,
+            labelZh: 'Conf-Halt',
+            labelEn: 'Conf-Halt',
+            shortLabel: 'Conf-Halt',
+            color: C.red,
+            marker: 'triangle',
+            dx: 6,
+            dy: 4,
+          },
+          {
+            id: 't2',
+            x: 2.0,
+            y: 0.4183,
+            labelZh: 'Fixed-T=2',
+            labelEn: 'Fixed-T=2',
+            shortLabel: 'T=2',
+            color: C.slate,
+            marker: 'circle',
+            dx: 7,
+            dy: 3,
+          },
+          {
+            id: 't4',
+            x: 4.0,
+            y: 0.7025,
+            labelZh: 'Fixed-T=4',
+            labelEn: 'Fixed-T=4',
+            shortLabel: 'T=4',
+            color: C.slate,
+            marker: 'circle',
+            dx: 7,
+            dy: 4,
+          },
+          {
+            id: 't6',
+            x: 6.0,
+            y: 1.0,
+            labelZh: 'Fixed-T=6',
+            labelEn: 'Fixed-T=6',
+            shortLabel: 'T=6',
+            color: C.slate,
+            marker: 'circle',
+            dx: 0,
+            dy: -9,
+          },
+          {
+            id: 't8',
+            x: 8.0,
+            y: 1.0,
+            labelZh: 'Fixed-T=8',
+            labelEn: 'Fixed-T=8',
+            shortLabel: 'T=8',
+            color: C.slate,
+            marker: 'circle',
+            dx: 0,
+            dy: -9,
+          },
+          {
+            id: 't11',
+            x: 11.0,
+            y: 0.72,
+            labelZh: 'Fixed-T=11',
+            labelEn: 'Fixed-T=11',
+            shortLabel: 'T=11',
+            color: C.slate,
+            marker: 'circle',
+            dx: 6,
+            dy: -8,
+          },
+          {
+            id: 't14',
+            x: 14.0,
+            y: 0.6133,
+            labelZh: 'Fixed-T=14',
+            labelEn: 'Fixed-T=14',
+            shortLabel: 'T=14',
+            color: C.slate,
+            marker: 'circle',
+            dx: -14,
+            dy: -9,
+          },
+          {
+            id: 'lyap',
+            x: 5.305,
+            y: 0.8908,
+            labelZh: 'Lyap-Only（消融）',
+            labelEn: 'Lyap-Only (Ablation)',
+            shortLabel: 'Lyap-Only',
+            color: C.purple,
+            marker: 'diamond',
+            dx: 7,
+            dy: 9,
+          },
+          {
+            id: 'diff',
+            x: 5.3858,
+            y: 0.945,
+            labelZh: 'Diff-Halt 残差早停',
+            labelEn: 'Diff-Halt Baseline',
+            shortLabel: 'Diff-Halt',
+            color: C.blue,
+            marker: 'square',
+            dx: 8,
+            dy: 2,
+          },
+          {
+            id: 'lite',
+            x: 4.8342,
+            y: 0.9775,
+            labelZh: 'JSE-Lite (r=10)',
+            labelEn: 'JSE-Lite (r=10)',
+            shortLabel: 'JSE-Lite',
+            color: C.teal,
+            marker: 'star',
+            highlight: true,
+            dx: -52,
+            dy: 12,
+          },
+          {
+            id: 'exact',
+            x: 4.8475,
+            y: 0.9808,
+            labelZh: 'JSE-Exact（本文）',
+            labelEn: 'JSE-Exact (Ours)',
+            shortLabel: 'JSE-Exact',
+            color: C.red,
+            marker: 'star',
+            highlight: true,
+            dx: -58,
+            dy: -8,
+          },
+        ],
+        series: [],
+      },
+      {
+        kind: 'line',
+        titleZh: '(b) 不同推理复杂度下的算力按需分配曲线',
+        titleEn: '(b) Adaptive Step Allocation Across Reasoning Depth k',
+        xLabelZh: '问题真实复合推理跳数 k',
+        xLabelEn: 'True Multi-Hop Reasoning Depth k',
+        yLabelZh: '自适应分配步数均值',
+        yLabelEn: 'Mean Allocated Steps',
+        categories: ['k=1', 'k=2', 'k=3', 'k=4', 'k=5', 'k=6'],
+        yMin: 1,
+        yMax: 10.5,
+        yTicks: [1, 3, 5, 7, 9],
+        valueFormat: 'fixed2',
+        series: [
+          {
+            id: 'lower-bound',
+            labelZh: '理论最优下界 (k+1)',
+            labelEn: 'Theoretical Lower Bound (k+1)',
+            color: C.slate,
+            values: [2, 3, 4, 5, 6, 7],
+            dashed: true,
+            marker: 'circle',
+          },
+          {
+            id: 'diff-halt',
+            labelZh: 'Diff-Halt 残差早停',
+            labelEn: 'Diff-Halt Baseline',
+            color: C.blue,
+            values: [2.92, 3.8, 4.79, 5.77, 6.7, 8.34],
+            marker: 'square',
+          },
+          {
+            id: 'lyap-only',
+            labelZh: 'Lyap-Only 消融',
+            labelEn: 'Lyap-Only Ablation',
+            color: C.purple,
+            values: [2.54, 3.57, 4.52, 5.34, 6.39, 9.5],
+            marker: 'diamond',
+          },
+          {
+            id: 'jse-lite',
+            labelZh: 'JSE-Lite 子空间谱熵',
+            labelEn: 'JSE-Lite (r=10)',
+            color: C.teal,
+            values: [2.07, 3.21, 4.3, 5.23, 6.07, 8.15],
+            marker: 'triangle',
+          },
+          {
+            id: 'jse-exact',
+            labelZh: 'JSE-Exact（本文）',
+            labelEn: 'JSE-Exact (Ours)',
+            color: C.red,
+            values: [2.04, 3.2, 4.34, 5.26, 6.18, 8.08],
+            highlight: true,
+            marker: 'circle',
           },
         ],
       },

@@ -48,5 +48,18 @@ describe('MarkdownRenderer tables', () => {
     expect(enHtml).toContain('<svg');
     expect(enHtml).toContain('SLDT-WM (Ours)');
     expect(enHtml).not.toMatch(/[\u4e00-\u9fff]/);
+
+    const archEnHtml = renderToStaticMarkup(
+      <LanguageProvider locale="en" path="/en/research/jacobian-spectral-entropy-reasoning">
+        <MarkdownRenderer
+          source={
+            '```chart\njacobian-spectral-entropy-reasoning/figure1\n```\n\n```chart\njacobian-spectral-entropy-reasoning/figure3\n```'
+          }
+        />
+      </LanguageProvider>
+    );
+    expect(archEnHtml).toContain('Shared Linear Readout Head');
+    expect(archEnHtml).toContain('Pareto Frontier');
+    expect(archEnHtml).not.toMatch(/[\u4e00-\u9fff]/);
   });
 });
