@@ -355,7 +355,16 @@
           "status": "available"
         },
         {
-          "id": "人工智能-gemini-雷达-6",
+          "id": "人工智能-google-flow-6",
+          "name": "Google Flow",
+          "url": "https://flow.google.com/",
+          "description": "Google AI 视频与电影创作平台",
+          "icon": "/images/logos/flow.webp",
+          "tags": ["AI", "Google", "视频"],
+          "status": "available"
+        },
+        {
+          "id": "人工智能-gemini-雷达-7",
           "name": "Gemini 雷达",
           "url": "https://geminiradar.com/",
           "description": "Gemini 模型与额度信息",

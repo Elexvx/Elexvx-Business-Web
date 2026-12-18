@@ -305,6 +305,15 @@ navigation:
           - Google
           - GPU
         status: available
+      - name: Google Flow
+        url: https://flow.google.com/
+        description: Google AI 视频与电影创作平台
+        icon: /images/logos/flow.webp
+        tags:
+          - AI
+          - Google
+          - 视频
+        status: available
       - name: Gemini 雷达
         url: https://geminiradar.com/
         description: Gemini 模型与额度信息

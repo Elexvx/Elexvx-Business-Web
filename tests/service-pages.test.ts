@@ -12,11 +12,16 @@ import { describe, expect, it } from 'vitest';
 describe('integrated service pages', () => {
   it('keeps the navigation snapshot complete', () => {
     expect(serviceNavigation).toHaveLength(7);
-    expect(serviceNavigationLinks).toHaveLength(31);
+    expect(serviceNavigationLinks).toHaveLength(32);
     expect(serviceNavigationLinks.find((link) => link.name === 'Google Colab')).toMatchObject({
       url: 'https://colab.research.google.com/',
       description: 'Google 大模型与云端 GPU 训练平台',
       icon: '/images/logos/colab.webp',
+    });
+    expect(serviceNavigationLinks.find((link) => link.name === 'Google Flow')).toMatchObject({
+      url: 'https://flow.google.com/',
+      description: 'Google AI 视频与电影创作平台',
+      icon: '/images/logos/flow.webp',
     });
     expect(serviceNavigationLinks.find((link) => link.name === 'Gemini 雷达')).toMatchObject({
       url: 'https://geminiradar.com/',

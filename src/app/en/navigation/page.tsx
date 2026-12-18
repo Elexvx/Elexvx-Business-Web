@@ -9,7 +9,7 @@ import { translateEnglish } from '../../../site/translation';
 export const metadata = serviceMetadata({
   title: translateEnglish(serviceNavigationConfig.seo.defaultTitle),
   description:
-    'Curated Hongxiang Shangdao-Elexvx directory aggregating 31 enterprise systems, government portals, IP and corporate credit lookups, AI development platforms, and public media tools.',
+    'Curated Hongxiang Shangdao-Elexvx directory aggregating 32 enterprise systems, government portals, IP and corporate credit lookups, AI development platforms, and public media tools.',
   path: '/navigation/',
   locale: 'en',
 });
