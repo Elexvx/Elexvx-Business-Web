@@ -1,6 +1,41 @@
 {
   "research": [
     {
+      "slug": "distortion-free-dual-transport-watermarking",
+      "category": "大模型安全",
+      "categorySlug": "llm-safety"
+    },
+    {
+      "slug": "grassmannian-subspace-model-merging",
+      "category": "模型训练与融合",
+      "categorySlug": "model-training-merging"
+    },
+    {
+      "slug": "dual-scale-prefetch-moe-routing",
+      "category": "推理系统",
+      "categorySlug": "inference-systems"
+    },
+    {
+      "slug": "spectral-graph-rag-defense",
+      "category": "大模型安全",
+      "categorySlug": "llm-safety"
+    },
+    {
+      "slug": "subspace-orthogonal-federated-lora",
+      "category": "模型训练与融合",
+      "categorySlug": "model-training-merging"
+    },
+    {
+      "slug": "hessian-trace-speculative-quantization",
+      "category": "量化与编译",
+      "categorySlug": "quantization-compilation"
+    },
+    {
+      "slug": "semantic-paging-sparse-attention",
+      "category": "推理系统",
+      "categorySlug": "inference-systems"
+    },
+    {
       "slug": "jacobian-spectral-entropy-reasoning",
       "category": "推理系统",
       "categorySlug": "inference-systems"

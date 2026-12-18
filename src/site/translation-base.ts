@@ -122,6 +122,8 @@ export const existingEnglish: Record<string, string> = {
   芯片架构: 'Chip architecture',
   推理系统: 'Inference systems',
   量化与编译: 'Quantization & compilation',
+  模型训练与融合: 'Training & model merging',
+  大模型安全: 'LLM safety',
   技术交流: 'Technical exchange',
   项目路演: 'Project roadshows',
   企业家交流: 'Entrepreneur exchanges',

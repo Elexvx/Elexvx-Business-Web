@@ -669,6 +669,78 @@
       { "src": "/optimized/fb3e5a7f37c188da-720.webp", "width": 720 }
     ]
   },
+  "/research/papers/distortion-free-dual-transport-watermarking/figure1-paraphrase-attack-robustness.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/6ae8d242554d032c-960.webp", "width": 960 },
+      { "src": "/optimized/6ae8d242554d032c-1600.webp", "width": 1600 },
+      { "src": "/optimized/6ae8d242554d032c-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/distortion-free-dual-transport-watermarking/figure2-kl-distortion-tpr-comparison.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/5dc8134a9649d3ca-960.webp", "width": 960 },
+      { "src": "/optimized/5dc8134a9649d3ca-1600.webp", "width": 1600 },
+      { "src": "/optimized/5dc8134a9649d3ca-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/dual-scale-prefetch-moe-routing/figure1-cache-capacity-scaling.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/638edb4b2dceadfa-960.webp", "width": 960 },
+      { "src": "/optimized/638edb4b2dceadfa-1600.webp", "width": 1600 },
+      { "src": "/optimized/638edb4b2dceadfa-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/dual-scale-prefetch-moe-routing/figure2-moe-accuracy-hitrate-latency.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/57807167795f97e7-960.webp", "width": 960 },
+      { "src": "/optimized/57807167795f97e7-1600.webp", "width": 1600 },
+      { "src": "/optimized/57807167795f97e7-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/grassmannian-subspace-model-merging/figure1-merging-scale-retention.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/fc5f04569d9e9c50-960.webp", "width": 960 },
+      { "src": "/optimized/fc5f04569d9e9c50-1600.webp", "width": 1600 },
+      { "src": "/optimized/fc5f04569d9e9c50-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/grassmannian-subspace-model-merging/figure2-six-task-accuracy-conflict.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/5fb40594a28f0b40-960.webp", "width": 960 },
+      { "src": "/optimized/5fb40594a28f0b40-1600.webp", "width": 1600 },
+      { "src": "/optimized/5fb40594a28f0b40-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/hessian-trace-speculative-quantization/figure1-bitwidth-acceptance-speedup.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/34a7a0cccc97ee60-960.webp", "width": 960 },
+      { "src": "/optimized/34a7a0cccc97ee60-1600.webp", "width": 1600 },
+      { "src": "/optimized/34a7a0cccc97ee60-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/hessian-trace-speculative-quantization/figure2-kl-acceptance-latency.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/8514c80fdc49f0e5-960.webp", "width": 960 },
+      { "src": "/optimized/8514c80fdc49f0e5-1600.webp", "width": 1600 },
+      { "src": "/optimized/8514c80fdc49f0e5-2240.webp", "width": 2240 }
+    ]
+  },
   "/research/papers/jacobian-spectral-entropy-reasoning/figure1-jse-control-loop.png": {
     "width": 3200,
     "height": 1220,
@@ -697,6 +769,60 @@
       { "src": "/optimized/287e48d8a045b372-1600.webp", "width": 1600 },
       { "src": "/optimized/287e48d8a045b372-2400.webp", "width": 2400 },
       { "src": "/optimized/287e48d8a045b372-3000.webp", "width": 3000 }
+    ]
+  },
+  "/research/papers/semantic-paging-sparse-attention/figure1-low-rank-tradeoff.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/052013f380cc64ec-960.webp", "width": 960 },
+      { "src": "/optimized/052013f380cc64ec-1600.webp", "width": 1600 },
+      { "src": "/optimized/052013f380cc64ec-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/semantic-paging-sparse-attention/figure2-latency-throughput-crossover.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/cba21959d9bc3654-960.webp", "width": 960 },
+      { "src": "/optimized/cba21959d9bc3654-1600.webp", "width": 1600 },
+      { "src": "/optimized/cba21959d9bc3654-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/spectral-graph-rag-defense/figure1-poisoning-density-curves.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/3af79baea840973a-960.webp", "width": 960 },
+      { "src": "/optimized/3af79baea840973a-1600.webp", "width": 1600 },
+      { "src": "/optimized/3af79baea840973a-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/spectral-graph-rag-defense/figure2-defense-accuracy-asr-latency.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/24af7800a1ab9c08-960.webp", "width": 960 },
+      { "src": "/optimized/24af7800a1ab9c08-1600.webp", "width": 1600 },
+      { "src": "/optimized/24af7800a1ab9c08-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/subspace-orthogonal-federated-lora/figure1-convergence-staleness-robustness.png": {
+    "width": 2240,
+    "height": 980,
+    "variants": [
+      { "src": "/optimized/306b552cf4edb68d-960.webp", "width": 960 },
+      { "src": "/optimized/306b552cf4edb68d-1600.webp", "width": 1600 },
+      { "src": "/optimized/306b552cf4edb68d-2240.webp", "width": 2240 }
+    ]
+  },
+  "/research/papers/subspace-orthogonal-federated-lora/figure2-accuracy-loss-interference.png": {
+    "width": 2240,
+    "height": 960,
+    "variants": [
+      { "src": "/optimized/68d933145354a5b4-960.webp", "width": 960 },
+      { "src": "/optimized/68d933145354a5b4-1600.webp", "width": 1600 },
+      { "src": "/optimized/68d933145354a5b4-2240.webp", "width": 2240 }
     ]
   },
   "/share/elexvx.png": {
@@ -1505,6 +1631,42 @@
     "height": 640,
     "variants": []
   },
+  "/visuals/research/color-covers/distortion-free-dual-transport-watermarking.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/44a67786f4b1b358-720.webp", "width": 720 },
+      { "src": "/optimized/44a67786f4b1b358-1080.webp", "width": 1080 },
+      { "src": "/optimized/44a67786f4b1b358-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/dual-scale-prefetch-moe-routing.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/cc0e1bcc473a77d4-720.webp", "width": 720 },
+      { "src": "/optimized/cc0e1bcc473a77d4-1080.webp", "width": 1080 },
+      { "src": "/optimized/cc0e1bcc473a77d4-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/grassmannian-subspace-model-merging.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/915989ba11dde26f-720.webp", "width": 720 },
+      { "src": "/optimized/915989ba11dde26f-1080.webp", "width": 1080 },
+      { "src": "/optimized/915989ba11dde26f-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/hessian-trace-speculative-quantization.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/abb11836dcef5e72-720.webp", "width": 720 },
+      { "src": "/optimized/abb11836dcef5e72-1080.webp", "width": 1080 },
+      { "src": "/optimized/abb11836dcef5e72-1440.webp", "width": 1440 }
+    ]
+  },
   "/visuals/research/color-covers/jacobian-spectral-entropy-reasoning.webp": {
     "width": 1440,
     "height": 1440,
@@ -1512,6 +1674,33 @@
       { "src": "/optimized/0931ae9277cc1e33-720.webp", "width": 720 },
       { "src": "/optimized/0931ae9277cc1e33-1080.webp", "width": 1080 },
       { "src": "/optimized/0931ae9277cc1e33-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/semantic-paging-sparse-attention.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/e80c645e338fb31e-720.webp", "width": 720 },
+      { "src": "/optimized/e80c645e338fb31e-1080.webp", "width": 1080 },
+      { "src": "/optimized/e80c645e338fb31e-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/spectral-graph-rag-defense.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/fd74a21ec4ab4520-720.webp", "width": 720 },
+      { "src": "/optimized/fd74a21ec4ab4520-1080.webp", "width": 1080 },
+      { "src": "/optimized/fd74a21ec4ab4520-1440.webp", "width": 1440 }
+    ]
+  },
+  "/visuals/research/color-covers/subspace-orthogonal-federated-lora.webp": {
+    "width": 1440,
+    "height": 1440,
+    "variants": [
+      { "src": "/optimized/73e0e8cbf379b5ee-720.webp", "width": 720 },
+      { "src": "/optimized/73e0e8cbf379b5ee-1080.webp", "width": 1080 },
+      { "src": "/optimized/73e0e8cbf379b5ee-1440.webp", "width": 1440 }
     ]
   },
   "/visuals/research-gradient.jpg": {

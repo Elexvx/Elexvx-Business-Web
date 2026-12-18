@@ -84,13 +84,23 @@ export const CATEGORY_META_DESCRIPTIONS: Record<
     },
     'inference-systems': {
       'zh-CN':
-        '汇总 Elexvx Research 在大模型推理系统方向的研究文章，聚焦连续潜空间测试时推理的局部切空间动力学建模、雅可比谱熵各向同性相变早停（JSE-Exact）、李雅普诺夫谱半径发散回退与正交随机子空间投影加速（JSE-Lite）等自适应计算控制机理研究。',
-      en: 'Research papers from Elexvx Research on LLM inference systems, covering latent-space dynamics, Jacobian spectral entropy halting (JSE-Exact), Lyapunov rollback, and JSE-Lite.',
+        '汇总 Elexvx Research 在大模型推理系统方向的研究文章，涵盖连续潜空间测试时推理的雅可比谱熵控制（JSE-Exact/JSE-Lite）、面向原生稀疏注意力的语义分页与低秩状态重计算调度（SAP-CSR），以及混合专家大模型的双尺度亲和度预取与无辅助损失容量弹性路由（DSAP-CER）。',
+      en: 'Research papers from Elexvx Research on LLM inference systems, covering Jacobian spectral entropy control (JSE-Exact/JSE-Lite), semantic-aware paging and low-rank state recomputation for native sparse attention (SAP-CSR), and dual-scale prefetching with auxiliary-loss-free elastic routing for MoE models (DSAP-CER).',
     },
     'quantization-compilation': {
       'zh-CN':
-        '汇总 Elexvx Research 在模型量化与编译优化方向的研究文章，覆盖异构加速器可迁移 FP4 量化（TransFP4）与端侧 NPU 大模型编译框架 EdgeLLM-MLIR。',
-      en: 'Research papers from Elexvx Research on quantization and compilation, covering portable FP4 quantization (TransFP4) and EdgeLLM-MLIR for edge NPUs.',
+        '汇总 Elexvx Research 在模型量化与编译优化方向的研究文章，聚焦推测解码草稿模型超低位宽后训练量化的海森迹混合比特分配、离群激活抑制与接受率自适应校准机制（HT-MBQ+AdaptG）。',
+      en: 'Research papers from Elexvx Research on quantization and compilation, covering Fisher-Hessian mixed-bit post-training quantization, outlier suppression, and adaptive acceptance calibration for speculative decoding draft models (HT-MBQ+AdaptG).',
+    },
+    'model-training-merging': {
+      'zh-CN':
+        '汇总 Elexvx Research 在大模型分布式微调与无训练模型融合方向的研究文章，涵盖异构联邦低秩适应的子空间正交对齐与陈旧度弹性聚合（SORA-Async）及多专家大模型的格拉斯曼流形奇异子空间对齐与费雪谱曲率加权融合（GSSA-SCW）。',
+      en: 'Research papers from Elexvx Research on distributed fine-tuning and training-free model merging, covering subspace orthogonal alignment with staleness-resilient aggregation for federated LoRA (SORA-Async) and Grassmannian subspace alignment with spectral-curvature weighting (GSSA-SCW).',
+    },
+    'llm-safety': {
+      'zh-CN':
+        '汇总 Elexvx Research 在大模型安全与内容溯源方向的研究文章，涵盖面向检索增强生成协同知识投毒的谱图平滑度检测与影响函数子集净化防御（SGS-IGS），以及基于语义局部敏感哈希与球面高斯联结对偶传输的无损抗重述水印机制（SLDT-WM）。',
+      en: 'Research papers from Elexvx Research on LLM safety and provenance, covering spectral graph smoothness detection and influence-function subset sanitization against RAG corpus poisoning (SGS-IGS), and distortion-free dual-transport watermarking with paraphrase-resilient detection (SLDT-WM).',
     },
   },
   activities: {
