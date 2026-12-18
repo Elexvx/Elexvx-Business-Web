@@ -26,6 +26,8 @@ async function walk(root, dir, generated) {
     const isWebp = /\.webp$/i.test(file);
     const isEcosystemLogo = relativePath.startsWith('brand/ecosystem/');
     const isNewsCoverWebp = isWebp && relativePath.startsWith('visuals/news/color-covers/');
+    const isResearchCoverWebp = isWebp && relativePath.startsWith('visuals/research/color-covers/');
+    const isResearchPaperFigure = relativePath.startsWith('research/papers/');
     const isCaseVisualWebp = isWebp && relativePath.startsWith('visuals/cases/');
     const isManagedWebp =
       isWebp && /^(?:activities|visuals\/cases|visuals\/news|visuals\/research\/color-covers)\//.test(relativePath);
@@ -34,7 +36,7 @@ async function walk(root, dir, generated) {
     const meta = await sharp(file).metadata();
     if (!meta.width || !meta.height || (meta.pages ?? 1) > 1) continue;
     const key = '/' + relativePath;
-    if (isManagedWebp && (info.size < 30_000 || meta.width < 400)) {
+    if (isManagedWebp && !isResearchCoverWebp && (info.size < 30_000 || meta.width < 400)) {
       manifest[key] = { width: meta.width, height: meta.height, variants: [] };
       continue;
     }
@@ -44,7 +46,7 @@ async function walk(root, dir, generated) {
     const isQualificationScan = relativePath.startsWith('company/qualifications/');
     const hash = createHash('sha256')
       .update(
-        `${key}:${info.size}:${info.mtimeMs}:${isShowcasePreview ? 'v4-q74-80' : isTeamPortrait ? 'v3-q86' : isQualificationScan ? 'v3-q92' : isCaseVisualWebp ? 'v2-q92' : 'v2-q74'}`
+        `${key}:${info.size}:${info.mtimeMs}:${isShowcasePreview ? 'v4-q74-80' : isResearchPaperFigure ? 'v3-q94-444' : isResearchCoverWebp ? 'v3-q92-444' : isTeamPortrait ? 'v3-q86' : isQualificationScan ? 'v3-q92' : isCaseVisualWebp ? 'v2-q92' : 'v2-q74'}`
       )
       .digest('hex')
       .slice(0, 16);
@@ -53,19 +55,23 @@ async function walk(root, dir, generated) {
       ? [160, 480]
       : isNewsCoverWebp
         ? [360, 720]
-        : isCaseVisualWebp
-          ? [480, 960, 1440, 2560]
-          : isShowcasePreview
-            ? [480, 720, 960, 1440, 1920, 2560]
-            : isTeamPortrait
-              ? [480, 960, 2000]
-              : isQualificationScan
-                ? [960, 1600, 2400]
-                : HOME_FEATURED_IMAGES.has(relativePath)
-                  ? [240, 480, 720, 960, 1440]
-                  : isManagedWebp
-                    ? [480, 960, 1440]
-                    : [480, 960, 1600];
+        : isResearchCoverWebp
+          ? [720, 1080, 1440]
+          : isResearchPaperFigure
+            ? [960, 1600, 2400, 3200]
+            : isCaseVisualWebp
+              ? [480, 960, 1440, 2560]
+              : isShowcasePreview
+                ? [480, 720, 960, 1440, 1920, 2560]
+                : isTeamPortrait
+                  ? [480, 960, 2000]
+                  : isQualificationScan
+                    ? [960, 1600, 2400]
+                    : HOME_FEATURED_IMAGES.has(relativePath)
+                      ? [240, 480, 720, 960, 1440]
+                      : isManagedWebp
+                        ? [480, 960, 1440]
+                        : [480, 960, 1600];
     for (const width of [...new Set(targetWidths.map((w) => Math.min(w, meta.width)))]) {
       const name = `${hash}-${width}.webp`;
       const outPath = join(root, 'optimized', name);
@@ -79,8 +85,9 @@ async function walk(root, dir, generated) {
           .rotate()
           .resize({ width, withoutEnlargement: true })
           .webp({
-            quality:
-              isCaseVisualWebp || isQualificationScan
+            quality: isResearchPaperFigure
+              ? 94
+              : isResearchCoverWebp || isCaseVisualWebp || isQualificationScan
                 ? 92
                 : isShowcasePreview
                   ? width <= 960
@@ -92,7 +99,7 @@ async function walk(root, dir, generated) {
                       ? 76
                       : 74,
             effort: 6,
-            smartSubsample: !(isCaseVisualWebp || isQualificationScan),
+            smartSubsample: !(isResearchPaperFigure || isResearchCoverWebp || isCaseVisualWebp || isQualificationScan),
           })
           .toFile(outPath);
       }

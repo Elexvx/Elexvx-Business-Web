@@ -670,30 +670,33 @@
     ]
   },
   "/research/papers/jacobian-spectral-entropy-reasoning/figure1-jse-control-loop.png": {
-    "width": 2400,
-    "height": 880,
+    "width": 3200,
+    "height": 1220,
     "variants": [
-      { "src": "/optimized/024478d3c0d5a590-480.webp", "width": 480 },
-      { "src": "/optimized/024478d3c0d5a590-960.webp", "width": 960 },
-      { "src": "/optimized/024478d3c0d5a590-1600.webp", "width": 1600 }
+      { "src": "/optimized/9f776d635d50103e-960.webp", "width": 960 },
+      { "src": "/optimized/9f776d635d50103e-1600.webp", "width": 1600 },
+      { "src": "/optimized/9f776d635d50103e-2400.webp", "width": 2400 },
+      { "src": "/optimized/9f776d635d50103e-3200.webp", "width": 3200 }
     ]
   },
   "/research/papers/jacobian-spectral-entropy-reasoning/figure2-phase-transition.png": {
-    "width": 2400,
-    "height": 1100,
+    "width": 3000,
+    "height": 1320,
     "variants": [
-      { "src": "/optimized/83a30afa264c0fc8-480.webp", "width": 480 },
-      { "src": "/optimized/83a30afa264c0fc8-960.webp", "width": 960 },
-      { "src": "/optimized/83a30afa264c0fc8-1600.webp", "width": 1600 }
+      { "src": "/optimized/06c13599e9f9aa2f-960.webp", "width": 960 },
+      { "src": "/optimized/06c13599e9f9aa2f-1600.webp", "width": 1600 },
+      { "src": "/optimized/06c13599e9f9aa2f-2400.webp", "width": 2400 },
+      { "src": "/optimized/06c13599e9f9aa2f-3000.webp", "width": 3000 }
     ]
   },
   "/research/papers/jacobian-spectral-entropy-reasoning/figure3-pareto-allocation.png": {
-    "width": 2400,
-    "height": 1100,
+    "width": 3000,
+    "height": 1320,
     "variants": [
-      { "src": "/optimized/dea112c2d4fb9eef-480.webp", "width": 480 },
-      { "src": "/optimized/dea112c2d4fb9eef-960.webp", "width": 960 },
-      { "src": "/optimized/dea112c2d4fb9eef-1600.webp", "width": 1600 }
+      { "src": "/optimized/287e48d8a045b372-960.webp", "width": 960 },
+      { "src": "/optimized/287e48d8a045b372-1600.webp", "width": 1600 },
+      { "src": "/optimized/287e48d8a045b372-2400.webp", "width": 2400 },
+      { "src": "/optimized/287e48d8a045b372-3000.webp", "width": 3000 }
     ]
   },
   "/share/elexvx.png": {
@@ -1503,12 +1506,12 @@
     "variants": []
   },
   "/visuals/research/color-covers/jacobian-spectral-entropy-reasoning.webp": {
-    "width": 1152,
-    "height": 864,
+    "width": 1440,
+    "height": 1440,
     "variants": [
-      { "src": "/optimized/5ffc9e582bdf114a-480.webp", "width": 480 },
-      { "src": "/optimized/5ffc9e582bdf114a-960.webp", "width": 960 },
-      { "src": "/optimized/5ffc9e582bdf114a-1152.webp", "width": 1152 }
+      { "src": "/optimized/0931ae9277cc1e33-720.webp", "width": 720 },
+      { "src": "/optimized/0931ae9277cc1e33-1080.webp", "width": 1080 },
+      { "src": "/optimized/0931ae9277cc1e33-1440.webp", "width": 1440 }
     ]
   },
   "/visuals/research-gradient.jpg": {
