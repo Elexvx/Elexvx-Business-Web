@@ -1184,7 +1184,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1193,7 +1193,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1211,7 +1211,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=43200, must-revalidate"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1220,7 +1220,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=43200, must-revalidate"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1265,7 +1265,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=43200, must-revalidate"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1283,7 +1283,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1292,7 +1292,16 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -1301,7 +1310,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=1800, s-maxage=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     }

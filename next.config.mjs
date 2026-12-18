@@ -20,6 +20,15 @@ const nextConfig = {
     ? {
         headers: () => [
           {
+            source: '/:path*',
+            headers: [
+              {
+                key: 'Cache-Control',
+                value: 'no-store, no-cache, must-revalidate, max-age=0',
+              },
+            ],
+          },
+          {
             source: '/',
             // Recover opposite 308s cached by an earlier server on this dev origin.
             // Clear only the HTTP cache; retain language, theme and consent preferences.

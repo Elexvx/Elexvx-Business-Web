@@ -17,11 +17,13 @@ export const NextSitePage = ({
   locale = 'zh-CN',
   insights,
   news,
+  includeJsonLd = true,
 }: {
   path: string;
   locale?: Locale;
   insights?: Insight[];
   news?: NewsItem[];
+  includeJsonLd?: boolean;
 }) => {
   const resolvedInsights = insights ?? loadInsights();
   const resolvedNews = news ?? loadNews();
@@ -31,7 +33,9 @@ export const NextSitePage = ({
 
   return (
     <>
-      <RouteArticleJsonLd path={path} locale={locale} insights={resolvedInsights} news={resolvedNews} />
+      {includeJsonLd && (
+        <RouteArticleJsonLd path={path} locale={locale} insights={resolvedInsights} news={resolvedNews} />
+      )}
       {passInsights || passNews ? (
         <ContentProvider
           insights={passInsights ? resolvedInsights.map(toInsightSummary) : undefined}

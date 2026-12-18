@@ -4,6 +4,7 @@ import { loadNews } from '../../../content/news-loader';
 import { nextMetadata } from '../../../site/routing/metadata';
 import { getStaticRoutes, normalizeRoutePath } from '../../../site/routing/routes';
 import { EnglishLanguageProvider } from '../../../site/providers/english-i18n';
+import { RouteArticleJsonLd } from '../../../site/seo/route-article-json-ld';
 
 export const dynamicParams = false;
 
@@ -29,8 +30,11 @@ export default async function Page({ params }: { params: Promise<{ path: string[
 
   const { NextSitePage } = await import('../../../site/NextSitePage');
   return (
-    <EnglishLanguageProvider path={resolvedPath}>
-      <NextSitePage path={resolvedPath} locale="en" insights={insights} news={news} />
-    </EnglishLanguageProvider>
+    <>
+      <RouteArticleJsonLd path={resolvedPath} locale="en" insights={insights} news={news} />
+      <EnglishLanguageProvider path={resolvedPath}>
+        <NextSitePage path={resolvedPath} locale="en" insights={insights} news={news} includeJsonLd={false} />
+      </EnglishLanguageProvider>
+    </>
   );
 }

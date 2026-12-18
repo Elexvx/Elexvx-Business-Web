@@ -372,6 +372,10 @@
   margin: 0;
   padding: 4px 12px;
 }
+.paper-equation .katex-display > .katex > .katex-html:has(> .katex-tag) {
+  padding-inline: 3.5em;
+  box-sizing: border-box;
+}
 .article-body .katex {
   color: inherit;
 }
