@@ -84,8 +84,8 @@ export const CATEGORY_META_DESCRIPTIONS: Record<
     },
     'inference-systems': {
       'zh-CN':
-        '汇总 Elexvx Research 在大模型推理系统方向的研究文章，涵盖面向智能体多轮规划与工具调用工作流的生命周期感知 KV 缓存管理（AgentKV）及 GPU HBM、CXL、NVMe 多级存储调度架构研究。',
-      en: 'Research papers from Elexvx Research on LLM inference systems, covering lifecycle-aware KV cache placement for agent workflows (AgentKV) and tiered memory scheduling.',
+        '汇总 Elexvx Research 在大模型推理系统方向的研究文章，聚焦连续潜空间测试时推理的局部切空间动力学建模、雅可比谱熵各向同性相变早停（JSE-Exact）、李雅普诺夫谱半径发散回退与正交随机子空间投影加速（JSE-Lite）等自适应计算控制机理研究。',
+      en: 'Research papers from Elexvx Research on LLM inference systems, covering latent-space dynamics, Jacobian spectral entropy halting (JSE-Exact), Lyapunov rollback, and JSE-Lite.',
     },
     'quantization-compilation': {
       'zh-CN':

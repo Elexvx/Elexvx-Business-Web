@@ -1,5 +1,11 @@
 {
-  "research": [],
+  "research": [
+    {
+      "slug": "jacobian-spectral-entropy-reasoning",
+      "category": "推理系统",
+      "categorySlug": "inference-systems"
+    }
+  ],
   "activities": [
     {
       "slug": "aigc-teacher-training-2026",
