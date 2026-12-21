@@ -55,7 +55,11 @@ export const metadata: Metadata = {
     images: [DEFAULT_SHARE_IMAGE_PATH],
   },
   icons: {
-    icon: [{ url: '/brand/elexvx-logo-64.png', type: 'image/png', sizes: '64x64' }],
+    icon: [
+      { url: '/brand/elexvx-logo-64.png', type: 'image/png', sizes: '64x64' },
+      { url: '/brand/elexvx-icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
   },
   robots: {
     index: true,
