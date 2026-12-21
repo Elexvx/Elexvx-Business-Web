@@ -182,6 +182,26 @@ body {
   letter-spacing: 0;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 32%);
+}
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 body.menu-is-open {
   overflow: hidden;
 }

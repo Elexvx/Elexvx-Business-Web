@@ -204,9 +204,9 @@
   }
 }
 
-/* Product cards become a touch-scroll rail on narrow screens. */
+/* Product and case-study cards become a touch-scroll rail on narrow screens. */
 @media (max-width: 720px) {
-  .site-shell-home .home-products-section .home-products-grid {
+  .site-shell-home :is(.home-products-section .home-products-grid, .home-case-grid) {
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -218,24 +218,27 @@
     scroll-padding-inline: 0;
     padding-bottom: 12px;
   }
-  .site-shell-home .home-products-section .home-products-grid > * {
+  .site-shell-home :is(.home-products-section .home-products-grid, .home-case-grid) > * {
     min-width: 0;
     scroll-snap-align: start;
   }
-  .site-shell-home .home-products-section .home-products-grid .home-media-card-body h3 {
+  .site-shell-home :is(.home-products-section .home-products-grid, .home-case-grid) .home-media-card-body h3 {
     min-height: 2.9em;
   }
-  .site-shell-home .home-products-section .home-products-grid .home-media-card-body > .eyebrow:last-child {
+  .site-shell-home
+    :is(.home-products-section .home-products-grid, .home-case-grid)
+    .home-media-card-body
+    > .eyebrow:last-child {
     margin-top: auto;
     padding-top: 10px;
   }
 }
 
 @media (max-width: 720px) {
-  .site-shell-home .home-products-section .home-products-grid {
+  .site-shell-home :is(.home-products-section .home-products-grid, .home-case-grid) {
     scrollbar-width: none;
   }
-  .site-shell-home .home-products-section .home-products-grid::-webkit-scrollbar {
+  .site-shell-home :is(.home-products-section .home-products-grid, .home-case-grid)::-webkit-scrollbar {
     display: none;
     width: 0;
     height: 0;
@@ -547,6 +550,18 @@
 #article-content {
   scroll-margin-top: 110px;
 }
+@media (prefers-reduced-motion: reduce) {
+  .article-toc-rail-fill,
+  .article-toc-ring-fill,
+  .article-toc-chevron,
+  .article-toc-pill,
+  .article-toc-popover[data-state='open'],
+  .article-toc-popover[data-state='closed'] {
+    transition: none;
+    animation: none;
+  }
+}
+
 .article-continue {
   margin: 24px auto 0;
   max-width: 1200px;
