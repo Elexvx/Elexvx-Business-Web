@@ -46,7 +46,7 @@ describe('static share metadata', () => {
     expect(data.openGraph?.images).toEqual([
       {
         url: 'https://www.elexvx.com/activities/jinxi-2026/jinxi-2026-group-photo.jpg',
-        alt: '宏翔商道-Elexvx — 锦兮创见，共话企业成长 — 活动报道',
+        alt: '锦兮创见，共话企业成长 — 活动报道 — 宏翔商道-Elexvx',
       },
     ]);
     expect(data.twitter).toMatchObject({ card: 'summary_large_image' });
@@ -63,17 +63,17 @@ describe('static share metadata', () => {
   });
   it('uses the company brand in Chinese search metadata', () => {
     const data = nextMetadata('/');
-    expect(data.title).toEqual({ absolute: '宏翔商道-Elexvx — 人工智能与数据智能研发' });
-    expect(data.openGraph?.title).toBe('宏翔商道-Elexvx — 人工智能与数据智能研发');
-    expect(data.twitter?.title).toBe('宏翔商道-Elexvx — 人工智能与数据智能研发');
+    expect(data.title).toEqual({ absolute: '人工智能与数据智能研发 — 宏翔商道-Elexvx' });
+    expect(data.openGraph?.title).toBe('人工智能与数据智能研发 — 宏翔商道-Elexvx');
+    expect(data.twitter?.title).toBe('人工智能与数据智能研发 — 宏翔商道-Elexvx');
     expect(data.description).toContain('宏翔商道-Elexvx');
     expect(data.keywords).toEqual(expect.arrayContaining(['宏翔商道', 'Elexvx']));
   });
   it('keeps English homepage metadata concise and localized', () => {
     const data = nextMetadata('/', 'en');
-    expect(data.title).toEqual({ absolute: 'Hongxiang Shangdao-Elexvx — AI & Data Intelligence R&D' });
-    expect(data.openGraph?.title).toBe('Hongxiang Shangdao-Elexvx — AI & Data Intelligence R&D');
-    expect(data.twitter?.title).toBe('Hongxiang Shangdao-Elexvx — AI & Data Intelligence R&D');
+    expect(data.title).toEqual({ absolute: 'AI & Data Intelligence R&D — Hongxiang Shangdao-Elexvx' });
+    expect(data.openGraph?.title).toBe('AI & Data Intelligence R&D — Hongxiang Shangdao-Elexvx');
+    expect(data.twitter?.title).toBe('AI & Data Intelligence R&D — Hongxiang Shangdao-Elexvx');
     expect(data.description).toMatch(/Hongxiang Shangdao-Elexvx/);
     expect(data.description).not.toMatch(/[\u4e00-\u9fff]/u);
     expect(data.description?.length).toBeLessThanOrEqual(160);
@@ -83,10 +83,10 @@ describe('static share metadata', () => {
     const products = nextMetadata('/products');
     const firstNews = nextMetadata('/news/2025-08-21-01');
     const secondNews = nextMetadata('/news/2026-01-14-01');
-    expect(activities.title).toEqual({ absolute: '宏翔商道-Elexvx — 活动 — 项目合作' });
-    expect(products.title).toEqual({ absolute: '宏翔商道-Elexvx — 产品 — 产品项目' });
-    expect(activities.openGraph?.title).toBe('宏翔商道-Elexvx — 活动 — 项目合作');
-    expect(activities.twitter?.title).toBe('宏翔商道-Elexvx — 活动 — 项目合作');
+    expect(activities.title).toEqual({ absolute: '活动 — 项目合作 — 宏翔商道-Elexvx' });
+    expect(products.title).toEqual({ absolute: '产品 — 产品项目 — 宏翔商道-Elexvx' });
+    expect(activities.openGraph?.title).toBe('活动 — 项目合作 — 宏翔商道-Elexvx');
+    expect(activities.twitter?.title).toBe('活动 — 项目合作 — 宏翔商道-Elexvx');
     expect(activities.description?.length).toBeGreaterThanOrEqual(110);
     expect(products.description?.length).toBeGreaterThanOrEqual(110);
     expect(nextMetadata('/').description?.length).toBeGreaterThanOrEqual(110);
@@ -111,8 +111,8 @@ describe('static share metadata', () => {
             brandedHomepageTitle(locale === 'en' ? 'AI & Data Intelligence R&D' : '人工智能与数据智能研发', locale)
           );
         } else {
-          expect(absoluteTitle?.startsWith(`${brand} — `), `${locale} ${route.path}`).toBe(true);
-          expect(absoluteTitle?.split(`${brand} — `).length, `${locale} ${route.path}`).toBe(2);
+          expect(absoluteTitle?.endsWith(` — ${brand}`), `${locale} ${route.path}`).toBe(true);
+          expect(absoluteTitle?.split(` — ${brand}`).length, `${locale} ${route.path}`).toBe(2);
         }
         expect(data.openGraph?.title, `${locale} ${route.path} Open Graph title`).toBe(absoluteTitle);
         expect(data.twitter?.title, `${locale} ${route.path} Twitter title`).toBe(absoluteTitle);
@@ -130,17 +130,17 @@ describe('static share metadata', () => {
       }
     }
   });
-  it('uses a brand-first format for homepage and page titles', () => {
-    expect(brandedHomepageTitle('人工智能与数据智能研发')).toBe('宏翔商道-Elexvx — 人工智能与数据智能研发');
-    expect(brandedPageTitle('服务中心')).toBe('宏翔商道-Elexvx — 服务中心');
+  it('uses a title-first format for homepage and page titles', () => {
+    expect(brandedHomepageTitle('人工智能与数据智能研发')).toBe('人工智能与数据智能研发 — 宏翔商道-Elexvx');
+    expect(brandedPageTitle('服务中心')).toBe('服务中心 — 宏翔商道-Elexvx');
     expect(brandedHomepageTitle('AI & Data Intelligence R&D', 'en')).toBe(
-      'Hongxiang Shangdao-Elexvx — AI & Data Intelligence R&D'
+      'AI & Data Intelligence R&D — Hongxiang Shangdao-Elexvx'
     );
-    expect(brandedPageTitle('Services', 'en')).toBe('Hongxiang Shangdao-Elexvx — Services');
+    expect(brandedPageTitle('Services', 'en')).toBe('Services — Hongxiang Shangdao-Elexvx');
   });
   it('removes legacy embedded brand suffixes before applying the shared format', () => {
-    expect(brandedPageTitle('服务｜宏翔商道 / Elexvx')).toBe('宏翔商道-Elexvx — 服务');
-    expect(brandedPageTitle('Services | Hongxiang Shangdao-Elexvx', 'en')).toBe('Hongxiang Shangdao-Elexvx — Services');
+    expect(brandedPageTitle('服务｜宏翔商道 / Elexvx')).toBe('服务 — 宏翔商道-Elexvx');
+    expect(brandedPageTitle('Services | Hongxiang Shangdao-Elexvx', 'en')).toBe('Services — Hongxiang Shangdao-Elexvx');
   });
   it('marks published news as an article for crawlers and sharing clients', () => {
     const data = nextMetadata('/news/2026-06-09-01');
@@ -257,7 +257,7 @@ describe('static share metadata', () => {
     expect(item).toBeDefined();
 
     const enMeta = nextMetadata(`/cases/${item.slug}`, 'en');
-    expect(enMeta.title).toEqual({ absolute: `Hongxiang Shangdao-Elexvx — ${item.titleEn}` });
+    expect(enMeta.title).toEqual({ absolute: `${item.titleEn} — Hongxiang Shangdao-Elexvx` });
 
     const zhJsonLd = JSON.parse(caseStudyArticleStructuredData(item, 'zh-CN'));
     const enJsonLd = JSON.parse(caseStudyArticleStructuredData(item, 'en'));

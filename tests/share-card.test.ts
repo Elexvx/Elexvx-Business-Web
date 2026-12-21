@@ -168,12 +168,12 @@ describe('shareDataFromDocument', () => {
     });
   });
 
-  it('strips current brand-first prefixes from Chinese and English og:title metadata', () => {
+  it('strips current title-first brand suffixes and legacy brand-first prefixes from og:title metadata', () => {
     vi.stubGlobal(
       'document',
       createDocumentMock({
         meta: {
-          'og:title': '宏翔商道-Elexvx — 开源藏书阁 Humite 首次上架飞牛 NAS（fnOS）应用市场',
+          'og:title': '开源藏书阁 Humite 首次上架飞牛 NAS（fnOS）应用市场 — 宏翔商道-Elexvx',
           'og:description': '案例摘要',
           'og:image': '/visuals/cases/humite-fnos-launch/cover.webp',
         },
@@ -188,13 +188,23 @@ describe('shareDataFromDocument', () => {
       createDocumentMock({
         meta: {
           'og:title':
-            'Hongxiang Shangdao-Elexvx — Open-Source Digital Library Humite Launches on the fnOS NAS App Center',
+            'Open-Source Digital Library Humite Launches on the fnOS NAS App Center — Hongxiang Shangdao-Elexvx',
         },
       })
     );
     expect(shareDataFromDocument().title).toBe(
       'Open-Source Digital Library Humite Launches on the fnOS NAS App Center'
     );
+
+    vi.stubGlobal(
+      'document',
+      createDocumentMock({
+        meta: {
+          'og:title': '宏翔商道-Elexvx — 开源藏书阁 Humite 首次上架飞牛 NAS（fnOS）应用市场',
+        },
+      })
+    );
+    expect(shareDataFromDocument().title).toBe('开源藏书阁 Humite 首次上架飞牛 NAS（fnOS）应用市场');
   });
 
   it('falls back to document.title, default share image, canonical origin, and handles missing window', () => {

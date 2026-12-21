@@ -83,7 +83,7 @@ export function shareDataFromDocument(): ShareData {
       : undefined;
   const cleanedTitle = rawTitle
     .replace(/^(?:宏翔商道-Elexvx|Hongxiang Shangdao-Elexvx)\s*—\s*/u, '')
-    .replace(/\s*(?:·\s*Elexvx Research|\|\s*宏翔商道-Elexvx)$/u, '');
+    .replace(/\s*(?:—\s*(?:宏翔商道-Elexvx|Hongxiang Shangdao-Elexvx)|·\s*Elexvx Research|\|\s*宏翔商道-Elexvx)$/u, '');
   return {
     title: cleanedTitle || rawTitle,
     description: meta('og:description'),

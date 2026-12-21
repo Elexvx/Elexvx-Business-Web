@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useId, useRef, useState } from 'react';
-import { LinkOutlined, QrcodeOutlined } from '@ant-design/icons';
+import { LinkOutlined, QrcodeOutlined, ShareAltOutlined } from '@ant-design/icons';
 import { useI18n } from '../providers/i18n-context';
 import { shareDataFromDocument } from '../sharing/card';
 import type { ShareMode } from './article-share-dialog';
@@ -100,11 +100,32 @@ export function ArticleShare() {
     }
   };
 
+  const shareNative = async (trigger?: HTMLElement) => {
+    const current = shareDataFromDocument();
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: current.title,
+          ...(current.description ? { text: current.description } : {}),
+          url: current.url,
+        });
+        return;
+      } catch (error) {
+        if ((error as { name?: string } | null)?.name === 'AbortError') return;
+      }
+    }
+    await open('link', trigger);
+  };
+
   return (
     <>
       <section className="article-share" aria-label={isEnglish ? 'Share article' : '转发文章'}>
         <span className="article-share-label">{isEnglish ? 'Share' : '转发'}</span>
         <div className="article-share-options">
+          <button type="button" onClick={(event) => void shareNative(event.currentTarget)}>
+            <ShareAltOutlined aria-hidden="true" />
+            <span>{isEnglish ? 'Share' : '分享'}</span>
+          </button>
           <button
             type="button"
             aria-haspopup="dialog"

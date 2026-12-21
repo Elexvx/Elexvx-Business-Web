@@ -46,7 +46,7 @@ export function ErrorPage({
   const shell = (
     <SiteShell activePath={path}>
       <section className="status-page">
-        <title>{`${brand} — ${english ? content.enTitle : content.title}`}</title>
+        <title>{`${english ? content.enTitle : content.title} — ${brand}`}</title>
         <meta name="robots" content="noindex,nofollow" />
         <div className="status-main">
           <div className="status-visual" aria-hidden="true">

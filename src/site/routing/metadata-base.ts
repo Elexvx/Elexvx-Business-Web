@@ -24,14 +24,14 @@ export const ROOT_METADATA_DEFAULTS: Record<
   'zh-CN': {
     brandName: siteIdentity.seoName,
     pageTitle: '人工智能与数据智能研发',
-    title: `${siteIdentity.seoName} — 人工智能与数据智能研发`,
+    title: `人工智能与数据智能研发 — ${siteIdentity.seoName}`,
     description: siteIdentity.seoDescription,
     keywords: BRAND_KEYWORDS['zh-CN'],
   },
   en: {
     brandName: ENGLISH_BRAND_NAME,
     pageTitle: 'AI & Data Intelligence R&D',
-    title: `${ENGLISH_BRAND_NAME} — AI & Data Intelligence R&D`,
+    title: `AI & Data Intelligence R&D — ${ENGLISH_BRAND_NAME}`,
     description:
       'AI and data intelligence research, products, company news, and collaboration opportunities from Hongxiang Shangdao-Elexvx.',
     keywords: BRAND_KEYWORDS.en,
@@ -89,7 +89,7 @@ const normalizedPageName = (pageName: string) =>
     .trim();
 
 export const brandedPageTitle = (pageName: string, locale: Locale = 'zh-CN') =>
-  `${localizedBrandName(locale)} — ${normalizedPageName(pageName)}`;
+  `${normalizedPageName(pageName)} — ${localizedBrandName(locale)}`;
 
 export const brandedHomepageTitle = brandedPageTitle;
 
